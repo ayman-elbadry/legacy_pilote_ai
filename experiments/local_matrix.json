@@ -1,0 +1,251 @@
+{
+  "started_at": "2026-12-10T22:23:21.058663+00:00",
+  "seed": 26,
+  "repetitions": 1,
+  "backend_source_sha256": "d96fbe967d998e292591fc9fa2daac919904f092c9751dca2220bad2e2e8ef5e",
+  "order": [
+    [
+      "imports",
+      "B"
+    ],
+    [
+      "files",
+      "C"
+    ],
+    [
+      "semantics",
+      "A"
+    ],
+    [
+      "files",
+      "E"
+    ],
+    [
+      "imports",
+      "D"
+    ],
+    [
+      "products",
+      "C"
+    ],
+    [
+      "products",
+      "A"
+    ],
+    [
+      "calculator",
+      "D"
+    ],
+    [
+      "semantics",
+      "C"
+    ],
+    [
+      "calculator",
+      "C"
+    ],
+    [
+      "products",
+      "D"
+    ],
+    [
+      "products",
+      "E"
+    ],
+    [
+      "files",
+      "A"
+    ],
+    [
+      "files",
+      "B"
+    ],
+    [
+      "calculator",
+      "A"
+    ],
+    [
+      "imports",
+      "A"
+    ],
+    [
+      "calculator",
+      "E"
+    ],
+    [
+      "calculator",
+      "B"
+    ],
+    [
+      "imports",
+      "C"
+    ],
+    [
+      "imports",
+      "E"
+    ],
+    [
+      "files",
+      "D"
+    ],
+    [
+      "semantics",
+      "E"
+    ],
+    [
+      "semantics",
+      "B"
+    ],
+    [
+      "products",
+      "B"
+    ],
+    [
+      "semantics",
+      "D"
+    ]
+  ],
+  "runs": {
+    "imports:B": {
+      "id": "e54d7e43-975b-46d9-affc-19bc4a4f21fc",
+      "status": "blocked",
+      "report": "local-runs/e54d7e43-975b-46d9-affc-19bc4a4f21fc.json"
+    },
+    "files:C": {
+      "id": "6f3e900c-738f-488e-aaf4-b233702a01d8",
+      "status": "blocked",
+      "report": "local-runs/6f3e900c-738f-488e-aaf4-b233702a01d8.json"
+    },
+    "semantics:A": {
+      "id": "30137054-7173-44f1-99a1-635d987a6989",
+      "status": "blocked",
+      "report": "local-runs/30137054-7173-44f1-99a1-635d987a6989.json"
+    },
+    "files:E": {
+      "id": "8a31ce3d-ef6b-4dd4-bae3-e4936e4f3265",
+      "status": "human_review_required",
+      "report": "local-runs/8a31ce3d-ef6b-4dd4-bae3-e4936e4f3265.json"
+    },
+    "imports:D": {
+      "id": "bfacc830-8926-4c6d-a64c-b62f5cd89be1",
+      "status": "blocked",
+      "report": "local-runs/bfacc830-8926-4c6d-a64c-b62f5cd89be1.json"
+    },
+    "products:C": {
+      "id": "73766a12-81ba-4668-ae26-0d3720382ae2",
+      "status": "blocked",
+      "report": "local-runs/73766a12-81ba-4668-ae26-0d3720382ae2.json"
+    },
+    "products:A": {
+      "id": "0a67b542-40b5-44df-a4fe-fb43fae27a72",
+      "status": "completed",
+      "report": "local-runs/0a67b542-40b5-44df-a4fe-fb43fae27a72.json"
+    },
+    "calculator:D": {
+      "id": "49d5f6cd-eded-4327-af7e-728b74437987",
+      "status": "completed",
+      "report": "local-runs/49d5f6cd-eded-4327-af7e-728b74437987.json"
+    },
+    "semantics:C": {
+      "id": "c30a6aca-e5b3-428b-a1b8-a1a4a5cd646a",
+      "status": "blocked",
+      "report": "local-runs/c30a6aca-e5b3-428b-a1b8-a1a4a5cd646a.json"
+    },
+    "calculator:C": {
+      "id": "49bacee0-26f1-4754-8764-191bbf3fb194",
+      "status": "completed",
+      "report": "local-runs/49bacee0-26f1-4754-8764-191bbf3fb194.json"
+    },
+    "products:D": {
+      "id": "4e4fb67c-7cbb-4a13-a2c3-002b3d40a6cd",
+      "status": "blocked",
+      "report": "local-runs/4e4fb67c-7cbb-4a13-a2c3-002b3d40a6cd.json"
+    },
+    "products:E": {
+      "id": "6dc14a85-dc1a-4ed5-a038-31f303aded28",
+      "status": "completed",
+      "report": "local-runs/6dc14a85-dc1a-4ed5-a038-31f303aded28.json"
+    },
+    "files:A": {
+      "id": "40ecc470-bb87-45c7-b26b-f0bae30fb8e2",
+      "status": "human_review_required",
+      "report": "local-runs/40ecc470-bb87-45c7-b26b-f0bae30fb8e2.json"
+    },
+    "files:B": {
+      "id": "b24d4160-4ffe-43ee-970f-b7d93a03c2c4",
+      "status": "human_review_required",
+      "report": "local-runs/b24d4160-4ffe-43ee-970f-b7d93a03c2c4.json"
+    },
+    "calculator:A": {
+      "id": "c730d818-843e-4a51-905a-dda046cd65b2",
+      "status": "completed",
+      "report": "local-runs/c730d818-843e-4a51-905a-dda046cd65b2.json"
+    },
+    "imports:A": {
+      "id": "f80f2077-9c56-485f-be07-e22a541ba1b9",
+      "status": "completed",
+      "report": "local-runs/f80f2077-9c56-485f-be07-e22a541ba1b9.json"
+    },
+    "calculator:E": {
+      "id": "f2db9197-4683-4cc8-881f-3384cd6c0318",
+      "status": "completed",
+      "report": "local-runs/f2db9197-4683-4cc8-881f-3384cd6c0318.json"
+    },
+    "calculator:B": {
+      "id": "abf3561a-b69d-443e-9b0c-0f3457d190a0",
+      "status": "completed",
+      "report": "local-runs/abf3561a-b69d-443e-9b0c-0f3457d190a0.json"
+    },
+    "imports:C": {
+      "id": "2df4c0b5-a4b8-4f7a-a324-df7874cc84ae",
+      "status": "blocked",
+      "report": "local-runs/2df4c0b5-a4b8-4f7a-a324-df7874cc84ae.json"
+    },
+    "imports:E": {
+      "id": "6944fc0c-fc04-45f3-8c7e-e00c7d825238",
+      "status": "human_review_required",
+      "report": "local-runs/6944fc0c-fc04-45f3-8c7e-e00c7d825238.json"
+    },
+    "files:D": {
+      "id": "2cda1d91-60f1-4d1e-aac4-8b8183acd7c3",
+      "status": "blocked",
+      "report": "local-runs/2cda1d91-60f1-4d1e-aac4-8b8183acd7c3.json"
+    },
+    "semantics:E": {
+      "id": "3ea7b641-5b1b-4c35-8eb2-51a27e933888",
+      "status": "human_review_required",
+      "report": "local-runs/3ea7b641-5b1b-4c35-8eb2-51a27e933888.json"
+    },
+    "semantics:B": {
+      "id": "a9130ffc-68eb-44ee-8573-b20add33f14f",
+      "status": "human_review_required",
+      "report": "local-runs/a9130ffc-68eb-44ee-8573-b20add33f14f.json"
+    },
+    "products:B": {
+      "id": "63167465-accd-48bb-ad38-928fe6c711ee",
+      "status": "completed",
+      "report": "local-runs/63167465-accd-48bb-ad38-928fe6c711ee.json"
+    },
+    "semantics:D": {
+      "id": "c05eded1-e7b1-4303-b8c2-ae0fe6453a02",
+      "status": "completed",
+      "report": "local-runs/c05eded1-e7b1-4303-b8c2-ae0fe6453a02.json"
+    }
+  },
+  "limitations": [
+    "Small audited corpus with preapproved code variants",
+    "One repetition per condition",
+    "Wall times include rate-limit and transport waits",
+    "No inference about external projects or statistical superiority"
+  ],
+  "finished_at": "2026-12-10T22:53:08.180981+00:00",
+  "final_backend_source_sha256": "d1634875d2c153c3367c26d220e1b5c3210c2847a5b56da516311c0632c9f0c9",
+  "changes_after_process_start": [
+    "Whitespace formatting",
+    "Provider-resume retention of already observed test results and errors, covered separately by the backend resume test",
+    "Explicit available() annotation on TestRunner protocol; no runtime behavior change",
+    "Elapsed execution budget preservation on approval/pause resume; study timing uses actual creation and measurement timestamps instead of the historical undercounting engine counter",
+    "Optional lightweight migration-list API for dashboard; full evidence/detail unchanged, added after matrix completion"
+  ],
+  "execution_engine_note": "Matrix ran sequentially in one process using modules loaded at study start; later source edits were not reloaded. Raw events remain authoritative."
+}

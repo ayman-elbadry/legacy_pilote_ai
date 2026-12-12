@@ -1,0 +1,153 @@
+{
+  "migration_id": "e356ebbf-1ebf-48be-a9cd-715675fbdc2c",
+  "status": "blocked",
+  "analysis": {
+    "files": [
+      "calculator.py",
+      "test_calculator.py"
+    ],
+    "inventory": [
+      {
+        "file": "calculator.py",
+        "symbols": [
+          {
+            "name": "add",
+            "kind": "function_definition",
+            "line": 2,
+            "end_line": 3
+          },
+          {
+            "name": "squares",
+            "kind": "function_definition",
+            "line": 6,
+            "end_line": 7
+          },
+          {
+            "name": "announce",
+            "kind": "function_definition",
+            "line": 10,
+            "end_line": 11
+          }
+        ],
+        "imports": [],
+        "tree_sitter_errors": false,
+        "python3_syntax": false,
+        "complexity": [],
+        "maintainability": null,
+        "lines": 11,
+        "sha256": "a1cfd87841f8c9935fc572dee58d8e56972cb110d32c85b3f6d08030869ce923"
+      },
+      {
+        "file": "test_calculator.py",
+        "symbols": [
+          {
+            "name": "CalculatorTests",
+            "kind": "class_definition",
+            "line": 5,
+            "end_line": 10
+          },
+          {
+            "name": "test_add",
+            "kind": "function_definition",
+            "line": 6,
+            "end_line": 7
+          },
+          {
+            "name": "test_squares",
+            "kind": "function_definition",
+            "line": 9,
+            "end_line": 10
+          }
+        ],
+        "imports": [
+          {
+            "line": 1,
+            "text": "import unittest"
+          },
+          {
+            "line": 2,
+            "text": "from calculator import add, squares"
+          }
+        ],
+        "tree_sitter_errors": false,
+        "python3_syntax": true,
+        "complexity": [
+          {
+            "name": "CalculatorTests",
+            "complexity": 2,
+            "line": 5
+          },
+          {
+            "name": "test_add",
+            "complexity": 1,
+            "line": 6
+          },
+          {
+            "name": "test_squares",
+            "complexity": 1,
+            "line": 9
+          }
+        ],
+        "maintainability": 100.0,
+        "lines": 10,
+        "sha256": "3cc797e0ac1178528085a4483a8bc50095d9b66ee2261cd84ad73573ceb0d78c"
+      }
+    ],
+    "issues": [
+      {
+        "line": 7,
+        "kind": "xrange",
+        "evidence": "xrange",
+        "risk": "medium",
+        "message": "Python 3 migration candidate",
+        "file": "calculator.py"
+      },
+      {
+        "line": 11,
+        "kind": "print",
+        "evidence": "print value",
+        "risk": "medium",
+        "message": "Python 3 migration candidate",
+        "file": "calculator.py"
+      }
+    ],
+    "dependency_graph": [
+      {
+        "source": "test_calculator.py",
+        "import": "import unittest"
+      },
+      {
+        "source": "test_calculator.py",
+        "import": "from calculator import add, squares"
+      }
+    ],
+    "dependencies": {},
+    "tests": [
+      "test_calculator.py"
+    ],
+    "skipped": [],
+    "risk": "medium",
+    "metrics": {
+      "python_files": 2,
+      "lines": 21,
+      "legacy_issues": 2,
+      "test_files": 1
+    },
+    "missing_information": [
+      "Dependency compatibility needs human review",
+      "Runtime equivalence is not static proof"
+    ],
+    "parser": "tree-sitter-python + ast"
+  },
+  "plan": [],
+  "baseline": null,
+  "tests": [],
+  "changes": [],
+  "decisions": [],
+  "final": null,
+  "tokens": 0,
+  "execution_time": 18.717109899997013,
+  "errors": [
+    "LLM_MODEL must be configured; no default model is assumed"
+  ]
+}

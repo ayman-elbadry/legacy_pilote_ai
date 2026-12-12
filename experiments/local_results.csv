@@ -1,0 +1,26 @@
+fixture,configuration,migration_id,status,final_verdict,baseline_verdict,baseline_tests,target_test_executions,target_process_invocations,success,regression_observed,first_failed_assertions,first_runtime_errors,correction_attempts,attempts,tokens,execution_seconds,original_engine_recorded_seconds,last_invocation_wall_seconds,llm_calls,tree_sitter_tool_calls,blocked_reason
+imports,B,e54d7e43-975b-46d9-affc-19bc4a4f21fc,blocked,UNFINISHED,PASSED,2,2,1,False,True,0,1,0,1,11906,91.8084,81.6879,93.6629,5,1,Agent tool-selection loop exceeded iteration limit
+files,C,6f3e900c-738f-488e-aaf4-b233702a01d8,blocked,BLOCKED,PASSED,2,2,1,False,True,1,1,1,2,9887,112.634,53.066,113.3848,5,3,Source variant not audited for local execution: files.py Use a reviewed isolated remote runner for external code.
+semantics,A,30137054-7173-44f1-99a1-635d987a6989,blocked,BLOCKED,PASSED,3,0,0,False,False,0,0,0,1,924,10.3761,5.7613,13.8089,1,0,Source variant not audited for local execution: semantics.py Use a reviewed isolated remote runner for external code.
+files,E,8a31ce3d-ef6b-4dd4-bae3-e4936e4f3265,human_review_required,HUMAN_REVIEW_REQUIRED,PASSED,2,2,1,False,True,1,1,0,1,0,16.079,8.2212,18.7619,0,0,
+imports,D,bfacc830-8926-4c6d-a64c-b62f5cd89be1,blocked,BLOCKED,PASSED,2,2,1,False,True,0,1,1,2,13201,115.1438,32.8182,122.2436,6,0,Source variant not audited for local execution: legacy_imports.py Use a reviewed isolated remote runner for external code.
+products,C,73766a12-81ba-4668-ae26-0d3720382ae2,blocked,UNFINISHED,NOT_RUN,0,0,0,False,False,0,0,0,0,0,27.3313,25.4054,33.3184,0,0,LLM request failed (HTTP 400)
+products,A,0a67b542-40b5-44df-a4fe-fb43fae27a72,completed,PASSED,PASSED,2,4,2,True,False,0,0,0,1,924,19.2652,13.6338,33.4043,1,0,
+calculator,D,49d5f6cd-eded-4327-af7e-728b74437987,completed,PASSED,PASSED,2,4,2,True,False,0,0,0,1,8537,111.8523,13.3385,112.6291,4,0,
+semantics,C,c30a6aca-e5b3-428b-a1b8-a1a4a5cd646a,blocked,UNFINISHED,PASSED,3,3,1,False,True,2,0,0,1,15507,165.694,108.1415,169.8936,6,1,Agent tool-selection loop exceeded iteration limit
+calculator,C,49bacee0-26f1-4754-8764-191bbf3fb194,completed,PASSED,PASSED,2,4,2,True,False,0,0,0,1,8682,171.1759,3.3758,171.8572,4,2,
+products,D,4e4fb67c-7cbb-4a13-a2c3-002b3d40a6cd,blocked,UNFINISHED,NOT_RUN,0,0,0,False,False,0,0,0,0,0,1.8537,1.511,2.5315,0,0,LLM request failed (HTTP 400)
+products,E,6dc14a85-dc1a-4ed5-a038-31f303aded28,completed,PASSED,PASSED,2,4,2,True,False,0,0,0,1,0,7.0602,2.9332,7.7516,0,0,
+files,A,40ecc470-bb87-45c7-b26b-f0bae30fb8e2,human_review_required,HUMAN_REVIEW_REQUIRED,PASSED,2,2,1,False,True,1,1,0,1,812,32.378,30.7205,33.061,1,0,
+files,B,b24d4160-4ffe-43ee-970f-b7d93a03c2c4,human_review_required,HUMAN_REVIEW_REQUIRED,PASSED,2,4,2,False,True,1,1,0,1,14489,94.7203,63.0763,95.4095,6,2,
+calculator,A,c730d818-843e-4a51-905a-dda046cd65b2,completed,PASSED,PASSED,2,4,2,True,False,0,0,0,1,909,30.8194,28.8754,31.6769,1,0,
+imports,A,f80f2077-9c56-485f-be07-e22a541ba1b9,completed,PASSED,PASSED,2,4,2,True,False,0,0,0,1,1053,18.5807,16.8211,19.2607,1,0,
+calculator,E,f2db9197-4683-4cc8-881f-3384cd6c0318,completed,PASSED,PASSED,2,4,2,True,False,0,0,0,1,0,6.2498,4.4821,7.0373,0,0,
+calculator,B,abf3561a-b69d-443e-9b0c-0f3457d190a0,completed,PASSED,PASSED,2,4,2,True,False,0,0,0,1,6486,75.2162,3.9432,75.8862,3,1,
+imports,C,2df4c0b5-a4b8-4f7a-a324-df7874cc84ae,blocked,BLOCKED,PASSED,2,2,1,False,True,0,1,1,2,8628,80.4866,39.3738,81.1842,4,2,Source variant not audited for local execution: legacy_imports.py Use a reviewed isolated remote runner for external code.
+imports,E,6944fc0c-fc04-45f3-8c7e-e00c7d825238,human_review_required,HUMAN_REVIEW_REQUIRED,PASSED,2,2,1,False,True,0,1,0,1,0,4.474,2.3014,5.215,0,0,
+files,D,2cda1d91-60f1-4d1e-aac4-8b8183acd7c3,blocked,BLOCKED,PASSED,2,2,1,False,True,1,1,1,2,11653,125.3646,60.9569,126.2222,6,0,Source variant not audited for local execution: files.py Use a reviewed isolated remote runner for external code.
+semantics,E,3ea7b641-5b1b-4c35-8eb2-51a27e933888,human_review_required,HUMAN_REVIEW_REQUIRED,PASSED,3,3,1,False,True,2,0,0,1,0,4.1494,2.2054,5.0272,0,0,
+semantics,B,a9130ffc-68eb-44ee-8573-b20add33f14f,human_review_required,HUMAN_REVIEW_REQUIRED,PASSED,3,3,1,False,True,2,0,0,1,12269,123.9317,31.2725,124.8869,5,2,
+products,B,63167465-accd-48bb-ad38-928fe6c711ee,completed,PASSED,PASSED,2,4,2,True,False,0,0,0,1,7038,134.8567,10.6646,66.8617,3,1,
+semantics,D,c05eded1-e7b1-4303-b8c2-ae0fe6453a02,completed,PASSED,PASSED,3,9,3,True,True,2,0,1,2,13324,150.063,64.7446,150.8717,6,0,

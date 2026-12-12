@@ -1,0 +1,67 @@
+{
+  "migration_id": "e3bd91fc-8e4d-4d2c-b899-c6d69868a61a",
+  "model": "qwen/qwen3.8-27b",
+  "status": "awaiting_approval",
+  "baseline": {
+    "verdict": "BLOCKED",
+    "reason": "Docker sandbox unavailable; no host execution",
+    "exit_code": null,
+    "stdout": "",
+    "stderr": "",
+    "tests_run": 0,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration": 0.0,
+    "coverage": null,
+    "test_ids": []
+  },
+  "plan": [
+    {
+      "id": "calc-xrange",
+      "description": "Replace xrange(count) with range(count) in squares() (line 7).",
+      "files": [
+        "calculator.py"
+      ],
+      "priority": 2,
+      "dependencies": [],
+      "risk": "low",
+      "transformation": "python2_to_3",
+      "acceptance": [
+        "Python 3 syntax",
+        "No changed test assertions",
+        "Baseline comparison"
+      ],
+      "tests": [
+        "unittest discovery"
+      ],
+      "human_review": false,
+      "status": "pending",
+      "attempts": 0
+    },
+    {
+      "id": "calc-print",
+      "description": "Convert print value statement in announce() (line 11) to print(value) function call.",
+      "files": [
+        "calculator.py"
+      ],
+      "priority": 2,
+      "dependencies": [
+        "calc-xrange"
+      ],
+      "risk": "low",
+      "transformation": "python2_to_3",
+      "acceptance": [
+        "Python 3 syntax",
+        "No changed test assertions",
+        "Baseline comparison"
+      ],
+      "tests": [
+        "unittest discovery"
+      ],
+      "human_review": false,
+      "status": "pending",
+      "attempts": 0
+    }
+  ]
+}

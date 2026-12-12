@@ -1,0 +1,369 @@
+{
+  "migration_id": "4e4fb67c-7cbb-4a13-a2c3-002b3d40a6cd",
+  "status": "blocked",
+  "analysis": {
+    "files": [
+      "products.py",
+      "test_products.py"
+    ],
+    "inventory": [
+      {
+        "file": "products.py",
+        "symbols": [
+          {
+            "name": "inventory_total",
+            "kind": "FunctionDef",
+            "line": 1
+          },
+          {
+            "name": "contains",
+            "kind": "FunctionDef",
+            "line": 5
+          }
+        ],
+        "imports": [],
+        "tree_sitter_errors": null,
+        "python3_syntax": true,
+        "complexity": [
+          {
+            "name": "inventory_total",
+            "complexity": 2,
+            "line": 1
+          },
+          {
+            "name": "contains",
+            "complexity": 1,
+            "line": 5
+          }
+        ],
+        "maintainability": 81.85633424453339,
+        "lines": 6,
+        "sha256": "69c42e9f9236f8843fd2f7d6beb1a845bce1599ce3e0ab626dec2d8c64c4dc20"
+      },
+      {
+        "file": "test_products.py",
+        "symbols": [
+          {
+            "name": "ProductTests",
+            "kind": "ClassDef",
+            "line": 5
+          },
+          {
+            "name": "test_total",
+            "kind": "FunctionDef",
+            "line": 6
+          },
+          {
+            "name": "test_contains",
+            "kind": "FunctionDef",
+            "line": 9
+          }
+        ],
+        "imports": [
+          {
+            "line": 1,
+            "text": "import unittest"
+          },
+          {
+            "line": 2,
+            "text": "from products import inventory_total, contains"
+          }
+        ],
+        "tree_sitter_errors": null,
+        "python3_syntax": true,
+        "complexity": [
+          {
+            "name": "ProductTests",
+            "complexity": 2,
+            "line": 5
+          },
+          {
+            "name": "test_total",
+            "complexity": 1,
+            "line": 6
+          },
+          {
+            "name": "test_contains",
+            "complexity": 1,
+            "line": 9
+          }
+        ],
+        "maintainability": 100.0,
+        "lines": 10,
+        "sha256": "5c03d2cca3da2f5b39dd66a81721b9cc17476ec758eb4fbae97b90f91b72d6a1"
+      }
+    ],
+    "issues": [],
+    "dependency_graph": [
+      {
+        "source": "test_products.py",
+        "import": "import unittest"
+      },
+      {
+        "source": "test_products.py",
+        "import": "from products import inventory_total, contains"
+      }
+    ],
+    "dependencies": {},
+    "tests": [
+      "test_products.py"
+    ],
+    "skipped": [],
+    "risk": "medium",
+    "metrics": {
+      "python_files": 2,
+      "lines": 16,
+      "legacy_issues": 0,
+      "test_files": 1
+    },
+    "missing_information": [
+      "Dependency compatibility needs human review",
+      "Runtime equivalence is not static proof"
+    ],
+    "parser": "ast only"
+  },
+  "plan": [],
+  "baseline": null,
+  "tests": [],
+  "changes": [],
+  "decisions": [],
+  "final": null,
+  "tokens": 0,
+  "execution_time": 1.510994500000379,
+  "runner": {
+    "name": "local",
+    "available": true,
+    "isolated": false,
+    "trusted_fixtures_only": true,
+    "interpreters": {
+      "2.7": {
+        "path": "%USERPROFILE%\\AppData\\Local\\LegacyPilot Python27\\python.exe",
+        "version": [
+          2,
+          7,
+          18
+        ],
+        "available": true
+      },
+      "3": {
+        "version": [
+          3,
+          14,
+          0
+        ],
+        "path": "%PROJECT_ROOT%\\.venv\\Scripts\\python.exe",
+        "available": true
+      }
+    },
+    "project_authorized": true,
+    "security_limitations": [
+      "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+      "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+      "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+    ]
+  },
+  "fixture_authorization": {
+    "fixture_id": "products",
+    "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+    "status": "developer_approved",
+    "files": [
+      "products.py",
+      "test_products.py"
+    ],
+    "origin_path": "%PROJECT_ROOT%\\runtime\\projects\\b0ea6e60-9276-43c7-9796-5e95500fb9c0",
+    "workspace_path": "%PROJECT_ROOT%\\runtime\\workspaces\\957246aa-094b-4ad6-bc4e-9fe4921359a4",
+    "source": "trusted-fixture:products"
+  },
+  "errors": [
+    "LLM request failed (HTTP 400)"
+  ],
+  "configuration": "D",
+  "fixture": "products",
+  "model": "qwen/qwen3.8-27b",
+  "provider": "groq",
+  "measured_at": "2026-12-10T22:38:08.733697+00:00",
+  "wall_seconds": 2.5315374999918276,
+  "protocol": {
+    "temperature": 0.0,
+    "max_tokens": 30000,
+    "max_attempts": 3,
+    "max_output_tokens": 2048,
+    "max_run_seconds": 600,
+    "rate_limit_retries": 3,
+    "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa"
+  },
+  "events": [
+    {
+      "id": 682,
+      "agent": "user",
+      "kind": "start",
+      "payload": {}
+    },
+    {
+      "id": 683,
+      "agent": "preflight",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 684,
+      "agent": "preflight",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 685,
+      "agent": "analyze",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 686,
+      "agent": "legacy_analyst",
+      "kind": "tool",
+      "payload": {
+        "name": "scan_repository",
+        "arguments": {
+          "use_tree_sitter": false
+        },
+        "result": {
+          "files": [
+            "products.py",
+            "test_products.py"
+          ],
+          "inventory": [
+            {
+              "file": "products.py",
+              "symbols": [
+                {
+                  "name": "inventory_total",
+                  "kind": "FunctionDef",
+                  "line": 1
+                },
+                {
+                  "name": "contains",
+                  "kind": "FunctionDef",
+                  "line": 5
+                }
+              ],
+              "imports": [],
+              "tree_sitter_errors": null,
+              "python3_syntax": true,
+              "complexity": [
+                {
+                  "name": "inventory_total",
+                  "complexity": 2,
+                  "line": 1
+                },
+                {
+                  "name": "contains",
+                  "complexity": 1,
+                  "line": 5
+                }
+              ],
+              "maintainability": 81.85633424453339,
+              "lines": 6,
+              "sha256": "69c42e9f9236f8843fd2f7d6beb1a845bce1599ce3e0ab626dec2d8c64c4dc20"
+            },
+            {
+              "file": "test_products.py",
+              "symbols": [
+                {
+                  "name": "ProductTests",
+                  "kind": "ClassDef",
+                  "line": 5
+                },
+                {
+                  "name": "test_total",
+                  "kind": "FunctionDef",
+                  "line": 6
+                },
+                {
+                  "name": "test_contains",
+                  "kind": "FunctionDef",
+                  "line": 9
+                }
+              ],
+              "imports": [
+                {
+                  "line": 1,
+                  "text": "import unittest"
+                },
+                {
+                  "line": 2,
+                  "text": "from products import inventory_total, contains"
+                }
+              ],
+              "tree_sitter_errors": null,
+              "python3_syntax": true,
+              "complexity": [
+                {
+                  "name": "ProductTests",
+                  "complexity": 2,
+                  "line": 5
+                },
+                {
+                  "name": "test_total",
+                  "complexity": 1,
+                  "line": 6
+                },
+                {
+                  "name": "test_contains",
+                  "complexity": 1,
+                  "line": 9
+                }
+              ],
+              "maintainability": 100.0,
+              "lines": 10,
+              "sha256": "5c03d2cca3da2f5b39dd66a81721b9cc17476ec758eb4fbae97b90f91b72d6a1"
+            }
+          ],
+          "issues": [],
+          "dependency_graph": [
+            {
+              "source": "test_products.py",
+              "import": "import unittest"
+            },
+            {
+              "source": "test_products.py",
+              "import": "from products import inventory_total, contains"
+            }
+          ],
+          "dependencies": {},
+          "tests": [
+            "test_products.py"
+          ],
+          "skipped": [],
+          "risk": "medium",
+          "metrics": {
+            "python_files": 2,
+            "lines": 16,
+            "legacy_issues": 0,
+            "test_files": 1
+          },
+          "missing_information": [
+            "Dependency compatibility needs human review",
+            "Runtime equivalence is not static proof"
+          ],
+          "parser": "ast only"
+        },
+        "duration": 0.027736099989851937,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 687,
+      "agent": "workflow",
+      "kind": "error",
+      "payload": {
+        "type": "ProviderError",
+        "message": "LLM request failed (HTTP 400)",
+        "retry_after": null,
+        "http_status": null
+      }
+    }
+  ],
+  "created_at": "2026-12-10T22:38:06.879987+00:00",
+  "elapsed_from_creation_seconds": 1.85371,
+  "timing_note": "Actual host wall timestamps: migration row creation to report measurement; includes provider waits, approvals, retry delays and control overhead. Original execution_time undercounts pre-approval phases in the study engine and is retained for transparency."
+}

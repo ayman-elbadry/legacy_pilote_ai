@@ -1,0 +1,9 @@
+﻿{
+    "status":  "Valid",
+    "signer":  "CN=Python Software Foundation, O=Python Software Foundation, L=Wolfeboro, S=New Hampshire, C=US",
+    "sha256":  "B74A3AFA1E0BF2A6FC566A7B70D15C9BFABBA3756FB077797D16FFFA27800C05",
+    "md5":  "A425C758D38F8E28B56F4724B499239A",
+    "source":  "https://www.python.org/ftp/python/2.7.18/python-2.7.18.amd64.msi",
+    "installation":  "Per-user, dedicated LegacyPilot Python27 directory; explicit user approval",
+    "date":  "2026-12-10"
+}

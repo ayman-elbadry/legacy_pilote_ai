@@ -1,0 +1,7 @@
+{
+  "legacy_imports.py": [
+    "import ConfigParser\nimport Queue\nfrom StringIO import StringIO\n\n\ndef parse_config(text):\n    config = ConfigParser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = Queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+    "import configparser\nimport queue\nfrom io import StringIO\n\n\ndef parse_config(text):\n    config = configparser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+    "import configparser\nimport queue\nfrom io import StringIO\n\n\ndef parse_config(text):\n    config = configparser.ConfigParser()\n    config.read_file(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = queue.Queue()\n    pending.put(value)\n    return pending.get()\n"
+  ]
+}

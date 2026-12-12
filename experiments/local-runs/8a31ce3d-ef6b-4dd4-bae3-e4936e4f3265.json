@@ -1,0 +1,471 @@
+{
+  "migration_id": "8a31ce3d-ef6b-4dd4-bae3-e4936e4f3265",
+  "status": "human_review_required",
+  "analysis": null,
+  "plan": [
+    {
+      "id": "fissix-only",
+      "description": "Fissix-only reference",
+      "files": [
+        "files.py"
+      ],
+      "priority": 1,
+      "risk": "high",
+      "human_review": true,
+      "dependencies": [],
+      "acceptance": [
+        "Same baseline tests pass"
+      ],
+      "status": "failed",
+      "attempts": 1
+    }
+  ],
+  "baseline": {
+    "verdict": "PASSED",
+    "reason": "Actual unittest execution of an audited trusted fixture",
+    "exit_code": 0,
+    "stdout": "LEGACYPILOT_RESULT={\"failures\": 0, \"skipped\": 0, \"errors\": 0, \"tests_run\": 2, \"test_ids\": [\"test_files.FileTests.test_count\", \"test_files.FileTests.test_list_contract\"]}\n",
+    "stderr": "test_count (test_files.FileTests) ... ok\ntest_list_contract (test_files.FileTests) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+    "tests_run": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration": 0.19975390000035986,
+    "coverage": null,
+    "test_ids": [
+      "test_files.FileTests.test_count",
+      "test_files.FileTests.test_list_contract"
+    ],
+    "runner": "local",
+    "python_version": "2.7.18",
+    "trust_status": "developer_approved",
+    "security_limitations": [
+      "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+      "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+      "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+    ],
+    "evidence": {
+      "fixture_id": "files",
+      "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+      "status": "developer_approved",
+      "files": [
+        "files.py",
+        "test_files.py"
+      ]
+    }
+  },
+  "tests": [
+    {
+      "verdict": "FAILED",
+      "reason": "Actual unittest execution of an audited trusted fixture",
+      "exit_code": 1,
+      "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 2, \"failures\": 1, \"errors\": 1, \"skipped\": 0, \"test_ids\": [\"test_files.FileTests.test_count\", \"test_files.FileTests.test_list_contract\"]}\n",
+      "stderr": "test_count (test_files.FileTests.test_count) ... ERROR\ntest_list_contract (test_files.FileTests.test_list_contract) ... FAIL\n\n======================================================================\nERROR: test_count (test_files.FileTests.test_count)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-r4iuegkl\\test_files.py\", line 10, in test_count\n    self.assertEqual(count_lines('a\\n\\nb'), 2)\n                     ~~~~~~~~~~~^^^^^^^^^^\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-r4iuegkl\\files.py\", line 6, in count_lines\n    return len(normalized_lines(text))\nTypeError: object of type 'filter' has no len()\n\n======================================================================\nFAIL: test_list_contract (test_files.FileTests.test_list_contract)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-r4iuegkl\\test_files.py\", line 7, in test_list_contract\n    self.assertEqual(normalized_lines(' a\\n\\n b '), ['a', 'b'])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: <filter object at 0x0000024A6FBA12D0> != ['a', 'b']\n\n----------------------------------------------------------------------\nRan 2 tests in 0.002s\n\nFAILED (failures=1, errors=1)\n",
+      "tests_run": 2,
+      "failures": 1,
+      "errors": 1,
+      "skipped": 0,
+      "duration": 0.24806879999232478,
+      "coverage": null,
+      "test_ids": [
+        "test_files.FileTests.test_count",
+        "test_files.FileTests.test_list_contract"
+      ],
+      "runner": "local",
+      "python_version": "3.14.0",
+      "trust_status": "developer_approved",
+      "security_limitations": [
+        "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+        "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+        "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+      ],
+      "evidence": {
+        "fixture_id": "files",
+        "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+        "status": "developer_approved",
+        "files": [
+          "files.py",
+          "test_files.py"
+        ]
+      }
+    }
+  ],
+  "changes": [],
+  "decisions": [],
+  "final": {
+    "verdict": "HUMAN_REVIEW_REQUIRED",
+    "reason": "Task failed; checkpoint restored",
+    "task": "fissix-only",
+    "verification": {
+      "verdict": "FAILED",
+      "reason": "Tests fail after transformation",
+      "result": {
+        "verdict": "FAILED",
+        "reason": "Actual unittest execution of an audited trusted fixture",
+        "exit_code": 1,
+        "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 2, \"failures\": 1, \"errors\": 1, \"skipped\": 0, \"test_ids\": [\"test_files.FileTests.test_count\", \"test_files.FileTests.test_list_contract\"]}\n",
+        "stderr": "test_count (test_files.FileTests.test_count) ... ERROR\ntest_list_contract (test_files.FileTests.test_list_contract) ... FAIL\n\n======================================================================\nERROR: test_count (test_files.FileTests.test_count)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-r4iuegkl\\test_files.py\", line 10, in test_count\n    self.assertEqual(count_lines('a\\n\\nb'), 2)\n                     ~~~~~~~~~~~^^^^^^^^^^\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-r4iuegkl\\files.py\", line 6, in count_lines\n    return len(normalized_lines(text))\nTypeError: object of type 'filter' has no len()\n\n======================================================================\nFAIL: test_list_contract (test_files.FileTests.test_list_contract)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-r4iuegkl\\test_files.py\", line 7, in test_list_contract\n    self.assertEqual(normalized_lines(' a\\n\\n b '), ['a', 'b'])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: <filter object at 0x0000024A6FBA12D0> != ['a', 'b']\n\n----------------------------------------------------------------------\nRan 2 tests in 0.002s\n\nFAILED (failures=1, errors=1)\n",
+        "tests_run": 2,
+        "failures": 1,
+        "errors": 1,
+        "skipped": 0,
+        "duration": 0.24806879999232478,
+        "coverage": null,
+        "test_ids": [
+          "test_files.FileTests.test_count",
+          "test_files.FileTests.test_list_contract"
+        ],
+        "runner": "local",
+        "python_version": "3.14.0",
+        "trust_status": "developer_approved",
+        "security_limitations": [
+          "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+          "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+          "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+        ],
+        "evidence": {
+          "fixture_id": "files",
+          "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+          "status": "developer_approved",
+          "files": [
+            "files.py",
+            "test_files.py"
+          ]
+        }
+      }
+    },
+    "partial": true
+  },
+  "tokens": 0,
+  "execution_time": 8.221246200002497,
+  "runner": {
+    "name": "local",
+    "available": true,
+    "isolated": false,
+    "trusted_fixtures_only": true,
+    "interpreters": {
+      "2.7": {
+        "path": "%USERPROFILE%\\AppData\\Local\\LegacyPilot Python27\\python.exe",
+        "version": [
+          2,
+          7,
+          18
+        ],
+        "available": true
+      },
+      "3": {
+        "version": [
+          3,
+          14,
+          0
+        ],
+        "path": "%PROJECT_ROOT%\\.venv\\Scripts\\python.exe",
+        "available": true
+      }
+    },
+    "project_authorized": true,
+    "security_limitations": [
+      "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+      "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+      "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+    ]
+  },
+  "fixture_authorization": {
+    "fixture_id": "files",
+    "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+    "status": "developer_approved",
+    "files": [
+      "files.py",
+      "test_files.py"
+    ],
+    "origin_path": "%PROJECT_ROOT%\\runtime\\projects\\404f0ed2-2e5f-40fc-9541-fd21fc7406fb",
+    "workspace_path": "%PROJECT_ROOT%\\runtime\\workspaces\\a27f0c04-963b-4ee3-951b-693f45c37e36",
+    "source": "trusted-fixture:files"
+  },
+  "errors": [],
+  "configuration": "E",
+  "fixture": "files",
+  "model": "qwen/qwen3.8-27b",
+  "provider": "groq",
+  "measured_at": "2026-12-10T22:27:21.819887+00:00",
+  "wall_seconds": 18.761912799993297,
+  "protocol": {
+    "temperature": 0.0,
+    "max_tokens": 30000,
+    "max_attempts": 3,
+    "max_output_tokens": 2048,
+    "max_run_seconds": 600,
+    "rate_limit_retries": 3,
+    "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa"
+  },
+  "events": [
+    {
+      "id": 413,
+      "agent": "user",
+      "kind": "start",
+      "payload": {}
+    },
+    {
+      "id": 414,
+      "agent": "preflight",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 415,
+      "agent": "preflight",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 416,
+      "agent": "single_prepare",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 417,
+      "agent": "single_prepare",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 418,
+      "agent": "baseline",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 419,
+      "agent": "regression_verifier",
+      "kind": "baseline",
+      "payload": {
+        "verdict": "PASSED",
+        "reason": "Actual unittest execution of an audited trusted fixture",
+        "exit_code": 0,
+        "stdout": "LEGACYPILOT_RESULT={\"failures\": 0, \"skipped\": 0, \"errors\": 0, \"tests_run\": 2, \"test_ids\": [\"test_files.FileTests.test_count\", \"test_files.FileTests.test_list_contract\"]}\n",
+        "stderr": "test_count (test_files.FileTests) ... ok\ntest_list_contract (test_files.FileTests) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+        "tests_run": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duration": 0.19975390000035986,
+        "coverage": null,
+        "test_ids": [
+          "test_files.FileTests.test_count",
+          "test_files.FileTests.test_list_contract"
+        ],
+        "runner": "local",
+        "python_version": "2.7.18",
+        "trust_status": "developer_approved",
+        "security_limitations": [
+          "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+          "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+          "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+        ],
+        "evidence": {
+          "fixture_id": "files",
+          "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+          "status": "developer_approved",
+          "files": [
+            "files.py",
+            "test_files.py"
+          ]
+        }
+      }
+    },
+    {
+      "id": 420,
+      "agent": "baseline",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 421,
+      "agent": "approval",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 422,
+      "agent": "developer-review",
+      "kind": "plan_review",
+      "payload": {
+        "authorization": "Explicit user mission 2026-12-10, approved-fixture experiment",
+        "plan": [
+          {
+            "id": "fissix-only",
+            "description": "Fissix-only reference",
+            "files": [
+              "files.py"
+            ],
+            "priority": 1,
+            "risk": "high",
+            "human_review": true,
+            "dependencies": [],
+            "acceptance": [
+              "Same baseline tests pass"
+            ],
+            "status": "pending",
+            "attempts": 0
+          }
+        ],
+        "approved": true,
+        "risk_acknowledgment": "Integer-division contract in audited fixture tests"
+      }
+    },
+    {
+      "id": 423,
+      "agent": "user",
+      "kind": "approve",
+      "payload": {
+        "approved": true,
+        "excluded_tasks": [],
+        "acknowledge_risks": true
+      }
+    },
+    {
+      "id": 424,
+      "agent": "approval",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 425,
+      "agent": "approval",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 426,
+      "agent": "select",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 427,
+      "agent": "select",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 428,
+      "agent": "checkpoint",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 429,
+      "agent": "checkpoint",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 430,
+      "agent": "transform",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 431,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "files.py"
+        },
+        "result": "def normalized_lines(text):\n    return filter(None, [line.strip() for line in text.splitlines()])\n\n\ndef count_lines(text):\n    return len(normalized_lines(text))\n",
+        "duration": 0.0006671000010101125,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 432,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "deterministic_migration",
+        "arguments": {
+          "source": "def normalized_lines(text):\n    return filter(None, [line.strip() for line in text.splitlines()])\n\n\ndef count_lines(text):\n    return len(normalized_lines(text))\n"
+        },
+        "result": "def normalized_lines(text):\n    return filter(None, [line.strip() for line in text.splitlines()])\n\n\ndef count_lines(text):\n    return len(normalized_lines(text))\n",
+        "duration": 0.04850969999097288,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 433,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "apply_patch",
+        "arguments": {
+          "proposal": {
+            "summary": "Targeted Fissix Python migration",
+            "edits": []
+          },
+          "allowed_files": [
+            "files.py"
+          ]
+        },
+        "result": [],
+        "duration": 6.330000178422779e-05,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 434,
+      "agent": "code_transformer",
+      "kind": "decision",
+      "payload": {
+        "summary": "Targeted Fissix Python migration",
+        "files": [
+          "files.py"
+        ]
+      }
+    },
+    {
+      "id": 435,
+      "agent": "transform",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 436,
+      "agent": "verify",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 437,
+      "agent": "verify",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 438,
+      "agent": "rollback",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 439,
+      "agent": "workflow",
+      "kind": "rollback",
+      "payload": {
+        "commit": "fdefac5a7fe0ebb635c87a40ab4ec2895f55254d",
+        "task": "fissix-only"
+      }
+    },
+    {
+      "id": 440,
+      "agent": "rollback",
+      "kind": "completed",
+      "payload": {}
+    }
+  ],
+  "created_at": "2026-12-10T22:27:05.740838+00:00",
+  "elapsed_from_creation_seconds": 16.079049,
+  "timing_note": "Actual host wall timestamps: migration row creation to report measurement; includes provider waits, approvals, retry delays and control overhead. Original execution_time undercounts pre-approval phases in the study engine and is retained for transparency."
+}

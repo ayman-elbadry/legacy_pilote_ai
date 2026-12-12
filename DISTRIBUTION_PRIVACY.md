@@ -1,0 +1,3 @@
+# Distribution privacy
+
+Raw original evidence is preserved in the developer workspace. This distribution redacts local user/project path prefixes in text evidence; verdicts, test IDs, failures, model outputs, tokens and durations are retained. Public proof checksums describe the redacted copies. The historical and live-validated engine ZIPs retain their original bytes and SHA256. Private .env, keys, runtime databases, review authority, virtual environments, node_modules, caches, old recordings with personal trace paths and old report editions are excluded. The current video records the actual interface with displayed home prefixes masked; no verdict or activity is simulated.

@@ -1,0 +1,63 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: pilot
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: legacypilot
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U pilot -d legacypilot"]
+      interval: 5s
+      retries: 10
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg://pilot:${POSTGRES_PASSWORD}@postgres/legacypilot
+      DATA_DIR: /data
+      TEST_RUNNER: docker
+      API_TOKEN: ${API_TOKEN:-}
+      LLM_PROVIDER: ${LLM_PROVIDER:-groq}
+      LLM_MODEL: ${LLM_MODEL:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+    volumes:
+      - ${DATA_HOST_PATH:?Set DATA_HOST_PATH to an absolute host directory}:/data
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports: ["127.0.0.1:8080:80"]
+    depends_on: [api]
+  worker:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile.worker
+    environment:
+      DATABASE_URL: postgresql+psycopg://pilot:${POSTGRES_PASSWORD}@postgres/legacypilot
+      DATA_DIR: /data
+      TEST_RUNNER: docker
+      SANDBOX_HOST_DATA_DIR: ${DATA_HOST_PATH}
+      LLM_PROVIDER: ${LLM_PROVIDER:-groq}
+      LLM_MODEL: ${LLM_MODEL:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      MAX_TOKENS_PER_RUN: ${MAX_TOKENS_PER_RUN:-30000}
+    volumes:
+      - ${DATA_HOST_PATH}:/data
+      # Privileged control plane ONLY. This mount is never inherited by test containers.
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on:
+      postgres:
+        condition: service_healthy
+volumes:
+  pgdata:
+# The trusted worker can launch containers and must be treated as privileged infrastructure.
+# Source code is parsed by it; imported tests execute only in a separate restricted sandbox.

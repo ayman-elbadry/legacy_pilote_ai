@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-10T22:35:22.354031+00:00",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "runner": {
+    "name": "local",
+    "available": true,
+    "isolated": false,
+    "trusted_fixtures_only": true,
+    "interpreters": {
+      "2.7": {
+        "path": "%USERPROFILE%\\AppData\\Local\\LegacyPilot Python27\\python.exe",
+        "version": [
+          2,
+          7,
+          18
+        ],
+        "available": true
+      },
+      "3": {
+        "version": [
+          3,
+          14,
+          0
+        ],
+        "path": "%PROJECT_ROOT%\\.venv\\Scripts\\python.exe",
+        "available": true
+      }
+    },
+    "project_authorized": false,
+    "security_limitations": [
+      "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+      "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+      "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+    ]
+  },
+  "interpreters": {
+    "2.7": {
+      "path": "%USERPROFILE%\\AppData\\Local\\LegacyPilot Python27\\python.exe",
+      "version": [
+        2,
+        7,
+        18
+      ],
+      "available": true
+    },
+    "3": {
+      "version": [
+        3,
+        14,
+        0
+      ],
+      "path": "%PROJECT_ROOT%\\.venv\\Scripts\\python.exe",
+      "available": true
+    }
+  },
+  "default_python": {
+    "version": [
+      3,
+      14,
+      0
+    ],
+    "path": "C:\\Python314\\python.exe"
+  },
+  "docker_command_found": false,
+  "fixture_ids": [
+    "calculator",
+    "files",
+    "imports",
+    "products",
+    "semantics"
+  ],
+  "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+  "trusted_fixtures_only": true,
+  "test_timeout_seconds": 20,
+  "installation_authorization": "Explicit user approval 2026-12-10; Python 2.7.18 per-user dedicated directory, no PATH/association change"
+}

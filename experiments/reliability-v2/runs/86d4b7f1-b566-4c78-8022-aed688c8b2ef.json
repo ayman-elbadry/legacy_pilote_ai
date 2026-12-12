@@ -1,0 +1,528 @@
+{
+  "migration_id": "86d4b7f1-b566-4c78-8022-aed688c8b2ef",
+  "status": "human_review_required",
+  "analysis": null,
+  "plan": [
+    {
+      "id": "fissix-only",
+      "description": "Fissix-only reference",
+      "files": [
+        "legacy_imports.py"
+      ],
+      "priority": 1,
+      "risk": "high",
+      "human_review": true,
+      "dependencies": [],
+      "acceptance": [
+        "Same baseline tests pass"
+      ],
+      "status": "failed",
+      "attempts": 1
+    }
+  ],
+  "baseline": {
+    "verdict": "PASSED",
+    "reason": "Actual unittest execution of an audited trusted fixture",
+    "exit_code": 0,
+    "stdout": "LEGACYPILOT_RESULT={\"failures\": 0, \"skipped\": 0, \"errors\": 0, \"tests_run\": 2, \"test_ids\": [\"test_legacy_imports.ImportTests.test_config\", \"test_legacy_imports.ImportTests.test_queue\"]}\n",
+    "stderr": "test_config (test_legacy_imports.ImportTests) ... ok\ntest_queue (test_legacy_imports.ImportTests) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+    "tests_run": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration": 0.2329161999950884,
+    "coverage": null,
+    "test_ids": [
+      "test_legacy_imports.ImportTests.test_config",
+      "test_legacy_imports.ImportTests.test_queue"
+    ],
+    "runner": "local",
+    "python_version": "2.7.18",
+    "trust_status": "developer_approved",
+    "security_limitations": [
+      "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+      "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+      "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+    ],
+    "evidence": {
+      "fixture_id": "imports",
+      "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+      "status": "developer_approved",
+      "files": [
+        "legacy_imports.py",
+        "test_legacy_imports.py"
+      ]
+    }
+  },
+  "tests": [
+    {
+      "verdict": "FAILED",
+      "reason": "Actual unittest execution of an audited trusted fixture",
+      "exit_code": 1,
+      "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 2, \"failures\": 0, \"errors\": 1, \"skipped\": 0, \"test_ids\": [\"test_legacy_imports.ImportTests.test_config\", \"test_legacy_imports.ImportTests.test_queue\"]}\n",
+      "stderr": "test_config (test_legacy_imports.ImportTests.test_config) ... ERROR\ntest_queue (test_legacy_imports.ImportTests.test_queue) ... ok\n\n======================================================================\nERROR: test_config (test_legacy_imports.ImportTests.test_config)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-z2yjyywp\\test_legacy_imports.py\", line 7, in test_config\n    self.assertEqual(parse_config('[app]\\nname = legacy\\n'), 'legacy')\n                     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-z2yjyywp\\legacy_imports.py\", line 8, in parse_config\n    config.readfp(StringIO(text))\n    ^^^^^^^^^^^^^\nAttributeError: 'ConfigParser' object has no attribute 'readfp'. Did you mean: 'read'?\n\n----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nFAILED (errors=1)\n",
+      "tests_run": 2,
+      "failures": 0,
+      "errors": 1,
+      "skipped": 0,
+      "duration": 0.24367589999746997,
+      "coverage": null,
+      "test_ids": [
+        "test_legacy_imports.ImportTests.test_config",
+        "test_legacy_imports.ImportTests.test_queue"
+      ],
+      "runner": "local",
+      "python_version": "3.14.0",
+      "trust_status": "developer_approved",
+      "security_limitations": [
+        "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+        "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+        "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+      ],
+      "evidence": {
+        "fixture_id": "imports",
+        "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+        "status": "developer_approved",
+        "files": [
+          "legacy_imports.py",
+          "test_legacy_imports.py"
+        ]
+      }
+    }
+  ],
+  "changes": [
+    {
+      "task": "fissix-only",
+      "attempt": 1,
+      "agent": "code_transformer",
+      "file": "legacy_imports.py",
+      "old": "import ConfigParser\nimport Queue\nfrom StringIO import StringIO\n\n\ndef parse_config(text):\n    config = ConfigParser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = Queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+      "new": "import configparser\nimport queue\nfrom io import StringIO\n\n\ndef parse_config(text):\n    config = configparser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+      "diff": "--- a/legacy_imports.py\n+++ b/legacy_imports.py\n@@ -1,15 +1,15 @@\n-import ConfigParser\n-import Queue\n-from StringIO import StringIO\n+import configparser\n+import queue\n+from io import StringIO\n \n \n def parse_config(text):\n-    config = ConfigParser.ConfigParser()\n+    config = configparser.ConfigParser()\n     config.readfp(StringIO(text))\n     return config.get('app', 'name')\n \n \n def queue_value(value):\n-    pending = Queue.Queue()\n+    pending = queue.Queue()\n     pending.put(value)\n     return pending.get()\n",
+      "sha256": "bb5f4331fa191b2548df48a04c9a648d4727dff58726f6d53597421e6f529edc"
+    }
+  ],
+  "decisions": [],
+  "final": {
+    "verdict": "HUMAN_REVIEW_REQUIRED",
+    "reason": "Task failed; checkpoint restored",
+    "task": "fissix-only",
+    "verification": {
+      "verdict": "FAILED",
+      "reason": "Tests fail after transformation",
+      "result": {
+        "verdict": "FAILED",
+        "reason": "Actual unittest execution of an audited trusted fixture",
+        "exit_code": 1,
+        "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 2, \"failures\": 0, \"errors\": 1, \"skipped\": 0, \"test_ids\": [\"test_legacy_imports.ImportTests.test_config\", \"test_legacy_imports.ImportTests.test_queue\"]}\n",
+        "stderr": "test_config (test_legacy_imports.ImportTests.test_config) ... ERROR\ntest_queue (test_legacy_imports.ImportTests.test_queue) ... ok\n\n======================================================================\nERROR: test_config (test_legacy_imports.ImportTests.test_config)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-z2yjyywp\\test_legacy_imports.py\", line 7, in test_config\n    self.assertEqual(parse_config('[app]\\nname = legacy\\n'), 'legacy')\n                     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-z2yjyywp\\legacy_imports.py\", line 8, in parse_config\n    config.readfp(StringIO(text))\n    ^^^^^^^^^^^^^\nAttributeError: 'ConfigParser' object has no attribute 'readfp'. Did you mean: 'read'?\n\n----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nFAILED (errors=1)\n",
+        "tests_run": 2,
+        "failures": 0,
+        "errors": 1,
+        "skipped": 0,
+        "duration": 0.24367589999746997,
+        "coverage": null,
+        "test_ids": [
+          "test_legacy_imports.ImportTests.test_config",
+          "test_legacy_imports.ImportTests.test_queue"
+        ],
+        "runner": "local",
+        "python_version": "3.14.0",
+        "trust_status": "developer_approved",
+        "security_limitations": [
+          "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+          "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+          "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+        ],
+        "evidence": {
+          "fixture_id": "imports",
+          "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+          "status": "developer_approved",
+          "files": [
+            "legacy_imports.py",
+            "test_legacy_imports.py"
+          ]
+        }
+      }
+    },
+    "partial": true
+  },
+  "tokens": 0,
+  "execution_time": 2.967965499992715,
+  "runner": {
+    "name": "local",
+    "available": true,
+    "isolated": false,
+    "trusted_fixtures_only": true,
+    "interpreters": {
+      "2.7": {
+        "path": "%USERPROFILE%\\AppData\\Local\\LegacyPilot Python27\\python.exe",
+        "version": [
+          2,
+          7,
+          18
+        ],
+        "available": true
+      },
+      "3": {
+        "version": [
+          3,
+          14,
+          0
+        ],
+        "path": "%PROJECT_ROOT%\\.venv\\Scripts\\python.exe",
+        "available": true
+      }
+    },
+    "project_authorized": true,
+    "security_limitations": [
+      "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+      "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+      "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+    ]
+  },
+  "fixture_authorization": {
+    "fixture_id": "imports",
+    "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+    "status": "developer_approved",
+    "files": [
+      "legacy_imports.py",
+      "test_legacy_imports.py"
+    ],
+    "origin_path": "%PROJECT_ROOT%\\runtime\\projects\\a2070911-02c4-4acd-9cba-5f6c7b2af392",
+    "workspace_path": "%PROJECT_ROOT%\\runtime\\workspaces\\e727a821-e9c9-45f5-a348-0415bd1b5d43",
+    "source": "trusted-fixture:imports"
+  },
+  "errors": [],
+  "configuration": "E",
+  "fixture": "imports",
+  "model": "qwen/qwen3.8-27b",
+  "provider": "groq",
+  "measured_at": "2026-12-11T00:27:05.540689+00:00",
+  "created_at": "2026-12-11T00:27:01.895074+00:00",
+  "elapsed_from_creation_seconds": 3.645615,
+  "wall_seconds": 4.3010522999975365,
+  "protocol": {
+    "temperature": 0.0,
+    "max_tokens": 30000,
+    "max_attempts": 3,
+    "max_output_tokens": 2048,
+    "max_run_seconds": 600,
+    "rate_limit_retries": 3,
+    "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+    "response_mode": "json",
+    "reasoning_effort": "none",
+    "structured_retries": 1,
+    "transport_retries": 1,
+    "risk_detector": "shared-tokenizer-v2"
+  },
+  "events": [
+    {
+      "id": 2650,
+      "agent": "user",
+      "kind": "start",
+      "payload": {},
+      "created_at": "2026-12-11T00:27:02.027972"
+    },
+    {
+      "id": 2651,
+      "agent": "preflight",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T00:27:02.236495"
+    },
+    {
+      "id": 2652,
+      "agent": "preflight",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T00:27:02.409546"
+    },
+    {
+      "id": 2653,
+      "agent": "single_prepare",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T00:27:02.494434"
+    },
+    {
+      "id": 2654,
+      "agent": "single_prepare",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T00:27:02.603621"
+    },
+    {
+      "id": 2655,
+      "agent": "baseline",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T00:27:02.658551"
+    },
+    {
+      "id": 2656,
+      "agent": "regression_verifier",
+      "kind": "baseline",
+      "payload": {
+        "verdict": "PASSED",
+        "reason": "Actual unittest execution of an audited trusted fixture",
+        "exit_code": 0,
+        "stdout": "LEGACYPILOT_RESULT={\"failures\": 0, \"skipped\": 0, \"errors\": 0, \"tests_run\": 2, \"test_ids\": [\"test_legacy_imports.ImportTests.test_config\", \"test_legacy_imports.ImportTests.test_queue\"]}\n",
+        "stderr": "test_config (test_legacy_imports.ImportTests) ... ok\ntest_queue (test_legacy_imports.ImportTests) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+        "tests_run": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duration": 0.2329161999950884,
+        "coverage": null,
+        "test_ids": [
+          "test_legacy_imports.ImportTests.test_config",
+          "test_legacy_imports.ImportTests.test_queue"
+        ],
+        "runner": "local",
+        "python_version": "2.7.18",
+        "trust_status": "developer_approved",
+        "security_limitations": [
+          "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+          "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+          "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+        ],
+        "evidence": {
+          "fixture_id": "imports",
+          "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+          "status": "developer_approved",
+          "files": [
+            "legacy_imports.py",
+            "test_legacy_imports.py"
+          ]
+        }
+      },
+      "created_at": "2026-12-11T00:27:02.936720"
+    },
+    {
+      "id": 2657,
+      "agent": "baseline",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T00:27:03.018988"
+    },
+    {
+      "id": 2658,
+      "agent": "approval",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T00:27:03.066857"
+    },
+    {
+      "id": 2659,
+      "agent": "developer-review",
+      "kind": "plan_review",
+      "payload": {
+        "authorization": "Explicit user mission: approved-fixture developer-reviewed experiment; no external execution",
+        "plan": [
+          {
+            "id": "fissix-only",
+            "description": "Fissix-only reference",
+            "files": [
+              "legacy_imports.py"
+            ],
+            "priority": 1,
+            "risk": "high",
+            "human_review": true,
+            "dependencies": [],
+            "acceptance": [
+              "Same baseline tests pass"
+            ],
+            "status": "pending",
+            "attempts": 0
+          }
+        ],
+        "approved": true,
+        "risk_acknowledgment": "Integer-division contract in audited fixture tests"
+      },
+      "created_at": "2026-12-11T00:27:03.351831"
+    },
+    {
+      "id": 2660,
+      "agent": "user",
+      "kind": "approve",
+      "payload": {
+        "approved": true,
+        "excluded_tasks": [],
+        "acknowledge_risks": true
+      },
+      "created_at": "2026-12-11T00:27:03.475284"
+    },
+    {
+      "id": 2661,
+      "agent": "approval",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T00:27:03.654388"
+    },
+    {
+      "id": 2662,
+      "agent": "approval",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T00:27:03.806564"
+    },
+    {
+      "id": 2663,
+      "agent": "select",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T00:27:03.848167"
+    },
+    {
+      "id": 2664,
+      "agent": "select",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T00:27:03.984521"
+    },
+    {
+      "id": 2665,
+      "agent": "checkpoint",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T00:27:04.025773"
+    },
+    {
+      "id": 2666,
+      "agent": "checkpoint",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T00:27:04.355801"
+    },
+    {
+      "id": 2667,
+      "agent": "transform",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T00:27:04.396268"
+    },
+    {
+      "id": 2668,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "legacy_imports.py"
+        },
+        "result": "import ConfigParser\nimport Queue\nfrom StringIO import StringIO\n\n\ndef parse_config(text):\n    config = ConfigParser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = Queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+        "duration": 0.0007955000037327409,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T00:27:04.434612"
+    },
+    {
+      "id": 2669,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "deterministic_migration",
+        "arguments": {
+          "source": "import ConfigParser\nimport Queue\nfrom StringIO import StringIO\n\n\ndef parse_config(text):\n    config = ConfigParser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = Queue.Queue()\n    pending.put(value)\n    return pending.get()\n"
+        },
+        "result": "import configparser\nimport queue\nfrom io import StringIO\n\n\ndef parse_config(text):\n    config = configparser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+        "duration": 0.033200400008354336,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T00:27:04.538543"
+    },
+    {
+      "id": 2670,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "apply_patch",
+        "arguments": {
+          "proposal": {
+            "summary": "Targeted Fissix Python migration",
+            "edits": [
+              {
+                "file": "legacy_imports.py",
+                "old": "import ConfigParser\nimport Queue\nfrom StringIO import StringIO\n\n\ndef parse_config(text):\n    config = ConfigParser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = Queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+                "new": "import configparser\nimport queue\nfrom io import StringIO\n\n\ndef parse_config(text):\n    config = configparser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = queue.Queue()\n    pending.put(value)\n    return pending.get()\n"
+              }
+            ]
+          },
+          "allowed_files": [
+            "legacy_imports.py"
+          ]
+        },
+        "result": [
+          {
+            "file": "legacy_imports.py",
+            "old": "import ConfigParser\nimport Queue\nfrom StringIO import StringIO\n\n\ndef parse_config(text):\n    config = ConfigParser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = Queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+            "new": "import configparser\nimport queue\nfrom io import StringIO\n\n\ndef parse_config(text):\n    config = configparser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+            "diff": "--- a/legacy_imports.py\n+++ b/legacy_imports.py\n@@ -1,15 +1,15 @@\n-import ConfigParser\n-import Queue\n-from StringIO import StringIO\n+import configparser\n+import queue\n+from io import StringIO\n \n \n def parse_config(text):\n-    config = ConfigParser.ConfigParser()\n+    config = configparser.ConfigParser()\n     config.readfp(StringIO(text))\n     return config.get('app', 'name')\n \n \n def queue_value(value):\n-    pending = Queue.Queue()\n+    pending = queue.Queue()\n     pending.put(value)\n     return pending.get()\n",
+            "sha256": "bb5f4331fa191b2548df48a04c9a648d4727dff58726f6d53597421e6f529edc"
+          }
+        ],
+        "duration": 0.0021794000058434904,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T00:27:04.569019"
+    },
+    {
+      "id": 2671,
+      "agent": "code_transformer",
+      "kind": "decision",
+      "payload": {
+        "summary": "Targeted Fissix Python migration",
+        "files": [
+          "legacy_imports.py"
+        ]
+      },
+      "created_at": "2026-12-11T00:27:04.605346"
+    },
+    {
+      "id": 2672,
+      "agent": "transform",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T00:27:04.683332"
+    },
+    {
+      "id": 2673,
+      "agent": "verify",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T00:27:04.724486"
+    },
+    {
+      "id": 2674,
+      "agent": "verify",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T00:27:05.043646"
+    },
+    {
+      "id": 2675,
+      "agent": "rollback",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T00:27:05.073903"
+    },
+    {
+      "id": 2676,
+      "agent": "workflow",
+      "kind": "rollback",
+      "payload": {
+        "commit": "8a757a691dba632de2f3f15ad9dd5a7e6edfd442",
+        "task": "fissix-only"
+      },
+      "created_at": "2026-12-11T00:27:05.232618"
+    },
+    {
+      "id": 2677,
+      "agent": "rollback",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T00:27:05.316723"
+    }
+  ]
+}

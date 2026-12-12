@@ -1,0 +1,552 @@
+{
+  "migration_id": "f80f2077-9c56-485f-be07-e22a541ba1b9",
+  "status": "completed",
+  "analysis": null,
+  "plan": [
+    {
+      "id": "single-llm",
+      "description": "Single LLM migration baseline",
+      "files": [
+        "legacy_imports.py"
+      ],
+      "priority": 1,
+      "risk": "high",
+      "human_review": true,
+      "dependencies": [],
+      "acceptance": [
+        "Same baseline tests pass"
+      ],
+      "status": "passed",
+      "attempts": 1
+    }
+  ],
+  "baseline": {
+    "verdict": "PASSED",
+    "reason": "Actual unittest execution of an audited trusted fixture",
+    "exit_code": 0,
+    "stdout": "LEGACYPILOT_RESULT={\"failures\": 0, \"skipped\": 0, \"errors\": 0, \"tests_run\": 2, \"test_ids\": [\"test_legacy_imports.ImportTests.test_config\", \"test_legacy_imports.ImportTests.test_queue\"]}\n",
+    "stderr": "test_config (test_legacy_imports.ImportTests) ... ok\ntest_queue (test_legacy_imports.ImportTests) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+    "tests_run": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration": 0.26033050000842195,
+    "coverage": null,
+    "test_ids": [
+      "test_legacy_imports.ImportTests.test_config",
+      "test_legacy_imports.ImportTests.test_queue"
+    ],
+    "runner": "local",
+    "python_version": "2.7.18",
+    "trust_status": "developer_approved",
+    "security_limitations": [
+      "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+      "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+      "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+    ],
+    "evidence": {
+      "fixture_id": "imports",
+      "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+      "status": "developer_approved",
+      "files": [
+        "legacy_imports.py",
+        "test_legacy_imports.py"
+      ]
+    }
+  },
+  "tests": [
+    {
+      "verdict": "PASSED",
+      "reason": "Actual unittest execution of an audited trusted fixture",
+      "exit_code": 0,
+      "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 2, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"test_ids\": [\"test_legacy_imports.ImportTests.test_config\", \"test_legacy_imports.ImportTests.test_queue\"]}\n",
+      "stderr": "test_config (test_legacy_imports.ImportTests.test_config) ... ok\ntest_queue (test_legacy_imports.ImportTests.test_queue) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nOK\n",
+      "tests_run": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration": 0.2345503000105964,
+      "coverage": null,
+      "test_ids": [
+        "test_legacy_imports.ImportTests.test_config",
+        "test_legacy_imports.ImportTests.test_queue"
+      ],
+      "runner": "local",
+      "python_version": "3.14.0",
+      "trust_status": "developer_approved",
+      "security_limitations": [
+        "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+        "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+        "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+      ],
+      "evidence": {
+        "fixture_id": "imports",
+        "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+        "status": "developer_approved",
+        "files": [
+          "legacy_imports.py",
+          "test_legacy_imports.py"
+        ]
+      }
+    }
+  ],
+  "changes": [
+    {
+      "task": "single-llm",
+      "attempt": 1,
+      "agent": "code_transformer",
+      "file": "legacy_imports.py",
+      "old": "import ConfigParser\nimport Queue\nfrom StringIO import StringIO\n\n\ndef parse_config(text):\n    config = ConfigParser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = Queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+      "new": "import configparser\nimport queue\nfrom io import StringIO\n\n\ndef parse_config(text):\n    config = configparser.ConfigParser()\n    config.read_file(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+      "diff": "--- a/legacy_imports.py\n+++ b/legacy_imports.py\n@@ -1,15 +1,15 @@\n-import ConfigParser\n-import Queue\n-from StringIO import StringIO\n+import configparser\n+import queue\n+from io import StringIO\n \n \n def parse_config(text):\n-    config = ConfigParser.ConfigParser()\n-    config.readfp(StringIO(text))\n+    config = configparser.ConfigParser()\n+    config.read_file(StringIO(text))\n     return config.get('app', 'name')\n \n \n def queue_value(value):\n-    pending = Queue.Queue()\n+    pending = queue.Queue()\n     pending.put(value)\n     return pending.get()\n",
+      "sha256": "ff9c99876d1e490693821ae055466a4923b8960d3669f267ed27f989544b403a"
+    }
+  ],
+  "decisions": [],
+  "final": {
+    "verdict": "PASSED",
+    "reason": "Same existing tests pass; equivalence beyond this coverage remains unproven",
+    "global_tests": {
+      "verdict": "PASSED",
+      "reason": "Actual unittest execution of an audited trusted fixture",
+      "exit_code": 0,
+      "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 2, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"test_ids\": [\"test_legacy_imports.ImportTests.test_config\", \"test_legacy_imports.ImportTests.test_queue\"]}\n",
+      "stderr": "test_config (test_legacy_imports.ImportTests.test_config) ... ok\ntest_queue (test_legacy_imports.ImportTests.test_queue) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nOK\n",
+      "tests_run": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration": 0.23138990000006743,
+      "coverage": null,
+      "test_ids": [
+        "test_legacy_imports.ImportTests.test_config",
+        "test_legacy_imports.ImportTests.test_queue"
+      ],
+      "runner": "local",
+      "python_version": "3.14.0",
+      "trust_status": "developer_approved",
+      "security_limitations": [
+        "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+        "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+        "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+      ],
+      "evidence": {
+        "fixture_id": "imports",
+        "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+        "status": "developer_approved",
+        "files": [
+          "legacy_imports.py",
+          "test_legacy_imports.py"
+        ]
+      }
+    },
+    "partial": false,
+    "limitations": [
+      "Passing tests are not proof of complete functional equivalence",
+      "Only unittest discovery is currently supported by the execution runners",
+      "Project dependencies are not installed automatically",
+      "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+      "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+      "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+    ],
+    "runner": {
+      "name": "local",
+      "available": true,
+      "isolated": false,
+      "trusted_fixtures_only": true,
+      "interpreters": {
+        "2.7": {
+          "path": "%USERPROFILE%\\AppData\\Local\\LegacyPilot Python27\\python.exe",
+          "version": [
+            2,
+            7,
+            18
+          ],
+          "available": true
+        },
+        "3": {
+          "version": [
+            3,
+            14,
+            0
+          ],
+          "path": "%PROJECT_ROOT%\\.venv\\Scripts\\python.exe",
+          "available": true
+        }
+      },
+      "project_authorized": true,
+      "security_limitations": [
+        "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+        "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+        "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+      ]
+    },
+    "diff": "diff --git a/legacy_imports.py b/legacy_imports.py\nindex e246e44..65c4412 100644\n--- a/legacy_imports.py\n+++ b/legacy_imports.py\n@@ -1,15 +1,15 @@\n-import ConfigParser\n-import Queue\n-from StringIO import StringIO\n+import configparser\n+import queue\n+from io import StringIO\n \n \n def parse_config(text):\n-    config = ConfigParser.ConfigParser()\n-    config.readfp(StringIO(text))\n+    config = configparser.ConfigParser()\n+    config.read_file(StringIO(text))\n     return config.get('app', 'name')\n \n \n def queue_value(value):\n-    pending = Queue.Queue()\n+    pending = queue.Queue()\n     pending.put(value)\n     return pending.get()"
+  },
+  "tokens": 1053,
+  "execution_time": 16.82111299999815,
+  "runner": {
+    "name": "local",
+    "available": true,
+    "isolated": false,
+    "trusted_fixtures_only": true,
+    "interpreters": {
+      "2.7": {
+        "path": "%USERPROFILE%\\AppData\\Local\\LegacyPilot Python27\\python.exe",
+        "version": [
+          2,
+          7,
+          18
+        ],
+        "available": true
+      },
+      "3": {
+        "version": [
+          3,
+          14,
+          0
+        ],
+        "path": "%PROJECT_ROOT%\\.venv\\Scripts\\python.exe",
+        "available": true
+      }
+    },
+    "project_authorized": true,
+    "security_limitations": [
+      "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+      "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+      "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+    ]
+  },
+  "fixture_authorization": {
+    "fixture_id": "imports",
+    "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+    "status": "developer_approved",
+    "files": [
+      "legacy_imports.py",
+      "test_legacy_imports.py"
+    ],
+    "origin_path": "%PROJECT_ROOT%\\runtime\\projects\\f7604b01-0f8e-48b0-ab82-f762e6a8cac0",
+    "workspace_path": "%PROJECT_ROOT%\\runtime\\workspaces\\370939af-25be-4d7c-9042-16692a54e543",
+    "source": "trusted-fixture:imports"
+  },
+  "errors": [],
+  "configuration": "A",
+  "fixture": "imports",
+  "model": "qwen/qwen3.8-27b",
+  "provider": "groq",
+  "measured_at": "2026-12-10T22:41:16.026403+00:00",
+  "wall_seconds": 19.260724500010838,
+  "protocol": {
+    "temperature": 0.0,
+    "max_tokens": 30000,
+    "max_attempts": 3,
+    "max_output_tokens": 2048,
+    "max_run_seconds": 600,
+    "rate_limit_retries": 3,
+    "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa"
+  },
+  "events": [
+    {
+      "id": 829,
+      "agent": "user",
+      "kind": "start",
+      "payload": {}
+    },
+    {
+      "id": 830,
+      "agent": "preflight",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 831,
+      "agent": "preflight",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 832,
+      "agent": "single_prepare",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 833,
+      "agent": "single_prepare",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 834,
+      "agent": "baseline",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 835,
+      "agent": "regression_verifier",
+      "kind": "baseline",
+      "payload": {
+        "verdict": "PASSED",
+        "reason": "Actual unittest execution of an audited trusted fixture",
+        "exit_code": 0,
+        "stdout": "LEGACYPILOT_RESULT={\"failures\": 0, \"skipped\": 0, \"errors\": 0, \"tests_run\": 2, \"test_ids\": [\"test_legacy_imports.ImportTests.test_config\", \"test_legacy_imports.ImportTests.test_queue\"]}\n",
+        "stderr": "test_config (test_legacy_imports.ImportTests) ... ok\ntest_queue (test_legacy_imports.ImportTests) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+        "tests_run": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duration": 0.26033050000842195,
+        "coverage": null,
+        "test_ids": [
+          "test_legacy_imports.ImportTests.test_config",
+          "test_legacy_imports.ImportTests.test_queue"
+        ],
+        "runner": "local",
+        "python_version": "2.7.18",
+        "trust_status": "developer_approved",
+        "security_limitations": [
+          "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+          "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+          "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+        ],
+        "evidence": {
+          "fixture_id": "imports",
+          "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+          "status": "developer_approved",
+          "files": [
+            "legacy_imports.py",
+            "test_legacy_imports.py"
+          ]
+        }
+      }
+    },
+    {
+      "id": 836,
+      "agent": "baseline",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 837,
+      "agent": "approval",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 838,
+      "agent": "developer-review",
+      "kind": "plan_review",
+      "payload": {
+        "authorization": "Explicit user mission 2026-12-10, approved-fixture experiment",
+        "plan": [
+          {
+            "id": "single-llm",
+            "description": "Single LLM migration baseline",
+            "files": [
+              "legacy_imports.py"
+            ],
+            "priority": 1,
+            "risk": "high",
+            "human_review": true,
+            "dependencies": [],
+            "acceptance": [
+              "Same baseline tests pass"
+            ],
+            "status": "pending",
+            "attempts": 0
+          }
+        ],
+        "approved": true,
+        "risk_acknowledgment": "Integer-division contract in audited fixture tests"
+      }
+    },
+    {
+      "id": 839,
+      "agent": "user",
+      "kind": "approve",
+      "payload": {
+        "approved": true,
+        "excluded_tasks": [],
+        "acknowledge_risks": true
+      }
+    },
+    {
+      "id": 840,
+      "agent": "approval",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 841,
+      "agent": "approval",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 842,
+      "agent": "select",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 843,
+      "agent": "select",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 844,
+      "agent": "checkpoint",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 845,
+      "agent": "checkpoint",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 846,
+      "agent": "transform",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 847,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "legacy_imports.py"
+        },
+        "result": "import ConfigParser\nimport Queue\nfrom StringIO import StringIO\n\n\ndef parse_config(text):\n    config = ConfigParser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = Queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+        "duration": 0.0011793000012403354,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 848,
+      "agent": "code_transformer",
+      "kind": "llm",
+      "payload": {
+        "tokens": 1053,
+        "total_tokens": 1053,
+        "model": "qwen/qwen3.8-27b"
+      }
+    },
+    {
+      "id": 849,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "apply_patch",
+        "arguments": {
+          "proposal": {
+            "summary": "Migrate legacy_imports.py from Python 2 to Python 3: replace ConfigParser with configparser, Queue with queue, and StringIO with io.StringIO. Update all usages accordingly.",
+            "edits": [
+              {
+                "file": "legacy_imports.py",
+                "old": "import ConfigParser\nimport Queue\nfrom StringIO import StringIO\n\n\ndef parse_config(text):\n    config = ConfigParser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = Queue.Queue()\n    pending.put(value)\n    return pending.get()",
+                "new": "import configparser\nimport queue\nfrom io import StringIO\n\n\ndef parse_config(text):\n    config = configparser.ConfigParser()\n    config.read_file(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = queue.Queue()\n    pending.put(value)\n    return pending.get()"
+              }
+            ]
+          },
+          "allowed_files": [
+            "legacy_imports.py"
+          ]
+        },
+        "result": [
+          {
+            "file": "legacy_imports.py",
+            "old": "import ConfigParser\nimport Queue\nfrom StringIO import StringIO\n\n\ndef parse_config(text):\n    config = ConfigParser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = Queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+            "new": "import configparser\nimport queue\nfrom io import StringIO\n\n\ndef parse_config(text):\n    config = configparser.ConfigParser()\n    config.read_file(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+            "diff": "--- a/legacy_imports.py\n+++ b/legacy_imports.py\n@@ -1,15 +1,15 @@\n-import ConfigParser\n-import Queue\n-from StringIO import StringIO\n+import configparser\n+import queue\n+from io import StringIO\n \n \n def parse_config(text):\n-    config = ConfigParser.ConfigParser()\n-    config.readfp(StringIO(text))\n+    config = configparser.ConfigParser()\n+    config.read_file(StringIO(text))\n     return config.get('app', 'name')\n \n \n def queue_value(value):\n-    pending = Queue.Queue()\n+    pending = queue.Queue()\n     pending.put(value)\n     return pending.get()\n",
+            "sha256": "ff9c99876d1e490693821ae055466a4923b8960d3669f267ed27f989544b403a"
+          }
+        ],
+        "duration": 0.0030085000034887344,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 850,
+      "agent": "code_transformer",
+      "kind": "decision",
+      "payload": {
+        "summary": "Migrate legacy_imports.py from Python 2 to Python 3: replace ConfigParser with configparser, Queue with queue, and StringIO with io.StringIO. Update all usages accordingly.",
+        "files": [
+          "legacy_imports.py"
+        ]
+      }
+    },
+    {
+      "id": 851,
+      "agent": "transform",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 852,
+      "agent": "verify",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 853,
+      "agent": "verify",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 854,
+      "agent": "accept",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 855,
+      "agent": "code_transformer",
+      "kind": "checkpoint",
+      "payload": {
+        "commit": "23f78489e72cfcc2cba45615c51fc712180a35c9",
+        "task": "single-llm"
+      }
+    },
+    {
+      "id": 856,
+      "agent": "accept",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 857,
+      "agent": "select",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 858,
+      "agent": "select",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 859,
+      "agent": "finalize",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 860,
+      "agent": "finalize",
+      "kind": "completed",
+      "payload": {}
+    }
+  ],
+  "created_at": "2026-12-10T22:40:57.445724+00:00",
+  "elapsed_from_creation_seconds": 18.580679,
+  "timing_note": "Actual host wall timestamps: migration row creation to report measurement; includes provider waits, approvals, retry delays and control overhead. Original execution_time undercounts pre-approval phases in the study engine and is retained for transparency."
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "name": "bottle",
+    "url": "https://github.com/bottlepy/bottle",
+    "license": "MIT",
+    "tag": "0.12.8",
+    "commit": "813be605c1429ed8be53f159fa7c7b3c05dda79e",
+    "retrieved_at": "2026-11-27",
+    "description": "Microframework autonome Python 2, faible volume et tests existants.",
+    "selection_reason": "Microframework autonome Python 2, faible volume et tests existants.",
+    "license_url": "https://raw.githubusercontent.com/bottlepy/bottle/813be605c1429ed8be53f159fa7c7b3c05dda79e/LICENSE",
+    "license_evidence": "datasets/license-evidence/bottlepy-bottle-0.12.8.txt",
+    "license_sha256": "d0e7211f1c3c1a1c56f39d18bcb07f27f480c8a9552617756dda3a335933b8a6",
+    "license_excerpt": "Copyright (c) 2012, Marcel Hellkamp.\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without li",
+    "test_files_count": 27,
+    "test_files_sample": [
+      "plugins/sqlite/test.py",
+      "plugins/werkzeug/test.py",
+      "test/servertest.py",
+      "test/test_auth.py",
+      "test/test_config.py",
+      "test/test_configdict.py",
+      "test/test_contextlocals.py",
+      "test/test_environ.py"
+    ],
+    "legacy_evidence": {
+      "bottle.py": [
+        "from unicodedata import normalize",
+        "py   = sys.version_info",
+        "    basestring = str",
+        "    unicode = str",
+        "    unicode = unicode",
+        "    return s.encode(enc) if isinstance(s, unicode) else bytes(s)",
+        "    return s.decode(enc, err) if isinstance(s, bytes) else unicode(s)",
+        "        if isinstance(app, basestring):",
+        "            if isinstance(callback, basestring): callback = load(callback)",
+        "        Support: False, str, unicode, dict, HTTPResponse, HTTPError, file-like,",
+        "        iterable of strings and iterable of unicodes",
+        "        # Join lists of byte or unicode strings. Mixed lists are NOT supported"
+      ],
+      "setup.py": [
+        "if sys.version_info < (2,5):",
+        "        'Programming Language :: Python :: 2.5',",
+        "        'Programming Language :: Python :: 2.6',",
+        "        'Programming Language :: Python :: 2.7',"
+      ]
+    },
+    "execution_status": "not_executed_docker_unavailable"
+  },
+  {
+    "name": "click",
+    "url": "https://github.com/pallets/click",
+    "license": "BSD-3-Clause",
+    "tag": "3.3",
+    "commit": "cdb37dc797ebc1057060586f293ccd50e410a1df",
+    "retrieved_at": "2026-11-27",
+    "description": "Bibliothèque CLI Python 2 avec suite de tests historique.",
+    "selection_reason": "Bibliothèque CLI Python 2 avec suite de tests historique.",
+    "license_url": "https://raw.githubusercontent.com/pallets/click/cdb37dc797ebc1057060586f293ccd50e410a1df/LICENSE",
+    "license_evidence": "datasets/license-evidence/pallets-click-3.3.txt",
+    "license_sha256": "e7745c7382f62557aee068fb47e511ad100ac528374fc28c02c53343c1d4cced",
+    "license_excerpt": "Copyright (c) 2014 by Armin Ronacher.\n\nClick uses parts of optparse written by Gregory P. Ward and maintained by the\nPython software foundation.  This is limited to code in the parser.py\nmodule:\n\nCopyright (c) 2001-2006 Gregory P. Ward.  All rights r",
+    "test_files_count": 16,
+    "test_files_sample": [
+      "click/testing.py",
+      "tests/conftest.py",
+      "tests/test_arguments.py",
+      "tests/test_basic.py",
+      "tests/test_chain.py",
+      "tests/test_commands.py",
+      "tests/test_compat.py",
+      "tests/test_context.py"
+    ],
+    "legacy_evidence": {
+      "click/core.py": [
+        "from ._compat import PY2, isidentifier, iteritems",
+        "        for key, value in iteritems(self.context_settings or {}):",
+        "        if not PY2:"
+      ],
+      "setup.py": []
+    },
+    "execution_status": "not_executed_docker_unavailable"
+  },
+  {
+    "name": "requests",
+    "url": "https://github.com/psf/requests",
+    "license": "Apache-2.0",
+    "tag": "v2.2.1",
+    "commit": "33735480f77891754304e7f13e3cdf83aaaa76aa",
+    "retrieved_at": "2026-11-27",
+    "description": "Client HTTP Python 2 ; migration imports et dépendances, tests réseau à adapter.",
+    "selection_reason": "Client HTTP Python 2 ; migration imports et dépendances, tests réseau à adapter.",
+    "license_url": "https://raw.githubusercontent.com/psf/requests/33735480f77891754304e7f13e3cdf83aaaa76aa/LICENSE",
+    "license_evidence": "datasets/license-evidence/psf-requests-v2.2.1.txt",
+    "license_sha256": "89478f1915fbb6b6585a685d071bf006ba5649d2615fab787f66e9693c622ae4",
+    "license_excerpt": "Copyright 2014 Kenneth Reitz\n\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LIC",
+    "test_files_count": 1,
+    "test_files_sample": [
+      "test_requests.py"
+    ],
+    "legacy_evidence": {
+      "requests/__init__.py": [],
+      "setup.py": [
+        "        'Programming Language :: Python :: 2.6',",
+        "        'Programming Language :: Python :: 2.7',"
+      ]
+    },
+    "execution_status": "not_executed_docker_unavailable"
+  }
+]

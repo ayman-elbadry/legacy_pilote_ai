@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+*.docx binary
+*.pptx binary
+*.zip binary
+*.webm binary
+# Audited evidence must retain its exact bytes, including Windows line endings.
+datasets/fixtures/** -text
+datasets/approved_variants/** -text
+datasets/trusted_fixtures.json -text
+experiments/** -text
+deliverables/defense/** -text

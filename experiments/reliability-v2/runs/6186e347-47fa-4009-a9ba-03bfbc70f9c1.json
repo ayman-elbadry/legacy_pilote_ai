@@ -1,0 +1,1659 @@
+{
+  "migration_id": "6186e347-47fa-4009-a9ba-03bfbc70f9c1",
+  "status": "blocked",
+  "analysis": {
+    "files": [
+      "legacy_imports.py",
+      "test_legacy_imports.py"
+    ],
+    "inventory": [
+      {
+        "file": "legacy_imports.py",
+        "symbols": [
+          {
+            "name": "parse_config",
+            "kind": "FunctionDef",
+            "line": 6
+          },
+          {
+            "name": "queue_value",
+            "kind": "FunctionDef",
+            "line": 12
+          }
+        ],
+        "imports": [
+          {
+            "line": 1,
+            "text": "import ConfigParser"
+          },
+          {
+            "line": 2,
+            "text": "import Queue"
+          },
+          {
+            "line": 3,
+            "text": "from StringIO import StringIO"
+          }
+        ],
+        "tree_sitter_errors": null,
+        "python3_syntax": true,
+        "complexity": [
+          {
+            "name": "parse_config",
+            "complexity": 1,
+            "line": 6
+          },
+          {
+            "name": "queue_value",
+            "complexity": 1,
+            "line": 12
+          }
+        ],
+        "maintainability": 100.0,
+        "lines": 15,
+        "sha256": "c39710c568c719a85f675dede1ccaf9f50e69a5fb9fce135162862a2c0d45e82"
+      },
+      {
+        "file": "test_legacy_imports.py",
+        "symbols": [
+          {
+            "name": "ImportTests",
+            "kind": "ClassDef",
+            "line": 5
+          },
+          {
+            "name": "test_config",
+            "kind": "FunctionDef",
+            "line": 6
+          },
+          {
+            "name": "test_queue",
+            "kind": "FunctionDef",
+            "line": 9
+          }
+        ],
+        "imports": [
+          {
+            "line": 1,
+            "text": "import unittest"
+          },
+          {
+            "line": 2,
+            "text": "from legacy_imports import parse_config, queue_value"
+          }
+        ],
+        "tree_sitter_errors": null,
+        "python3_syntax": true,
+        "complexity": [
+          {
+            "name": "ImportTests",
+            "complexity": 2,
+            "line": 5
+          },
+          {
+            "name": "test_config",
+            "complexity": 1,
+            "line": 6
+          },
+          {
+            "name": "test_queue",
+            "complexity": 1,
+            "line": 9
+          }
+        ],
+        "maintainability": 100.0,
+        "lines": 10,
+        "sha256": "62738610866cc8043ece2d8bea0505ae0a999f90c58f487d22e592e81202e363"
+      }
+    ],
+    "issues": [
+      {
+        "line": 1,
+        "kind": "renamed_import",
+        "evidence": "import ConfigParser",
+        "risk": "medium",
+        "message": "Python 3 migration candidate",
+        "file": "legacy_imports.py"
+      },
+      {
+        "line": 2,
+        "kind": "renamed_import",
+        "evidence": "import Queue",
+        "risk": "medium",
+        "message": "Python 3 migration candidate",
+        "file": "legacy_imports.py"
+      },
+      {
+        "line": 3,
+        "kind": "renamed_import",
+        "evidence": "from StringIO import StringIO",
+        "risk": "medium",
+        "message": "Python 3 migration candidate",
+        "file": "legacy_imports.py"
+      }
+    ],
+    "dependency_graph": [
+      {
+        "source": "legacy_imports.py",
+        "import": "import ConfigParser"
+      },
+      {
+        "source": "legacy_imports.py",
+        "import": "import Queue"
+      },
+      {
+        "source": "legacy_imports.py",
+        "import": "from StringIO import StringIO"
+      },
+      {
+        "source": "test_legacy_imports.py",
+        "import": "import unittest"
+      },
+      {
+        "source": "test_legacy_imports.py",
+        "import": "from legacy_imports import parse_config, queue_value"
+      }
+    ],
+    "dependencies": {},
+    "tests": [
+      "test_legacy_imports.py"
+    ],
+    "skipped": [],
+    "risk": "medium",
+    "metrics": {
+      "python_files": 2,
+      "lines": 25,
+      "legacy_issues": 3,
+      "test_files": 1
+    },
+    "missing_information": [
+      "Dependency compatibility needs human review",
+      "Runtime equivalence is not static proof"
+    ],
+    "parser": "ast only",
+    "risk_detector": "shared-tokenizer-v2 (same rules with and without Tree-sitter)",
+    "recommendations": [
+      "Replace 'import ConfigParser' with 'import configparser' and update ConfigParser.ConfigParser() to configparser.ConfigParser().",
+      "Replace 'import Queue' with 'import queue' and update Queue.Queue() to queue.Queue().",
+      "Replace 'from StringIO import StringIO' with 'from io import StringIO'.",
+      "Replace config.readfp(StringIO(text)) with config.read_string(text) for Python 3 compatibility.",
+      "Run the existing test suite (test_legacy_imports.py) after migration to confirm behavioral equivalence.",
+      "Verify no other modules depend on the legacy import names before finalizing."
+    ],
+    "summary": "Two Python files: legacy_imports.py uses Python 2-only imports (ConfigParser, Queue, StringIO) and calls readfp (removed in Py3). test_legacy_imports.py imports parse_config and queue_value and asserts behavior. Migration requires mapping to configparser, queue, io.StringIO and replacing readfp with read_string. Risk is medium; runtime equivalence is not statically proven."
+  },
+  "plan": [
+    {
+      "id": "T1",
+      "description": "Migrate legacy_imports.py to Python 3: replace ConfigParser->configparser, Queue->queue, StringIO->io.StringIO, and config.readfp(...) with config.read_string(...).",
+      "files": [
+        "legacy_imports.py"
+      ],
+      "priority": 1,
+      "dependencies": [],
+      "risk": "medium",
+      "transformation": "import configparser; import queue; from io import StringIO; use configparser.ConfigParser(); config.read_string(text); queue.Queue().",
+      "acceptance": [
+        "Full existing test suite passes: test_legacy_imports.ImportTests.test_config and test_queue",
+        "No Python 2-only imports remain in legacy_imports.py",
+        "parse_config and queue_value return identical values for the same inputs"
+      ],
+      "tests": [
+        "test_legacy_imports.ImportTests.test_config",
+        "test_legacy_imports.ImportTests.test_queue"
+      ],
+      "human_review": true,
+      "status": "failed",
+      "attempts": 2
+    }
+  ],
+  "baseline": {
+    "verdict": "PASSED",
+    "reason": "Actual unittest execution of an audited trusted fixture",
+    "exit_code": 0,
+    "stdout": "LEGACYPILOT_RESULT={\"failures\": 0, \"skipped\": 0, \"errors\": 0, \"tests_run\": 2, \"test_ids\": [\"test_legacy_imports.ImportTests.test_config\", \"test_legacy_imports.ImportTests.test_queue\"]}\n",
+    "stderr": "test_config (test_legacy_imports.ImportTests) ... ok\ntest_queue (test_legacy_imports.ImportTests) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+    "tests_run": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration": 0.18511180000496097,
+    "coverage": null,
+    "test_ids": [
+      "test_legacy_imports.ImportTests.test_config",
+      "test_legacy_imports.ImportTests.test_queue"
+    ],
+    "runner": "local",
+    "python_version": "2.7.18",
+    "trust_status": "developer_approved",
+    "security_limitations": [
+      "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+      "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+      "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+    ],
+    "evidence": {
+      "fixture_id": "imports",
+      "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+      "status": "developer_approved",
+      "files": [
+        "legacy_imports.py",
+        "test_legacy_imports.py"
+      ]
+    }
+  },
+  "tests": [
+    {
+      "task": "T1",
+      "attempt": 1,
+      "verdict": "FAILED",
+      "reason": "Actual unittest execution of an audited trusted fixture",
+      "exit_code": 1,
+      "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 2, \"failures\": 0, \"errors\": 1, \"skipped\": 0, \"test_ids\": [\"test_legacy_imports.ImportTests.test_config\", \"test_legacy_imports.ImportTests.test_queue\"]}\n",
+      "stderr": "test_config (test_legacy_imports.ImportTests.test_config) ... ERROR\ntest_queue (test_legacy_imports.ImportTests.test_queue) ... ok\n\n======================================================================\nERROR: test_config (test_legacy_imports.ImportTests.test_config)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-2_l6gjeo\\test_legacy_imports.py\", line 7, in test_config\n    self.assertEqual(parse_config('[app]\\nname = legacy\\n'), 'legacy')\n                     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-2_l6gjeo\\legacy_imports.py\", line 8, in parse_config\n    config.readfp(StringIO(text))\n    ^^^^^^^^^^^^^\nAttributeError: 'ConfigParser' object has no attribute 'readfp'. Did you mean: 'read'?\n\n----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nFAILED (errors=1)\n",
+      "tests_run": 2,
+      "failures": 0,
+      "errors": 1,
+      "skipped": 0,
+      "duration": 0.21640259999549016,
+      "coverage": null,
+      "test_ids": [
+        "test_legacy_imports.ImportTests.test_config",
+        "test_legacy_imports.ImportTests.test_queue"
+      ],
+      "runner": "local",
+      "python_version": "3.14.0",
+      "trust_status": "developer_approved",
+      "security_limitations": [
+        "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+        "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+        "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+      ],
+      "evidence": {
+        "fixture_id": "imports",
+        "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+        "status": "developer_approved",
+        "files": [
+          "legacy_imports.py",
+          "test_legacy_imports.py"
+        ]
+      }
+    },
+    {
+      "task": "T1",
+      "attempt": 2,
+      "verdict": "BLOCKED",
+      "reason": "Source variant not audited for local execution: legacy_imports.py Use a reviewed isolated remote runner for external code.",
+      "exit_code": null,
+      "stdout": "",
+      "stderr": "",
+      "tests_run": 0,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration": 0.0,
+      "coverage": null,
+      "test_ids": [],
+      "runner": "local",
+      "python_version": null,
+      "trust_status": "blocked",
+      "security_limitations": [
+        "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+        "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+        "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+      ],
+      "evidence": {}
+    }
+  ],
+  "changes": [
+    {
+      "task": "T1",
+      "attempt": 1,
+      "agent": "code_transformer",
+      "file": "legacy_imports.py",
+      "old": "import ConfigParser\nimport Queue\nfrom StringIO import StringIO\n\n\ndef parse_config(text):\n    config = ConfigParser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = Queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+      "new": "import configparser\nimport queue\nfrom io import StringIO\n\n\ndef parse_config(text):\n    config = configparser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+      "diff": "--- a/legacy_imports.py\n+++ b/legacy_imports.py\n@@ -1,15 +1,15 @@\n-import ConfigParser\n-import Queue\n-from StringIO import StringIO\n+import configparser\n+import queue\n+from io import StringIO\n \n \n def parse_config(text):\n-    config = ConfigParser.ConfigParser()\n+    config = configparser.ConfigParser()\n     config.readfp(StringIO(text))\n     return config.get('app', 'name')\n \n \n def queue_value(value):\n-    pending = Queue.Queue()\n+    pending = queue.Queue()\n     pending.put(value)\n     return pending.get()\n",
+      "sha256": "bb5f4331fa191b2548df48a04c9a648d4727dff58726f6d53597421e6f529edc"
+    },
+    {
+      "task": "T1",
+      "attempt": 2,
+      "agent": "code_transformer",
+      "file": "legacy_imports.py",
+      "old": "import configparser\nimport queue\nfrom io import StringIO\n\n\ndef parse_config(text):\n    config = configparser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+      "new": "import configparser\nimport queue\nfrom io import StringIO\n\n\ndef parse_config(text):\n    config = configparser.ConfigParser()\n    config.read_string(text)\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+      "diff": "--- a/legacy_imports.py\n+++ b/legacy_imports.py\n@@ -5,7 +5,7 @@\n \n def parse_config(text):\n     config = configparser.ConfigParser()\n-    config.readfp(StringIO(text))\n+    config.read_string(text)\n     return config.get('app', 'name')\n \n \n",
+      "sha256": "a271877404afc46cf4ceccee211dd651878e0c94bb0834c6a7bfdeb4cf880c7e"
+    }
+  ],
+  "decisions": [
+    {
+      "agent": "legacy_analyst",
+      "summary": "Two Python files: legacy_imports.py uses Python 2-only imports (ConfigParser, Queue, StringIO) and calls readfp (removed in Py3). test_legacy_imports.py imports parse_config and queue_value and asserts behavior. Migration requires mapping to configparser, queue, io.StringIO and replacing readfp with read_string. Risk is medium; runtime equivalence is not statically proven.",
+      "tools": [],
+      "recommendations": [
+        "Replace 'import ConfigParser' with 'import configparser' and update ConfigParser.ConfigParser() to configparser.ConfigParser().",
+        "Replace 'import Queue' with 'import queue' and update Queue.Queue() to queue.Queue().",
+        "Replace 'from StringIO import StringIO' with 'from io import StringIO'.",
+        "Replace config.readfp(StringIO(text)) with config.read_string(text) for Python 3 compatibility.",
+        "Run the existing test suite (test_legacy_imports.py) after migration to confirm behavioral equivalence.",
+        "Verify no other modules depend on the legacy import names before finalizing."
+      ],
+      "replan": false,
+      "tasks": []
+    },
+    {
+      "agent": "migration_planner",
+      "summary": "Single source file with three coupled Py2-only imports plus a readfp call; group into one task to avoid intermediate regression. Tests preserved. readfp->read_string is a semantic API change requiring human review.",
+      "tools": [],
+      "recommendations": [
+        "Verify read_string equivalence with readfp for the test inputs during review",
+        "Confirm no other modules import legacy_imports expecting Py2 names"
+      ],
+      "replan": false,
+      "tasks": [
+        {
+          "id": "T1",
+          "description": "Migrate legacy_imports.py to Python 3: replace ConfigParser->configparser, Queue->queue, StringIO->io.StringIO, and config.readfp(...) with config.read_string(...).",
+          "files": [
+            "legacy_imports.py"
+          ],
+          "priority": 1,
+          "dependencies": [],
+          "risk": "medium",
+          "transformation": "import configparser; import queue; from io import StringIO; use configparser.ConfigParser(); config.read_string(text); queue.Queue().",
+          "acceptance": [
+            "Full existing test suite passes: test_legacy_imports.ImportTests.test_config and test_queue",
+            "No Python 2-only imports remain in legacy_imports.py",
+            "parse_config and queue_value return identical values for the same inputs"
+          ],
+          "tests": [
+            "test_legacy_imports.ImportTests.test_config",
+            "test_legacy_imports.ImportTests.test_queue"
+          ],
+          "human_review": true,
+          "status": "pending",
+          "attempts": 0
+        }
+      ]
+    },
+    {
+      "agent": "regression_verifier",
+      "summary": "test_config fails because legacy_imports.py still calls config.readfp(StringIO(text)), which does not exist in Python 3's configparser. The task explicitly requires replacing readfp with read_string. test_queue passes. This is a targeted, in-scope repair.",
+      "tools": [],
+      "recommendations": [
+        "In legacy_imports.py, replace `config.readfp(StringIO(text))` with `config.read_string(text)`.",
+        "Remove the now-unused `from io import StringIO` import if no other code uses it.",
+        "Re-run test_legacy_imports.ImportTests.test_config and test_queue to confirm both pass."
+      ],
+      "replan": false,
+      "tasks": []
+    }
+  ],
+  "final": {
+    "verdict": "BLOCKED",
+    "reason": "Source variant not audited for local execution: legacy_imports.py Use a reviewed isolated remote runner for external code.",
+    "task": "T1",
+    "verification": {
+      "verdict": "BLOCKED",
+      "reason": "Source variant not audited for local execution: legacy_imports.py Use a reviewed isolated remote runner for external code.",
+      "result": {
+        "verdict": "BLOCKED",
+        "reason": "Source variant not audited for local execution: legacy_imports.py Use a reviewed isolated remote runner for external code.",
+        "exit_code": null,
+        "stdout": "",
+        "stderr": "",
+        "tests_run": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duration": 0.0,
+        "coverage": null,
+        "test_ids": [],
+        "runner": "local",
+        "python_version": null,
+        "trust_status": "blocked",
+        "security_limitations": [
+          "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+          "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+          "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+        ],
+        "evidence": {}
+      }
+    },
+    "partial": true
+  },
+  "tokens": 5384,
+  "execution_time": 97.96912150000571,
+  "runner": {
+    "name": "local",
+    "available": true,
+    "isolated": false,
+    "trusted_fixtures_only": true,
+    "interpreters": {
+      "2.7": {
+        "path": "%USERPROFILE%\\AppData\\Local\\LegacyPilot Python27\\python.exe",
+        "version": [
+          2,
+          7,
+          18
+        ],
+        "available": true
+      },
+      "3": {
+        "version": [
+          3,
+          14,
+          0
+        ],
+        "path": "%PROJECT_ROOT%\\.venv\\Scripts\\python.exe",
+        "available": true
+      }
+    },
+    "project_authorized": true,
+    "security_limitations": [
+      "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+      "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+      "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+    ]
+  },
+  "fixture_authorization": {
+    "fixture_id": "imports",
+    "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+    "status": "developer_approved",
+    "files": [
+      "legacy_imports.py",
+      "test_legacy_imports.py"
+    ],
+    "origin_path": "%PROJECT_ROOT%\\runtime\\projects\\364aa0f2-c0b7-4351-b5e6-f4634a834e17",
+    "workspace_path": "%PROJECT_ROOT%\\runtime\\workspaces\\bb6d4c0f-289a-45b4-bc7a-fc9ce5d1fadd",
+    "source": "trusted-fixture:imports"
+  },
+  "errors": [
+    "test_config (test_legacy_imports.ImportTests.test_config) ... ERROR\ntest_queue (test_legacy_imports.ImportTests.test_queue) ... ok\n\n======================================================================\nERROR: test_config (test_legacy_imports.ImportTests.test_config)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-2_l6gjeo\\test_legacy_imports.py\", line 7, in test_config\n    self.assertEqual(parse_config('[app]\\nname = legacy\\n'), 'legacy')\n                     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-2_l6gjeo\\legacy_imports.py\", line 8, in parse_config\n    config.readfp(StringIO(text))\n    ^^^^^^^^^^^^^\nAttributeError: 'ConfigParser' object has no attribute 'readfp'. Did you mean: 'read'?\n\n----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nFAILED (errors=1)\n\nLEGACYPILOT_RESULT={\"tests_run\": 2, \"failures\": 0, \"errors\": 1, \"skipped\": 0, \"test_ids\": [\"test_legacy_imports.ImportTests.test_config\", \"test_legacy_imports.ImportTests.test_queue\"]}"
+  ],
+  "configuration": "D",
+  "fixture": "imports",
+  "model": "qwen/qwen3.8-27b",
+  "provider": "groq",
+  "measured_at": "2026-12-11T01:43:03.403466+00:00",
+  "created_at": "2026-12-11T01:41:24.645807+00:00",
+  "elapsed_from_creation_seconds": 98.757659,
+  "wall_seconds": 99.53183819999686,
+  "protocol": {
+    "temperature": 0.0,
+    "max_tokens": 30000,
+    "max_attempts": 3,
+    "max_output_tokens": 2048,
+    "max_run_seconds": 600,
+    "rate_limit_retries": 3,
+    "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+    "response_mode": "json",
+    "reasoning_effort": "none",
+    "structured_retries": 1,
+    "transport_retries": 1,
+    "risk_detector": "shared-tokenizer-v2"
+  },
+  "events": [
+    {
+      "id": 2848,
+      "agent": "user",
+      "kind": "start",
+      "payload": {},
+      "created_at": "2026-12-11T01:41:24.775129"
+    },
+    {
+      "id": 2849,
+      "agent": "preflight",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T01:41:24.932896"
+    },
+    {
+      "id": 2850,
+      "agent": "preflight",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T01:41:25.063314"
+    },
+    {
+      "id": 2851,
+      "agent": "analyze",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T01:41:25.132388"
+    },
+    {
+      "id": 2852,
+      "agent": "legacy_analyst",
+      "kind": "tool",
+      "payload": {
+        "name": "scan_repository",
+        "arguments": {
+          "use_tree_sitter": false
+        },
+        "result": {
+          "files": [
+            "legacy_imports.py",
+            "test_legacy_imports.py"
+          ],
+          "inventory": [
+            {
+              "file": "legacy_imports.py",
+              "symbols": [
+                {
+                  "name": "parse_config",
+                  "kind": "FunctionDef",
+                  "line": 6
+                },
+                {
+                  "name": "queue_value",
+                  "kind": "FunctionDef",
+                  "line": 12
+                }
+              ],
+              "imports": [
+                {
+                  "line": 1,
+                  "text": "import ConfigParser"
+                },
+                {
+                  "line": 2,
+                  "text": "import Queue"
+                },
+                {
+                  "line": 3,
+                  "text": "from StringIO import StringIO"
+                }
+              ],
+              "tree_sitter_errors": null,
+              "python3_syntax": true,
+              "complexity": [
+                {
+                  "name": "parse_config",
+                  "complexity": 1,
+                  "line": 6
+                },
+                {
+                  "name": "queue_value",
+                  "complexity": 1,
+                  "line": 12
+                }
+              ],
+              "maintainability": 100.0,
+              "lines": 15,
+              "sha256": "c39710c568c719a85f675dede1ccaf9f50e69a5fb9fce135162862a2c0d45e82"
+            },
+            {
+              "file": "test_legacy_imports.py",
+              "symbols": [
+                {
+                  "name": "ImportTests",
+                  "kind": "ClassDef",
+                  "line": 5
+                },
+                {
+                  "name": "test_config",
+                  "kind": "FunctionDef",
+                  "line": 6
+                },
+                {
+                  "name": "test_queue",
+                  "kind": "FunctionDef",
+                  "line": 9
+                }
+              ],
+              "imports": [
+                {
+                  "line": 1,
+                  "text": "import unittest"
+                },
+                {
+                  "line": 2,
+                  "text": "from legacy_imports import parse_config, queue_value"
+                }
+              ],
+              "tree_sitter_errors": null,
+              "python3_syntax": true,
+              "complexity": [
+                {
+                  "name": "ImportTests",
+                  "complexity": 2,
+                  "line": 5
+                },
+                {
+                  "name": "test_config",
+                  "complexity": 1,
+                  "line": 6
+                },
+                {
+                  "name": "test_queue",
+                  "complexity": 1,
+                  "line": 9
+                }
+              ],
+              "maintainability": 100.0,
+              "lines": 10,
+              "sha256": "62738610866cc8043ece2d8bea0505ae0a999f90c58f487d22e592e81202e363"
+            }
+          ],
+          "issues": [
+            {
+              "line": 1,
+              "kind": "renamed_import",
+              "evidence": "import ConfigParser",
+              "risk": "medium",
+              "message": "Python 3 migration candidate",
+              "file": "legacy_imports.py"
+            },
+            {
+              "line": 2,
+              "kind": "renamed_import",
+              "evidence": "import Queue",
+              "risk": "medium",
+              "message": "Python 3 migration candidate",
+              "file": "legacy_imports.py"
+            },
+            {
+              "line": 3,
+              "kind": "renamed_import",
+              "evidence": "from StringIO import StringIO",
+              "risk": "medium",
+              "message": "Python 3 migration candidate",
+              "file": "legacy_imports.py"
+            }
+          ],
+          "dependency_graph": [
+            {
+              "source": "legacy_imports.py",
+              "import": "import ConfigParser"
+            },
+            {
+              "source": "legacy_imports.py",
+              "import": "import Queue"
+            },
+            {
+              "source": "legacy_imports.py",
+              "import": "from StringIO import StringIO"
+            },
+            {
+              "source": "test_legacy_imports.py",
+              "import": "import unittest"
+            },
+            {
+              "source": "test_legacy_imports.py",
+              "import": "from legacy_imports import parse_config, queue_value"
+            }
+          ],
+          "dependencies": {},
+          "tests": [
+            "test_legacy_imports.py"
+          ],
+          "skipped": [],
+          "risk": "medium",
+          "metrics": {
+            "python_files": 2,
+            "lines": 25,
+            "legacy_issues": 3,
+            "test_files": 1
+          },
+          "missing_information": [
+            "Dependency compatibility needs human review",
+            "Runtime equivalence is not static proof"
+          ],
+          "parser": "ast only",
+          "risk_detector": "shared-tokenizer-v2 (same rules with and without Tree-sitter)"
+        },
+        "duration": 0.014061699999729171,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T01:41:25.194682"
+    },
+    {
+      "id": 2853,
+      "agent": "legacy_analyst",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "legacy_imports.py"
+        },
+        "result": "import ConfigParser\nimport Queue\nfrom StringIO import StringIO\n\n\ndef parse_config(text):\n    config = ConfigParser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = Queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+        "duration": 0.0016889999969862401,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T01:41:25.304914"
+    },
+    {
+      "id": 2854,
+      "agent": "legacy_analyst",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "test_legacy_imports.py"
+        },
+        "result": "import unittest\nfrom legacy_imports import parse_config, queue_value\n\n\nclass ImportTests(unittest.TestCase):\n    def test_config(self):\n        self.assertEqual(parse_config('[app]\\nname = legacy\\n'), 'legacy')\n\n    def test_queue(self):\n        self.assertEqual(queue_value('value'), 'value')\n",
+        "duration": 0.004075599994393997,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T01:41:25.358207"
+    },
+    {
+      "id": 2855,
+      "agent": "provider",
+      "kind": "request",
+      "payload": {
+        "status": 429,
+        "provider_code": "rate_limit_exceeded",
+        "tokens": 0,
+        "tokens_known": false,
+        "duration": 0.19090820000565145,
+        "mode": "json"
+      },
+      "created_at": "2026-12-11T01:41:25.614595"
+    },
+    {
+      "id": 2856,
+      "agent": "provider",
+      "kind": "retry",
+      "payload": {
+        "kind": "quota",
+        "quota_category": "TPM",
+        "delay_seconds": 29.0
+      },
+      "created_at": "2026-12-11T01:41:25.661652"
+    },
+    {
+      "id": 2857,
+      "agent": "provider",
+      "kind": "request",
+      "payload": {
+        "status": 429,
+        "provider_code": "rate_limit_exceeded",
+        "tokens": 0,
+        "tokens_known": false,
+        "duration": 0.22708090000378434,
+        "mode": "json"
+      },
+      "created_at": "2026-12-11T01:41:54.928237"
+    },
+    {
+      "id": 2858,
+      "agent": "provider",
+      "kind": "retry",
+      "payload": {
+        "kind": "quota",
+        "quota_category": "TPM",
+        "delay_seconds": 60.0
+      },
+      "created_at": "2026-12-11T01:41:55.047597"
+    },
+    {
+      "id": 2859,
+      "agent": "provider",
+      "kind": "request",
+      "payload": {
+        "status": 200,
+        "provider_code": null,
+        "tokens": 1164,
+        "tokens_known": true,
+        "duration": 0.8165480000025127,
+        "mode": "json"
+      },
+      "created_at": "2026-12-11T01:42:55.903469"
+    },
+    {
+      "id": 2860,
+      "agent": "legacy_analyst",
+      "kind": "llm",
+      "payload": {
+        "tokens": 1164,
+        "total_tokens": 1164,
+        "model": "qwen/qwen3.8-27b"
+      },
+      "created_at": "2026-12-11T01:42:56.269670"
+    },
+    {
+      "id": 2861,
+      "agent": "legacy_analyst",
+      "kind": "decision",
+      "payload": {
+        "summary": "Two Python files: legacy_imports.py uses Python 2-only imports (ConfigParser, Queue, StringIO) and calls readfp (removed in Py3). test_legacy_imports.py imports parse_config and queue_value and asserts behavior. Migration requires mapping to configparser, queue, io.StringIO and replacing readfp with read_string. Risk is medium; runtime equivalence is not statically proven.",
+        "tools": [],
+        "recommendations": [
+          "Replace 'import ConfigParser' with 'import configparser' and update ConfigParser.ConfigParser() to configparser.ConfigParser().",
+          "Replace 'import Queue' with 'import queue' and update Queue.Queue() to queue.Queue().",
+          "Replace 'from StringIO import StringIO' with 'from io import StringIO'.",
+          "Replace config.readfp(StringIO(text)) with config.read_string(text) for Python 3 compatibility.",
+          "Run the existing test suite (test_legacy_imports.py) after migration to confirm behavioral equivalence.",
+          "Verify no other modules depend on the legacy import names before finalizing."
+        ],
+        "replan": false,
+        "tasks": []
+      },
+      "created_at": "2026-12-11T01:42:56.336325"
+    },
+    {
+      "id": 2862,
+      "agent": "analyze",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T01:42:56.424974"
+    },
+    {
+      "id": 2863,
+      "agent": "baseline",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T01:42:56.467295"
+    },
+    {
+      "id": 2864,
+      "agent": "regression_verifier",
+      "kind": "baseline",
+      "payload": {
+        "verdict": "PASSED",
+        "reason": "Actual unittest execution of an audited trusted fixture",
+        "exit_code": 0,
+        "stdout": "LEGACYPILOT_RESULT={\"failures\": 0, \"skipped\": 0, \"errors\": 0, \"tests_run\": 2, \"test_ids\": [\"test_legacy_imports.ImportTests.test_config\", \"test_legacy_imports.ImportTests.test_queue\"]}\n",
+        "stderr": "test_config (test_legacy_imports.ImportTests) ... ok\ntest_queue (test_legacy_imports.ImportTests) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+        "tests_run": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duration": 0.18511180000496097,
+        "coverage": null,
+        "test_ids": [
+          "test_legacy_imports.ImportTests.test_config",
+          "test_legacy_imports.ImportTests.test_queue"
+        ],
+        "runner": "local",
+        "python_version": "2.7.18",
+        "trust_status": "developer_approved",
+        "security_limitations": [
+          "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+          "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+          "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+        ],
+        "evidence": {
+          "fixture_id": "imports",
+          "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+          "status": "developer_approved",
+          "files": [
+            "legacy_imports.py",
+            "test_legacy_imports.py"
+          ]
+        }
+      },
+      "created_at": "2026-12-11T01:42:56.699165"
+    },
+    {
+      "id": 2865,
+      "agent": "baseline",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T01:42:56.784523"
+    },
+    {
+      "id": 2866,
+      "agent": "plan",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T01:42:56.815646"
+    },
+    {
+      "id": 2867,
+      "agent": "migration_planner",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "legacy_imports.py"
+        },
+        "result": "import ConfigParser\nimport Queue\nfrom StringIO import StringIO\n\n\ndef parse_config(text):\n    config = ConfigParser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = Queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+        "duration": 0.0008988999907160178,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T01:42:56.852416"
+    },
+    {
+      "id": 2868,
+      "agent": "provider",
+      "kind": "request",
+      "payload": {
+        "status": 200,
+        "provider_code": null,
+        "tokens": 1359,
+        "tokens_known": true,
+        "duration": 0.84512050000194,
+        "mode": "json"
+      },
+      "created_at": "2026-12-11T01:42:57.786356"
+    },
+    {
+      "id": 2869,
+      "agent": "migration_planner",
+      "kind": "llm",
+      "payload": {
+        "tokens": 1359,
+        "total_tokens": 2523,
+        "model": "qwen/qwen3.8-27b"
+      },
+      "created_at": "2026-12-11T01:42:57.820290"
+    },
+    {
+      "id": 2870,
+      "agent": "migration_planner",
+      "kind": "decision",
+      "payload": {
+        "summary": "Single source file with three coupled Py2-only imports plus a readfp call; group into one task to avoid intermediate regression. Tests preserved. readfp->read_string is a semantic API change requiring human review.",
+        "tools": [],
+        "recommendations": [
+          "Verify read_string equivalence with readfp for the test inputs during review",
+          "Confirm no other modules import legacy_imports expecting Py2 names"
+        ],
+        "replan": false,
+        "tasks": [
+          {
+            "id": "T1",
+            "description": "Migrate legacy_imports.py to Python 3: replace ConfigParser->configparser, Queue->queue, StringIO->io.StringIO, and config.readfp(...) with config.read_string(...).",
+            "files": [
+              "legacy_imports.py"
+            ],
+            "priority": 1,
+            "dependencies": [],
+            "risk": "medium",
+            "transformation": "import configparser; import queue; from io import StringIO; use configparser.ConfigParser(); config.read_string(text); queue.Queue().",
+            "acceptance": [
+              "Full existing test suite passes: test_legacy_imports.ImportTests.test_config and test_queue",
+              "No Python 2-only imports remain in legacy_imports.py",
+              "parse_config and queue_value return identical values for the same inputs"
+            ],
+            "tests": [
+              "test_legacy_imports.ImportTests.test_config",
+              "test_legacy_imports.ImportTests.test_queue"
+            ],
+            "human_review": true,
+            "status": "pending",
+            "attempts": 0
+          }
+        ]
+      },
+      "created_at": "2026-12-11T01:42:57.887003"
+    },
+    {
+      "id": 2871,
+      "agent": "plan",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T01:42:57.965068"
+    },
+    {
+      "id": 2872,
+      "agent": "approval",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T01:42:58.012638"
+    },
+    {
+      "id": 2873,
+      "agent": "developer-review",
+      "kind": "plan_review",
+      "payload": {
+        "authorization": "Explicit user mission: approved-fixture developer-reviewed experiment; no external execution",
+        "plan": [
+          {
+            "id": "T1",
+            "description": "Migrate legacy_imports.py to Python 3: replace ConfigParser->configparser, Queue->queue, StringIO->io.StringIO, and config.readfp(...) with config.read_string(...).",
+            "files": [
+              "legacy_imports.py"
+            ],
+            "priority": 1,
+            "dependencies": [],
+            "risk": "medium",
+            "transformation": "import configparser; import queue; from io import StringIO; use configparser.ConfigParser(); config.read_string(text); queue.Queue().",
+            "acceptance": [
+              "Full existing test suite passes: test_legacy_imports.ImportTests.test_config and test_queue",
+              "No Python 2-only imports remain in legacy_imports.py",
+              "parse_config and queue_value return identical values for the same inputs"
+            ],
+            "tests": [
+              "test_legacy_imports.ImportTests.test_config",
+              "test_legacy_imports.ImportTests.test_queue"
+            ],
+            "human_review": true,
+            "status": "pending",
+            "attempts": 0
+          }
+        ],
+        "approved": true,
+        "risk_acknowledgment": "Integer-division contract in audited fixture tests"
+      },
+      "created_at": "2026-12-11T01:42:58.312866"
+    },
+    {
+      "id": 2874,
+      "agent": "user",
+      "kind": "approve",
+      "payload": {
+        "approved": true,
+        "excluded_tasks": [],
+        "acknowledge_risks": true
+      },
+      "created_at": "2026-12-11T01:42:58.427470"
+    },
+    {
+      "id": 2875,
+      "agent": "approval",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T01:42:58.563876"
+    },
+    {
+      "id": 2876,
+      "agent": "approval",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T01:42:58.749257"
+    },
+    {
+      "id": 2877,
+      "agent": "select",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T01:42:58.791246"
+    },
+    {
+      "id": 2878,
+      "agent": "select",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T01:42:58.889038"
+    },
+    {
+      "id": 2879,
+      "agent": "checkpoint",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T01:42:58.951421"
+    },
+    {
+      "id": 2880,
+      "agent": "checkpoint",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T01:42:59.298576"
+    },
+    {
+      "id": 2881,
+      "agent": "transform",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T01:42:59.339405"
+    },
+    {
+      "id": 2882,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "legacy_imports.py"
+        },
+        "result": "import ConfigParser\nimport Queue\nfrom StringIO import StringIO\n\n\ndef parse_config(text):\n    config = ConfigParser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = Queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+        "duration": 0.001196400000480935,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T01:42:59.377954"
+    },
+    {
+      "id": 2883,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "deterministic_migration",
+        "arguments": {
+          "source": "import ConfigParser\nimport Queue\nfrom StringIO import StringIO\n\n\ndef parse_config(text):\n    config = ConfigParser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = Queue.Queue()\n    pending.put(value)\n    return pending.get()\n"
+        },
+        "result": "import configparser\nimport queue\nfrom io import StringIO\n\n\ndef parse_config(text):\n    config = configparser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+        "duration": 0.07622099999571219,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T01:42:59.503005"
+    },
+    {
+      "id": 2884,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "apply_patch",
+        "arguments": {
+          "proposal": {
+            "summary": "Targeted Fissix Python migration",
+            "edits": [
+              {
+                "file": "legacy_imports.py",
+                "old": "import ConfigParser\nimport Queue\nfrom StringIO import StringIO\n\n\ndef parse_config(text):\n    config = ConfigParser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = Queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+                "new": "import configparser\nimport queue\nfrom io import StringIO\n\n\ndef parse_config(text):\n    config = configparser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = queue.Queue()\n    pending.put(value)\n    return pending.get()\n"
+              }
+            ]
+          },
+          "allowed_files": [
+            "legacy_imports.py"
+          ]
+        },
+        "result": [
+          {
+            "file": "legacy_imports.py",
+            "old": "import ConfigParser\nimport Queue\nfrom StringIO import StringIO\n\n\ndef parse_config(text):\n    config = ConfigParser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = Queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+            "new": "import configparser\nimport queue\nfrom io import StringIO\n\n\ndef parse_config(text):\n    config = configparser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+            "diff": "--- a/legacy_imports.py\n+++ b/legacy_imports.py\n@@ -1,15 +1,15 @@\n-import ConfigParser\n-import Queue\n-from StringIO import StringIO\n+import configparser\n+import queue\n+from io import StringIO\n \n \n def parse_config(text):\n-    config = ConfigParser.ConfigParser()\n+    config = configparser.ConfigParser()\n     config.readfp(StringIO(text))\n     return config.get('app', 'name')\n \n \n def queue_value(value):\n-    pending = Queue.Queue()\n+    pending = queue.Queue()\n     pending.put(value)\n     return pending.get()\n",
+            "sha256": "bb5f4331fa191b2548df48a04c9a648d4727dff58726f6d53597421e6f529edc"
+          }
+        ],
+        "duration": 0.0023954000062076375,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T01:42:59.550501"
+    },
+    {
+      "id": 2885,
+      "agent": "code_transformer",
+      "kind": "decision",
+      "payload": {
+        "summary": "Targeted Fissix Python migration",
+        "files": [
+          "legacy_imports.py"
+        ]
+      },
+      "created_at": "2026-12-11T01:42:59.587692"
+    },
+    {
+      "id": 2886,
+      "agent": "transform",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T01:42:59.654559"
+    },
+    {
+      "id": 2887,
+      "agent": "verify",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T01:42:59.684128"
+    },
+    {
+      "id": 2888,
+      "agent": "regression_verifier",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "legacy_imports.py"
+        },
+        "result": "import configparser\nimport queue\nfrom io import StringIO\n\n\ndef parse_config(text):\n    config = configparser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+        "duration": 0.008252300001913682,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T01:42:59.730592"
+    },
+    {
+      "id": 2889,
+      "agent": "regression_verifier",
+      "kind": "tool",
+      "payload": {
+        "name": "run_unit_tests",
+        "arguments": {
+          "version": "3"
+        },
+        "result": {
+          "verdict": "FAILED",
+          "reason": "Actual unittest execution of an audited trusted fixture",
+          "exit_code": 1,
+          "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 2, \"failures\": 0, \"errors\": 1, \"skipped\": 0, \"test_ids\": [\"test_legacy_imports.ImportTests.test_config\", \"test_legacy_imports.ImportTests.test_queue\"]}\n",
+          "stderr": "test_config (test_legacy_imports.ImportTests.test_config) ... ERROR\ntest_queue (test_legacy_imports.ImportTests.test_queue) ... ok\n\n======================================================================\nERROR: test_config (test_legacy_imports.ImportTests.test_config)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-2_l6gjeo\\test_legacy_imports.py\", line 7, in test_config\n    self.assertEqual(parse_config('[app]\\nname = legacy\\n'), 'legacy')\n                     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-2_l6gjeo\\legacy_imports.py\", line 8, in parse_config\n    config.readfp(StringIO(text))\n    ^^^^^^^^^^^^^\nAttributeError: 'ConfigParser' object has no attribute 'readfp'. Did you mean: 'read'?\n\n----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nFAILED (errors=1)\n",
+          "tests_run": 2,
+          "failures": 0,
+          "errors": 1,
+          "skipped": 0,
+          "duration": 0.21640259999549016,
+          "coverage": null,
+          "test_ids": [
+            "test_legacy_imports.ImportTests.test_config",
+            "test_legacy_imports.ImportTests.test_queue"
+          ],
+          "runner": "local",
+          "python_version": "3.14.0",
+          "trust_status": "developer_approved",
+          "security_limitations": [
+            "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+            "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+            "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+          ],
+          "evidence": {
+            "fixture_id": "imports",
+            "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+            "status": "developer_approved",
+            "files": [
+              "legacy_imports.py",
+              "test_legacy_imports.py"
+            ]
+          }
+        },
+        "duration": 0.21652819999144413,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T01:42:59.987760"
+    },
+    {
+      "id": 2890,
+      "agent": "regression_verifier",
+      "kind": "tool_cache_hit",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "legacy_imports.py"
+        }
+      },
+      "created_at": "2026-12-11T01:43:00.068976"
+    },
+    {
+      "id": 2891,
+      "agent": "regression_verifier",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "test_legacy_imports.py"
+        },
+        "result": "import unittest\nfrom legacy_imports import parse_config, queue_value\n\n\nclass ImportTests(unittest.TestCase):\n    def test_config(self):\n        self.assertEqual(parse_config('[app]\\nname = legacy\\n'), 'legacy')\n\n    def test_queue(self):\n        self.assertEqual(queue_value('value'), 'value')\n",
+        "duration": 0.0008925000001909211,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T01:43:00.109282"
+    },
+    {
+      "id": 2892,
+      "agent": "provider",
+      "kind": "request",
+      "payload": {
+        "status": 200,
+        "provider_code": null,
+        "tokens": 1383,
+        "tokens_known": true,
+        "duration": 0.6244070999964606,
+        "mode": "json"
+      },
+      "created_at": "2026-12-11T01:43:00.803495"
+    },
+    {
+      "id": 2893,
+      "agent": "regression_verifier",
+      "kind": "llm",
+      "payload": {
+        "tokens": 1383,
+        "total_tokens": 3906,
+        "model": "qwen/qwen3.8-27b"
+      },
+      "created_at": "2026-12-11T01:43:00.846778"
+    },
+    {
+      "id": 2894,
+      "agent": "regression_verifier",
+      "kind": "decision",
+      "payload": {
+        "summary": "test_config fails because legacy_imports.py still calls config.readfp(StringIO(text)), which does not exist in Python 3's configparser. The task explicitly requires replacing readfp with read_string. test_queue passes. This is a targeted, in-scope repair.",
+        "tools": [],
+        "recommendations": [
+          "In legacy_imports.py, replace `config.readfp(StringIO(text))` with `config.read_string(text)`.",
+          "Remove the now-unused `from io import StringIO` import if no other code uses it.",
+          "Re-run test_legacy_imports.ImportTests.test_config and test_queue to confirm both pass."
+        ],
+        "replan": false,
+        "tasks": []
+      },
+      "created_at": "2026-12-11T01:43:00.921507"
+    },
+    {
+      "id": 2895,
+      "agent": "regression_verifier",
+      "kind": "verdict",
+      "payload": {
+        "verdict": "FAILED",
+        "reason": "Tests fail after transformation",
+        "result": {
+          "verdict": "FAILED",
+          "reason": "Actual unittest execution of an audited trusted fixture",
+          "exit_code": 1,
+          "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 2, \"failures\": 0, \"errors\": 1, \"skipped\": 0, \"test_ids\": [\"test_legacy_imports.ImportTests.test_config\", \"test_legacy_imports.ImportTests.test_queue\"]}\n",
+          "stderr": "test_config (test_legacy_imports.ImportTests.test_config) ... ERROR\ntest_queue (test_legacy_imports.ImportTests.test_queue) ... ok\n\n======================================================================\nERROR: test_config (test_legacy_imports.ImportTests.test_config)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-2_l6gjeo\\test_legacy_imports.py\", line 7, in test_config\n    self.assertEqual(parse_config('[app]\\nname = legacy\\n'), 'legacy')\n                     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-2_l6gjeo\\legacy_imports.py\", line 8, in parse_config\n    config.readfp(StringIO(text))\n    ^^^^^^^^^^^^^\nAttributeError: 'ConfigParser' object has no attribute 'readfp'. Did you mean: 'read'?\n\n----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nFAILED (errors=1)\n",
+          "tests_run": 2,
+          "failures": 0,
+          "errors": 1,
+          "skipped": 0,
+          "duration": 0.21640259999549016,
+          "coverage": null,
+          "test_ids": [
+            "test_legacy_imports.ImportTests.test_config",
+            "test_legacy_imports.ImportTests.test_queue"
+          ],
+          "runner": "local",
+          "python_version": "3.14.0",
+          "trust_status": "developer_approved",
+          "security_limitations": [
+            "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+            "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+            "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+          ],
+          "evidence": {
+            "fixture_id": "imports",
+            "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+            "status": "developer_approved",
+            "files": [
+              "legacy_imports.py",
+              "test_legacy_imports.py"
+            ]
+          }
+        }
+      },
+      "created_at": "2026-12-11T01:43:00.961095"
+    },
+    {
+      "id": 2896,
+      "agent": "verify",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T01:43:01.038483"
+    },
+    {
+      "id": 2897,
+      "agent": "transform",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T01:43:01.084830"
+    },
+    {
+      "id": 2898,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "legacy_imports.py"
+        },
+        "result": "import ConfigParser\nimport Queue\nfrom StringIO import StringIO\n\n\ndef parse_config(text):\n    config = ConfigParser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = Queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+        "duration": 0.0035490000009303913,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T01:43:01.304874"
+    },
+    {
+      "id": 2899,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "deterministic_migration",
+        "arguments": {
+          "source": "import ConfigParser\nimport Queue\nfrom StringIO import StringIO\n\n\ndef parse_config(text):\n    config = ConfigParser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = Queue.Queue()\n    pending.put(value)\n    return pending.get()\n"
+        },
+        "result": "import configparser\nimport queue\nfrom io import StringIO\n\n\ndef parse_config(text):\n    config = configparser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+        "duration": 0.02938490000087768,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T01:43:01.376976"
+    },
+    {
+      "id": 2900,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "apply_patch",
+        "arguments": {
+          "proposal": {
+            "summary": "Reapply deterministic base before repair",
+            "edits": [
+              {
+                "file": "legacy_imports.py",
+                "old": "import ConfigParser\nimport Queue\nfrom StringIO import StringIO\n\n\ndef parse_config(text):\n    config = ConfigParser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = Queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+                "new": "import configparser\nimport queue\nfrom io import StringIO\n\n\ndef parse_config(text):\n    config = configparser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = queue.Queue()\n    pending.put(value)\n    return pending.get()\n"
+              }
+            ]
+          },
+          "allowed_files": [
+            "legacy_imports.py"
+          ]
+        },
+        "result": [
+          {
+            "file": "legacy_imports.py",
+            "old": "import ConfigParser\nimport Queue\nfrom StringIO import StringIO\n\n\ndef parse_config(text):\n    config = ConfigParser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = Queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+            "new": "import configparser\nimport queue\nfrom io import StringIO\n\n\ndef parse_config(text):\n    config = configparser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+            "diff": "--- a/legacy_imports.py\n+++ b/legacy_imports.py\n@@ -1,15 +1,15 @@\n-import ConfigParser\n-import Queue\n-from StringIO import StringIO\n+import configparser\n+import queue\n+from io import StringIO\n \n \n def parse_config(text):\n-    config = ConfigParser.ConfigParser()\n+    config = configparser.ConfigParser()\n     config.readfp(StringIO(text))\n     return config.get('app', 'name')\n \n \n def queue_value(value):\n-    pending = Queue.Queue()\n+    pending = queue.Queue()\n     pending.put(value)\n     return pending.get()\n",
+            "sha256": "bb5f4331fa191b2548df48a04c9a648d4727dff58726f6d53597421e6f529edc"
+          }
+        ],
+        "duration": 0.00248910000664182,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T01:43:01.411632"
+    },
+    {
+      "id": 2901,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "legacy_imports.py"
+        },
+        "result": "import configparser\nimport queue\nfrom io import StringIO\n\n\ndef parse_config(text):\n    config = configparser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+        "duration": 0.004482599993934855,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T01:43:01.452403"
+    },
+    {
+      "id": 2902,
+      "agent": "provider",
+      "kind": "request",
+      "payload": {
+        "status": 200,
+        "provider_code": null,
+        "tokens": 1478,
+        "tokens_known": true,
+        "duration": 0.654042499998468,
+        "mode": "json"
+      },
+      "created_at": "2026-12-11T01:43:02.175361"
+    },
+    {
+      "id": 2903,
+      "agent": "code_transformer",
+      "kind": "llm",
+      "payload": {
+        "tokens": 1478,
+        "total_tokens": 5384,
+        "model": "qwen/qwen3.8-27b"
+      },
+      "created_at": "2026-12-11T01:43:02.218643"
+    },
+    {
+      "id": 2904,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "apply_patch",
+        "arguments": {
+          "proposal": {
+            "summary": "Replace config.readfp(StringIO(text)) with config.read_string(text) to fix AttributeError in Python 3.",
+            "edits": [
+              {
+                "file": "legacy_imports.py",
+                "old": "    config.readfp(StringIO(text))",
+                "new": "    config.read_string(text)"
+              }
+            ]
+          },
+          "allowed_files": [
+            "legacy_imports.py"
+          ]
+        },
+        "result": [
+          {
+            "file": "legacy_imports.py",
+            "old": "import configparser\nimport queue\nfrom io import StringIO\n\n\ndef parse_config(text):\n    config = configparser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+            "new": "import configparser\nimport queue\nfrom io import StringIO\n\n\ndef parse_config(text):\n    config = configparser.ConfigParser()\n    config.read_string(text)\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+            "diff": "--- a/legacy_imports.py\n+++ b/legacy_imports.py\n@@ -5,7 +5,7 @@\n \n def parse_config(text):\n     config = configparser.ConfigParser()\n-    config.readfp(StringIO(text))\n+    config.read_string(text)\n     return config.get('app', 'name')\n \n \n",
+            "sha256": "a271877404afc46cf4ceccee211dd651878e0c94bb0834c6a7bfdeb4cf880c7e"
+          }
+        ],
+        "duration": 0.004470200001378544,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T01:43:02.262573"
+    },
+    {
+      "id": 2905,
+      "agent": "code_transformer",
+      "kind": "decision",
+      "payload": {
+        "summary": "Replace config.readfp(StringIO(text)) with config.read_string(text) to fix AttributeError in Python 3.",
+        "files": [
+          "legacy_imports.py"
+        ]
+      },
+      "created_at": "2026-12-11T01:43:02.307773"
+    },
+    {
+      "id": 2906,
+      "agent": "transform",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T01:43:02.397328"
+    },
+    {
+      "id": 2907,
+      "agent": "verify",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T01:43:02.445443"
+    },
+    {
+      "id": 2908,
+      "agent": "regression_verifier",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "legacy_imports.py"
+        },
+        "result": "import configparser\nimport queue\nfrom io import StringIO\n\n\ndef parse_config(text):\n    config = configparser.ConfigParser()\n    config.read_string(text)\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+        "duration": 0.012711699993815273,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T01:43:02.488315"
+    },
+    {
+      "id": 2909,
+      "agent": "regression_verifier",
+      "kind": "tool",
+      "payload": {
+        "name": "run_unit_tests",
+        "arguments": {
+          "version": "3"
+        },
+        "result": {
+          "verdict": "BLOCKED",
+          "reason": "Source variant not audited for local execution: legacy_imports.py Use a reviewed isolated remote runner for external code.",
+          "exit_code": null,
+          "stdout": "",
+          "stderr": "",
+          "tests_run": 0,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "duration": 0.0,
+          "coverage": null,
+          "test_ids": [],
+          "runner": "local",
+          "python_version": null,
+          "trust_status": "blocked",
+          "security_limitations": [
+            "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+            "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+            "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+          ],
+          "evidence": {}
+        },
+        "duration": 0.027575200001592748,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T01:43:02.570757"
+    },
+    {
+      "id": 2910,
+      "agent": "regression_verifier",
+      "kind": "verdict",
+      "payload": {
+        "verdict": "BLOCKED",
+        "reason": "Source variant not audited for local execution: legacy_imports.py Use a reviewed isolated remote runner for external code.",
+        "result": {
+          "verdict": "BLOCKED",
+          "reason": "Source variant not audited for local execution: legacy_imports.py Use a reviewed isolated remote runner for external code.",
+          "exit_code": null,
+          "stdout": "",
+          "stderr": "",
+          "tests_run": 0,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "duration": 0.0,
+          "coverage": null,
+          "test_ids": [],
+          "runner": "local",
+          "python_version": null,
+          "trust_status": "blocked",
+          "security_limitations": [
+            "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+            "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+            "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+          ],
+          "evidence": {}
+        }
+      },
+      "created_at": "2026-12-11T01:43:02.608887"
+    },
+    {
+      "id": 2911,
+      "agent": "verify",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T01:43:02.686462"
+    },
+    {
+      "id": 2912,
+      "agent": "rollback",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T01:43:02.744428"
+    },
+    {
+      "id": 2913,
+      "agent": "workflow",
+      "kind": "rollback",
+      "payload": {
+        "commit": "61ef094cad5389fd222fd502c1a0ceb5c21d7331",
+        "task": "T1"
+      },
+      "created_at": "2026-12-11T01:43:02.896553"
+    },
+    {
+      "id": 2914,
+      "agent": "rollback",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T01:43:03.019449"
+    }
+  ]
+}

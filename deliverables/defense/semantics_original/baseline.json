@@ -1,0 +1,35 @@
+{
+  "verdict": "PASSED",
+  "reason": "Actual unittest execution of an audited trusted fixture",
+  "exit_code": 0,
+  "stdout": "LEGACYPILOT_RESULT={\"failures\": 0, \"skipped\": 0, \"errors\": 0, \"tests_run\": 3, \"test_ids\": [\"test_semantics.SemanticTests.test_integer_division\", \"test_semantics.SemanticTests.test_label\", \"test_semantics.SemanticTests.test_negative_division\"]}\n",
+  "stderr": "test_integer_division (test_semantics.SemanticTests) ... ok\ntest_label (test_semantics.SemanticTests) ... ok\ntest_negative_division (test_semantics.SemanticTests) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+  "tests_run": 3,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "duration": 0.2050323000003118,
+  "coverage": null,
+  "test_ids": [
+    "test_semantics.SemanticTests.test_integer_division",
+    "test_semantics.SemanticTests.test_label",
+    "test_semantics.SemanticTests.test_negative_division"
+  ],
+  "runner": "local",
+  "python_version": "2.7.18",
+  "trust_status": "developer_approved",
+  "security_limitations": [
+    "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+    "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+    "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+  ],
+  "evidence": {
+    "fixture_id": "semantics",
+    "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+    "status": "developer_approved",
+    "files": [
+      "semantics.py",
+      "test_semantics.py"
+    ]
+  }
+}

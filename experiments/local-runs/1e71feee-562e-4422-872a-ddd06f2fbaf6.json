@@ -1,0 +1,488 @@
+{
+  "migration_id": "1e71feee-562e-4422-872a-ddd06f2fbaf6",
+  "status": "human_review_required",
+  "analysis": null,
+  "plan": [
+    {
+      "id": "fissix-only",
+      "description": "Fissix-only reference",
+      "files": [
+        "semantics.py"
+      ],
+      "priority": 1,
+      "risk": "high",
+      "human_review": true,
+      "dependencies": [],
+      "acceptance": [
+        "Same baseline tests pass"
+      ],
+      "status": "failed",
+      "attempts": 1
+    }
+  ],
+  "baseline": {
+    "verdict": "PASSED",
+    "reason": "Actual unittest execution of an audited trusted fixture",
+    "exit_code": 0,
+    "stdout": "LEGACYPILOT_RESULT={\"failures\": 0, \"skipped\": 0, \"errors\": 0, \"tests_run\": 3, \"test_ids\": [\"test_semantics.SemanticTests.test_integer_division\", \"test_semantics.SemanticTests.test_label\", \"test_semantics.SemanticTests.test_negative_division\"]}\n",
+    "stderr": "test_integer_division (test_semantics.SemanticTests) ... ok\ntest_label (test_semantics.SemanticTests) ... ok\ntest_negative_division (test_semantics.SemanticTests) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+    "tests_run": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration": 0.21731619999627583,
+    "coverage": null,
+    "test_ids": [
+      "test_semantics.SemanticTests.test_integer_division",
+      "test_semantics.SemanticTests.test_label",
+      "test_semantics.SemanticTests.test_negative_division"
+    ],
+    "runner": "local",
+    "python_version": "2.7.18",
+    "trust_status": "developer_approved",
+    "security_limitations": [
+      "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+      "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+      "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+    ],
+    "evidence": {
+      "fixture_id": "semantics",
+      "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+      "status": "developer_approved",
+      "files": [
+        "semantics.py",
+        "test_semantics.py"
+      ]
+    }
+  },
+  "tests": [
+    {
+      "verdict": "FAILED",
+      "reason": "Actual unittest execution of an audited trusted fixture",
+      "exit_code": 1,
+      "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 3, \"failures\": 2, \"errors\": 0, \"skipped\": 0, \"test_ids\": [\"test_semantics.SemanticTests.test_integer_division\", \"test_semantics.SemanticTests.test_label\", \"test_semantics.SemanticTests.test_negative_division\"]}\n",
+      "stderr": "test_integer_division (test_semantics.SemanticTests.test_integer_division) ... FAIL\ntest_label (test_semantics.SemanticTests.test_label) ... ok\ntest_negative_division (test_semantics.SemanticTests.test_negative_division) ... FAIL\n\n======================================================================\nFAIL: test_integer_division (test_semantics.SemanticTests.test_integer_division)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-tgdny68o\\test_semantics.py\", line 7, in test_integer_division\n    self.assertEqual(split_bill(5, 2), 2)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 2.5 != 2\n\n======================================================================\nFAIL: test_negative_division (test_semantics.SemanticTests.test_negative_division)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-tgdny68o\\test_semantics.py\", line 10, in test_negative_division\n    self.assertEqual(split_bill(-5, 2), -3)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: -2.5 != -3\n\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nFAILED (failures=2)\n",
+      "tests_run": 3,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "duration": 0.22393880000163335,
+      "coverage": null,
+      "test_ids": [
+        "test_semantics.SemanticTests.test_integer_division",
+        "test_semantics.SemanticTests.test_label",
+        "test_semantics.SemanticTests.test_negative_division"
+      ],
+      "runner": "local",
+      "python_version": "3.14.0",
+      "trust_status": "developer_approved",
+      "security_limitations": [
+        "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+        "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+        "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+      ],
+      "evidence": {
+        "fixture_id": "semantics",
+        "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+        "status": "developer_approved",
+        "files": [
+          "semantics.py",
+          "test_semantics.py"
+        ]
+      }
+    }
+  ],
+  "changes": [
+    {
+      "task": "fissix-only",
+      "attempt": 1,
+      "agent": "code_transformer",
+      "file": "semantics.py",
+      "old": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return unicode(value)\n",
+      "new": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return str(value)\n",
+      "diff": "--- a/semantics.py\n+++ b/semantics.py\n@@ -4,4 +4,4 @@\n \n \n def label(value):\n-    return unicode(value)\n+    return str(value)\n",
+      "sha256": "eb4d6f5966571b330967545e1739614b8a910e6ada0012c93a84140ec13ed90f"
+    }
+  ],
+  "decisions": [],
+  "final": {
+    "verdict": "HUMAN_REVIEW_REQUIRED",
+    "reason": "Task failed; checkpoint restored",
+    "task": "fissix-only",
+    "verification": {
+      "verdict": "FAILED",
+      "reason": "Tests fail after transformation",
+      "result": {
+        "verdict": "FAILED",
+        "reason": "Actual unittest execution of an audited trusted fixture",
+        "exit_code": 1,
+        "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 3, \"failures\": 2, \"errors\": 0, \"skipped\": 0, \"test_ids\": [\"test_semantics.SemanticTests.test_integer_division\", \"test_semantics.SemanticTests.test_label\", \"test_semantics.SemanticTests.test_negative_division\"]}\n",
+        "stderr": "test_integer_division (test_semantics.SemanticTests.test_integer_division) ... FAIL\ntest_label (test_semantics.SemanticTests.test_label) ... ok\ntest_negative_division (test_semantics.SemanticTests.test_negative_division) ... FAIL\n\n======================================================================\nFAIL: test_integer_division (test_semantics.SemanticTests.test_integer_division)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-tgdny68o\\test_semantics.py\", line 7, in test_integer_division\n    self.assertEqual(split_bill(5, 2), 2)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 2.5 != 2\n\n======================================================================\nFAIL: test_negative_division (test_semantics.SemanticTests.test_negative_division)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-tgdny68o\\test_semantics.py\", line 10, in test_negative_division\n    self.assertEqual(split_bill(-5, 2), -3)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: -2.5 != -3\n\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nFAILED (failures=2)\n",
+        "tests_run": 3,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0,
+        "duration": 0.22393880000163335,
+        "coverage": null,
+        "test_ids": [
+          "test_semantics.SemanticTests.test_integer_division",
+          "test_semantics.SemanticTests.test_label",
+          "test_semantics.SemanticTests.test_negative_division"
+        ],
+        "runner": "local",
+        "python_version": "3.14.0",
+        "trust_status": "developer_approved",
+        "security_limitations": [
+          "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+          "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+          "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+        ],
+        "evidence": {
+          "fixture_id": "semantics",
+          "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+          "status": "developer_approved",
+          "files": [
+            "semantics.py",
+            "test_semantics.py"
+          ]
+        }
+      }
+    },
+    "partial": true
+  },
+  "tokens": 0,
+  "execution_time": 3.679052400009823,
+  "runner": {
+    "name": "local",
+    "available": true,
+    "isolated": false,
+    "trusted_fixtures_only": true,
+    "interpreters": {
+      "2.7": {
+        "path": "%USERPROFILE%\\AppData\\Local\\LegacyPilot Python27\\python.exe",
+        "version": [
+          2,
+          7,
+          18
+        ],
+        "available": true
+      },
+      "3": {
+        "version": [
+          3,
+          14,
+          0
+        ],
+        "path": "%PROJECT_ROOT%\\.venv\\Scripts\\python.exe",
+        "available": true
+      }
+    },
+    "project_authorized": true,
+    "security_limitations": [
+      "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+      "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+      "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+    ]
+  },
+  "fixture_authorization": {
+    "fixture_id": "semantics",
+    "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+    "status": "developer_approved",
+    "files": [
+      "semantics.py",
+      "test_semantics.py"
+    ],
+    "origin_path": "%PROJECT_ROOT%\\runtime\\projects\\75bca023-8977-4ec3-9ea7-0bd6edc3ca2c",
+    "workspace_path": "%PROJECT_ROOT%\\runtime\\workspaces\\e75e977d-1699-44a6-8ae2-5335d48b1c2e",
+    "source": "trusted-fixture:semantics"
+  },
+  "errors": [],
+  "configuration": "E",
+  "fixture": "semantics",
+  "model": "qwen/qwen3.8-27b",
+  "provider": "groq",
+  "measured_at": "2026-12-10T22:19:49.622456+00:00",
+  "wall_seconds": 12.382823200008716,
+  "events": [
+    {
+      "id": 90,
+      "agent": "user",
+      "kind": "start",
+      "payload": {}
+    },
+    {
+      "id": 91,
+      "agent": "preflight",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 92,
+      "agent": "preflight",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 93,
+      "agent": "single_prepare",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 94,
+      "agent": "single_prepare",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 95,
+      "agent": "baseline",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 96,
+      "agent": "regression_verifier",
+      "kind": "baseline",
+      "payload": {
+        "verdict": "PASSED",
+        "reason": "Actual unittest execution of an audited trusted fixture",
+        "exit_code": 0,
+        "stdout": "LEGACYPILOT_RESULT={\"failures\": 0, \"skipped\": 0, \"errors\": 0, \"tests_run\": 3, \"test_ids\": [\"test_semantics.SemanticTests.test_integer_division\", \"test_semantics.SemanticTests.test_label\", \"test_semantics.SemanticTests.test_negative_division\"]}\n",
+        "stderr": "test_integer_division (test_semantics.SemanticTests) ... ok\ntest_label (test_semantics.SemanticTests) ... ok\ntest_negative_division (test_semantics.SemanticTests) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+        "tests_run": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duration": 0.21731619999627583,
+        "coverage": null,
+        "test_ids": [
+          "test_semantics.SemanticTests.test_integer_division",
+          "test_semantics.SemanticTests.test_label",
+          "test_semantics.SemanticTests.test_negative_division"
+        ],
+        "runner": "local",
+        "python_version": "2.7.18",
+        "trust_status": "developer_approved",
+        "security_limitations": [
+          "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+          "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+          "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+        ],
+        "evidence": {
+          "fixture_id": "semantics",
+          "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+          "status": "developer_approved",
+          "files": [
+            "semantics.py",
+            "test_semantics.py"
+          ]
+        }
+      }
+    },
+    {
+      "id": 97,
+      "agent": "baseline",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 98,
+      "agent": "approval",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 99,
+      "agent": "developer-review",
+      "kind": "plan_review",
+      "payload": {
+        "authorization": "Explicit user mission 2026-12-10, approved-fixture experiment",
+        "plan": [
+          {
+            "id": "fissix-only",
+            "description": "Fissix-only reference",
+            "files": [
+              "semantics.py"
+            ],
+            "priority": 1,
+            "risk": "high",
+            "human_review": true,
+            "dependencies": [],
+            "acceptance": [
+              "Same baseline tests pass"
+            ],
+            "status": "pending",
+            "attempts": 0
+          }
+        ],
+        "approved": true,
+        "risk_acknowledgment": "Integer-division contract in audited fixture tests"
+      }
+    },
+    {
+      "id": 100,
+      "agent": "user",
+      "kind": "approve",
+      "payload": {
+        "approved": true,
+        "excluded_tasks": [],
+        "acknowledge_risks": true
+      }
+    },
+    {
+      "id": 101,
+      "agent": "approval",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 102,
+      "agent": "approval",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 103,
+      "agent": "select",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 104,
+      "agent": "select",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 105,
+      "agent": "checkpoint",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 106,
+      "agent": "checkpoint",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 107,
+      "agent": "transform",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 108,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "semantics.py"
+        },
+        "result": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return unicode(value)\n",
+        "duration": 0.00257430000056047,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 109,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "deterministic_migration",
+        "arguments": {
+          "source": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return unicode(value)\n"
+        },
+        "result": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return str(value)\n",
+        "duration": 0.06182980000448879,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 110,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "apply_patch",
+        "arguments": {
+          "proposal": {
+            "summary": "Targeted Fissix Python migration",
+            "edits": [
+              {
+                "file": "semantics.py",
+                "old": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return unicode(value)\n",
+                "new": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return str(value)\n"
+              }
+            ]
+          },
+          "allowed_files": [
+            "semantics.py"
+          ]
+        },
+        "result": [
+          {
+            "file": "semantics.py",
+            "old": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return unicode(value)\n",
+            "new": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return str(value)\n",
+            "diff": "--- a/semantics.py\n+++ b/semantics.py\n@@ -4,4 +4,4 @@\n \n \n def label(value):\n-    return unicode(value)\n+    return str(value)\n",
+            "sha256": "eb4d6f5966571b330967545e1739614b8a910e6ada0012c93a84140ec13ed90f"
+          }
+        ],
+        "duration": 0.0021459999989019707,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 111,
+      "agent": "code_transformer",
+      "kind": "decision",
+      "payload": {
+        "summary": "Targeted Fissix Python migration",
+        "files": [
+          "semantics.py"
+        ]
+      }
+    },
+    {
+      "id": 112,
+      "agent": "transform",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 113,
+      "agent": "verify",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 114,
+      "agent": "verify",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 115,
+      "agent": "rollback",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 116,
+      "agent": "workflow",
+      "kind": "rollback",
+      "payload": {
+        "commit": "9276f6f0b5fb5d37ee177f841242a32cddeccd3a",
+        "task": "fissix-only"
+      }
+    },
+    {
+      "id": 117,
+      "agent": "rollback",
+      "kind": "completed",
+      "payload": {}
+    }
+  ]
+}

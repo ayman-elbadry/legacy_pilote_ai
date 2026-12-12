@@ -1,0 +1,6 @@
+{
+  "products.py": [
+    "def inventory_total(products):\n    return sum(price * count for name, (price, count) in products.iteritems())\n\n\ndef contains(products, key):\n    return products.has_key(key)\n",
+    "def inventory_total(products):\n    return sum(price * count for name, (price, count) in products.items())\n\n\ndef contains(products, key):\n    return key in products\n"
+  ]
+}

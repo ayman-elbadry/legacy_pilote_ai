@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-10",
+  "reviewed_by": "LegacyPilot development review",
+  "reviewed_source_commit": "4ce2da7675938889e196bed44a680d54874798e6",
+  "policy": "Developer-owned fixtures and explicit source variants only; not a sandbox",
+  "fixtures": {
+    "calculator": {
+      "developer_approved": true,
+      "audit": "Pure arithmetic, bounded xrange and print; tests import unittest and calculator only.",
+      "files": {
+        "calculator.py": {
+          "original_sha256": "a1cfd87841f8c9935fc572dee58d8e56972cb110d32c85b3f6d08030869ce923",
+          "kind": "source",
+          "approved_ast_sha256": [
+            "470cb7440e8b820bac7fde65e3ac79ca60ab5db0d1c02437b92eb8a3e1bfdb58"
+          ]
+        },
+        "test_calculator.py": {
+          "original_sha256": "3cc797e0ac1178528085a4483a8bc50095d9b66ee2261cd84ad73573ceb0d78c",
+          "kind": "test",
+          "approved_ast_sha256": []
+        }
+      }
+    },
+    "products": {
+      "developer_approved": true,
+      "audit": "Pure dictionary operations; tests import unittest and products only.",
+      "files": {
+        "products.py": {
+          "original_sha256": "69c42e9f9236f8843fd2f7d6beb1a845bce1599ce3e0ab626dec2d8c64c4dc20",
+          "kind": "source",
+          "approved_ast_sha256": [
+            "1330a6c896b184916c751058c4fb1e400220641c41114f4c4ffa24a5c92da713",
+            "5f14ec5980ce51b79f26b5b3949ea01d063c12d1a811e47a102a21b25c1f6ae7"
+          ]
+        },
+        "test_products.py": {
+          "original_sha256": "5c03d2cca3da2f5b39dd66a81721b9cc17476ec758eb4fbae97b90f91b72d6a1",
+          "kind": "test",
+          "approved_ast_sha256": []
+        }
+      }
+    },
+    "files": {
+      "developer_approved": true,
+      "audit": "Pure string/list/filter operations; tests import unittest and files only.",
+      "files": {
+        "files.py": {
+          "original_sha256": "d27f342ff97e9b08f5b333b2da00431ea936711319f6f5b62e05fbda2f55a387",
+          "kind": "source",
+          "approved_ast_sha256": [
+            "5b9bd872fb98e796697935099cdcd965735cb5032233e1eda4fb3f831127690c",
+            "daeb70688f2e957fbb73ffaeee4d9eb7ce402c59e34580f2b05e7329b3c675dc"
+          ]
+        },
+        "test_files.py": {
+          "original_sha256": "11d113147be5ffc5245915b06da81bc6d72b9365bbbfedc9f0631ec0fe2ace4d",
+          "kind": "test",
+          "approved_ast_sha256": []
+        }
+      }
+    },
+    "imports": {
+      "developer_approved": true,
+      "audit": "Standard-library in-memory config and queue; no network, file or subprocess operations.",
+      "files": {
+        "legacy_imports.py": {
+          "original_sha256": "c39710c568c719a85f675dede1ccaf9f50e69a5fb9fce135162862a2c0d45e82",
+          "kind": "source",
+          "approved_ast_sha256": [
+            "45c6598c4b6ebb3375f036e9f1845eb44309e51e4d14da51729f177bbf0919ad",
+            "ad30575c5f5e9da56be57bdfe5b85a5c8194667afdd738ede972a9b4de66fd1d",
+            "b3aabe298708df636898caa2e7beba10973baa2c02626b20c036f4198b237dee"
+          ]
+        },
+        "test_legacy_imports.py": {
+          "original_sha256": "62738610866cc8043ece2d8bea0505ae0a999f90c58f487d22e592e81202e363",
+          "kind": "test",
+          "approved_ast_sha256": []
+        }
+      }
+    },
+    "semantics": {
+      "developer_approved": true,
+      "audit": "Pure integer division and unicode/str conversion; original division retained to observe regression.",
+      "files": {
+        "semantics.py": {
+          "original_sha256": "9071a947fa9f88319915526501a4095c66c0992aa600b635245bf58ae3067d97",
+          "kind": "source",
+          "approved_ast_sha256": [
+            "05fab6918ad7ab9633a993118667cffc5c1e96e46c453ed03f23ab9563188d60",
+            "53d6aadb83225f32290219f20e0bb01b1e4bb8182ff2157450838d770f006556",
+            "6d4034401fe75160fd9286f3b6b5e530983fa8b39ee8b49a83cc675c868855b8"
+          ]
+        },
+        "test_semantics.py": {
+          "original_sha256": "9407968e82f6320f15a3939471b788c36a78fa9ce3630bc99e651549507c979e",
+          "kind": "test",
+          "approved_ast_sha256": []
+        }
+      }
+    }
+  }
+}

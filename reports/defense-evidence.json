@@ -1,0 +1,20 @@
+[
+  {
+    "label": "semantics_original",
+    "migration_id": "b4d512be-15c9-4478-8578-f8c880063201",
+    "path": "deliverables/defense/semantics_original",
+    "tokens": 21365
+  },
+  {
+    "label": "semantics_reproduced",
+    "migration_id": "342c4add-9690-4de0-a105-0d0e12ee8885",
+    "path": "deliverables/defense/semantics_reproduced",
+    "tokens": 5868
+  },
+  {
+    "label": "semantics_product_audited",
+    "migration_id": "fbed1196-31e8-4681-8032-d64f7940731c",
+    "path": "deliverables/defense/semantics_product_audited",
+    "tokens": 6328
+  }
+]

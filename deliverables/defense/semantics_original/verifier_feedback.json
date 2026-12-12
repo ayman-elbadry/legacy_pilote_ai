@@ -1,0 +1,134 @@
+[
+  {
+    "id": 266,
+    "agent": "regression_verifier",
+    "kind": "decision",
+    "payload": {
+      "summary": "FAILED: 2 of 3 tests fail after transformation. test_integer_division expects split_bill(5,2)==2 but got 2.5; test_negative_division expects split_bill(-5,2)==-3 but got -2.5. The source still uses true division '/' instead of floor division '//'. The comment in the code explicitly states 'integer currency units, round down as in Python 2', confirming '//' is the intended operator. This is a targeted repair within the approved task scope (line 3 division semantics). No replan needed.",
+      "tools": [],
+      "recommendations": [
+        "Replace 'total / people' with 'total // people' on line 3 of semantics.py to restore Python 2 floor-division semantics as documented in the code comment and verified by test assertions.",
+        "After repair, re-run all 3 tests to confirm test_integer_division (5//2==2), test_negative_division (-5//2==-3), and test_label all pass.",
+        "Verify 'unicode' reference on line 7 has been replaced with 'str' (already done per source read)."
+      ],
+      "tasks": [
+        {
+          "id": "T1-semantics-division-unicode",
+          "description": "Migrate semantics.py from Python 2 to Python 3: (1) Replace true division '/' with floor division '//' on line 3 to preserve Python 2 integer division semantics (total // people). (2) Replace 'unicode' type reference with 'str'. Preserve all existing test assertions and business behavior.",
+          "files": [
+            "semantics.py"
+          ],
+          "priority": 5,
+          "dependencies": [],
+          "risk": "high",
+          "transformation": "python2_to_3",
+          "acceptance": [
+            "Python 3 syntax (py_compile passes)",
+            "No changed test assertions",
+            "All 3 baseline tests pass: test_integer_division, test_label, test_negative_division",
+            "Division behavior matches original intent (verified by tests)",
+            "unicode type reference replaced with str"
+          ],
+          "tests": [
+            "unittest discovery",
+            "test_semantics.SemanticTests.test_integer_division",
+            "test_semantics.SemanticTests.test_label",
+            "test_semantics.SemanticTests.test_negative_division"
+          ],
+          "human_review": true,
+          "status": "pending",
+          "attempts": 1
+        }
+      ],
+      "replan": false
+    }
+  },
+  {
+    "id": 267,
+    "agent": "regression_verifier",
+    "kind": "verdict",
+    "payload": {
+      "verdict": "FAILED",
+      "reason": "Tests fail after transformation",
+      "result": {
+        "verdict": "FAILED",
+        "reason": "Actual unittest execution of an audited trusted fixture",
+        "exit_code": 1,
+        "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 3, \"failures\": 2, \"errors\": 0, \"skipped\": 0, \"test_ids\": [\"test_semantics.SemanticTests.test_integer_division\", \"test_semantics.SemanticTests.test_label\", \"test_semantics.SemanticTests.test_negative_division\"]}\n",
+        "stderr": "test_integer_division (test_semantics.SemanticTests.test_integer_division) ... FAIL\ntest_label (test_semantics.SemanticTests.test_label) ... ok\ntest_negative_division (test_semantics.SemanticTests.test_negative_division) ... FAIL\n\n======================================================================\nFAIL: test_integer_division (test_semantics.SemanticTests.test_integer_division)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-gmb2e0lo\\test_semantics.py\", line 7, in test_integer_division\n    self.assertEqual(split_bill(5, 2), 2)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 2.5 != 2\n\n======================================================================\nFAIL: test_negative_division (test_semantics.SemanticTests.test_negative_division)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-gmb2e0lo\\test_semantics.py\", line 10, in test_negative_division\n    self.assertEqual(split_bill(-5, 2), -3)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: -2.5 != -3\n\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nFAILED (failures=2)\n",
+        "tests_run": 3,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0,
+        "duration": 0.35279230000742245,
+        "coverage": null,
+        "test_ids": [
+          "test_semantics.SemanticTests.test_integer_division",
+          "test_semantics.SemanticTests.test_label",
+          "test_semantics.SemanticTests.test_negative_division"
+        ],
+        "runner": "local",
+        "python_version": "3.14.0",
+        "trust_status": "developer_approved",
+        "security_limitations": [
+          "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+          "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+          "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+        ],
+        "evidence": {
+          "fixture_id": "semantics",
+          "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+          "status": "developer_approved",
+          "files": [
+            "semantics.py",
+            "test_semantics.py"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": 279,
+    "agent": "regression_verifier",
+    "kind": "verdict",
+    "payload": {
+      "verdict": "PASSED",
+      "reason": "Same existing tests pass; equivalence beyond this coverage remains unproven",
+      "result": {
+        "verdict": "PASSED",
+        "reason": "Actual unittest execution of an audited trusted fixture",
+        "exit_code": 0,
+        "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 3, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"test_ids\": [\"test_semantics.SemanticTests.test_integer_division\", \"test_semantics.SemanticTests.test_label\", \"test_semantics.SemanticTests.test_negative_division\"]}\n",
+        "stderr": "test_integer_division (test_semantics.SemanticTests.test_integer_division) ... ok\ntest_label (test_semantics.SemanticTests.test_label) ... ok\ntest_negative_division (test_semantics.SemanticTests.test_negative_division) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+        "tests_run": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duration": 0.24309449999418575,
+        "coverage": null,
+        "test_ids": [
+          "test_semantics.SemanticTests.test_integer_division",
+          "test_semantics.SemanticTests.test_label",
+          "test_semantics.SemanticTests.test_negative_division"
+        ],
+        "runner": "local",
+        "python_version": "3.14.0",
+        "trust_status": "developer_approved",
+        "security_limitations": [
+          "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+          "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+          "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+        ],
+        "evidence": {
+          "fixture_id": "semantics",
+          "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+          "status": "developer_approved",
+          "files": [
+            "semantics.py",
+            "test_semantics.py"
+          ]
+        }
+      }
+    }
+  }
+]

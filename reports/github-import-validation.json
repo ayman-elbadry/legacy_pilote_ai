@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-11",
+  "url": "https://github.com/bottlepy/bottle",
+  "requested_commit": "813be605c1429ed8be53f159fa7c7b3c05dda79e",
+  "imported": true,
+  "external_code_executed": false,
+  "http_status": 201,
+  "resolved_commit": "813be605c1429ed8be53f159fa7c7b3c05dda79e",
+  "migration_id": "26354d65-8de9-499e-a7d1-9e790929fe2d",
+  "migration_status": "blocked",
+  "static_metrics": {
+    "python_files": 34,
+    "lines": 7525,
+    "legacy_issues": 44,
+    "test_files": 25
+  },
+  "reason": "HUMAN_REVIEW_REQUIRED: external project inventoried without execution. Prepare a developer review with scripts/review_local_project.py; plan approval alone never authorizes local code."
+}

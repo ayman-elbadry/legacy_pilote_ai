@@ -1,0 +1,1046 @@
+{
+  "migration_id": "65d8782f-bd49-40f0-969a-7991407f2594",
+  "status": "blocked",
+  "analysis": {
+    "files": [
+      "files.py",
+      "test_files.py"
+    ],
+    "inventory": [
+      {
+        "file": "files.py",
+        "symbols": [
+          {
+            "name": "normalized_lines",
+            "kind": "FunctionDef",
+            "line": 1
+          },
+          {
+            "name": "count_lines",
+            "kind": "FunctionDef",
+            "line": 5
+          }
+        ],
+        "imports": [],
+        "tree_sitter_errors": null,
+        "python3_syntax": true,
+        "complexity": [
+          {
+            "name": "normalized_lines",
+            "complexity": 2,
+            "line": 1
+          },
+          {
+            "name": "count_lines",
+            "complexity": 1,
+            "line": 5
+          }
+        ],
+        "maintainability": 100.0,
+        "lines": 6,
+        "sha256": "d27f342ff97e9b08f5b333b2da00431ea936711319f6f5b62e05fbda2f55a387"
+      },
+      {
+        "file": "test_files.py",
+        "symbols": [
+          {
+            "name": "FileTests",
+            "kind": "ClassDef",
+            "line": 5
+          },
+          {
+            "name": "test_list_contract",
+            "kind": "FunctionDef",
+            "line": 6
+          },
+          {
+            "name": "test_count",
+            "kind": "FunctionDef",
+            "line": 9
+          }
+        ],
+        "imports": [
+          {
+            "line": 1,
+            "text": "import unittest"
+          },
+          {
+            "line": 2,
+            "text": "from files import normalized_lines, count_lines"
+          }
+        ],
+        "tree_sitter_errors": null,
+        "python3_syntax": true,
+        "complexity": [
+          {
+            "name": "FileTests",
+            "complexity": 2,
+            "line": 5
+          },
+          {
+            "name": "test_list_contract",
+            "complexity": 1,
+            "line": 6
+          },
+          {
+            "name": "test_count",
+            "complexity": 1,
+            "line": 9
+          }
+        ],
+        "maintainability": 100.0,
+        "lines": 10,
+        "sha256": "11d113147be5ffc5245915b06da81bc6d72b9365bbbfedc9f0631ec0fe2ace4d"
+      }
+    ],
+    "issues": [],
+    "dependency_graph": [
+      {
+        "source": "test_files.py",
+        "import": "import unittest"
+      },
+      {
+        "source": "test_files.py",
+        "import": "from files import normalized_lines, count_lines"
+      }
+    ],
+    "dependencies": {},
+    "tests": [
+      "test_files.py"
+    ],
+    "skipped": [],
+    "risk": "medium",
+    "metrics": {
+      "python_files": 2,
+      "lines": 16,
+      "legacy_issues": 0,
+      "test_files": 1
+    },
+    "missing_information": [
+      "Dependency compatibility needs human review",
+      "Runtime equivalence is not static proof"
+    ],
+    "parser": "ast only",
+    "risk_detector": "shared-tokenizer-v2 (same rules with and without Tree-sitter)",
+    "recommendations": [
+      "Run the existing unittest suite to establish a passing baseline before migration.",
+      "Preserve exact return types: normalized_lines returns a list of stripped non-empty strings; count_lines returns an int.",
+      "Verify no external dependencies beyond stdlib (unittest) before refactoring."
+    ],
+    "summary": "Two-file legacy module: files.py exposes normalized_lines (filters blank/whitespace-only lines) and count_lines (length of normalized list). test_files.py asserts exact list and count behavior. No legacy issues detected; risk is medium only because runtime equivalence and dependency compatibility are not statically proven."
+  },
+  "plan": [
+    {
+      "id": "T1",
+      "description": "Migrate files.py from Python 2 to Python 3: wrap filter() in list() to preserve list-returning contract; verify splitlines() behavior unchanged.",
+      "files": [
+        "files.py"
+      ],
+      "priority": 1,
+      "dependencies": [],
+      "risk": "medium",
+      "transformation": "Change 'return filter(None, [...])' to 'return list(filter(None, [...]))' to ensure normalized_lines returns a list in Python 3, matching the existing test assertions that expect list behavior (len(), indexing).",
+      "acceptance": [
+        "test_files.FileTests.test_count passes",
+        "test_files.FileTests.test_list_contract passes",
+        "normalized_lines returns a list type in Python 3",
+        "count_lines returns correct integer count"
+      ],
+      "tests": [
+        "test_files.FileTests.test_count",
+        "test_files.FileTests.test_list_contract"
+      ],
+      "human_review": true,
+      "status": "pending",
+      "attempts": 1
+    }
+  ],
+  "baseline": {
+    "verdict": "PASSED",
+    "reason": "Actual unittest execution of an audited trusted fixture",
+    "exit_code": 0,
+    "stdout": "LEGACYPILOT_RESULT={\"failures\": 0, \"skipped\": 0, \"errors\": 0, \"tests_run\": 2, \"test_ids\": [\"test_files.FileTests.test_count\", \"test_files.FileTests.test_list_contract\"]}\n",
+    "stderr": "test_count (test_files.FileTests) ... ok\ntest_list_contract (test_files.FileTests) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+    "tests_run": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration": 0.17711770000460092,
+    "coverage": null,
+    "test_ids": [
+      "test_files.FileTests.test_count",
+      "test_files.FileTests.test_list_contract"
+    ],
+    "runner": "local",
+    "python_version": "2.7.18",
+    "trust_status": "developer_approved",
+    "security_limitations": [
+      "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+      "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+      "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+    ],
+    "evidence": {
+      "fixture_id": "files",
+      "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+      "status": "developer_approved",
+      "files": [
+        "files.py",
+        "test_files.py"
+      ]
+    }
+  },
+  "tests": [
+    {
+      "task": "T1",
+      "attempt": 1,
+      "verdict": "FAILED",
+      "reason": "Actual unittest execution of an audited trusted fixture",
+      "exit_code": 1,
+      "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 2, \"failures\": 1, \"errors\": 1, \"skipped\": 0, \"test_ids\": [\"test_files.FileTests.test_count\", \"test_files.FileTests.test_list_contract\"]}\n",
+      "stderr": "test_count (test_files.FileTests.test_count) ... ERROR\ntest_list_contract (test_files.FileTests.test_list_contract) ... FAIL\n\n======================================================================\nERROR: test_count (test_files.FileTests.test_count)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-cwa8rc1n\\test_files.py\", line 10, in test_count\n    self.assertEqual(count_lines('a\\n\\nb'), 2)\n                     ~~~~~~~~~~~^^^^^^^^^^\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-cwa8rc1n\\files.py\", line 6, in count_lines\n    return len(normalized_lines(text))\nTypeError: object of type 'filter' has no len()\n\n======================================================================\nFAIL: test_list_contract (test_files.FileTests.test_list_contract)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-cwa8rc1n\\test_files.py\", line 7, in test_list_contract\n    self.assertEqual(normalized_lines(' a\\n\\n b '), ['a', 'b'])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: <filter object at 0x000001DF6F1112D0> != ['a', 'b']\n\n----------------------------------------------------------------------\nRan 2 tests in 0.002s\n\nFAILED (failures=1, errors=1)\n",
+      "tests_run": 2,
+      "failures": 1,
+      "errors": 1,
+      "skipped": 0,
+      "duration": 0.22661370001151226,
+      "coverage": null,
+      "test_ids": [
+        "test_files.FileTests.test_count",
+        "test_files.FileTests.test_list_contract"
+      ],
+      "runner": "local",
+      "python_version": "3.14.0",
+      "trust_status": "developer_approved",
+      "security_limitations": [
+        "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+        "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+        "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+      ],
+      "evidence": {
+        "fixture_id": "files",
+        "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+        "status": "developer_approved",
+        "files": [
+          "files.py",
+          "test_files.py"
+        ]
+      }
+    }
+  ],
+  "changes": [],
+  "decisions": [
+    {
+      "agent": "legacy_analyst",
+      "summary": "Two-file legacy module: files.py exposes normalized_lines (filters blank/whitespace-only lines) and count_lines (length of normalized list). test_files.py asserts exact list and count behavior. No legacy issues detected; risk is medium only because runtime equivalence and dependency compatibility are not statically proven.",
+      "tools": [],
+      "recommendations": [
+        "Run the existing unittest suite to establish a passing baseline before migration.",
+        "Preserve exact return types: normalized_lines returns a list of stripped non-empty strings; count_lines returns an int.",
+        "Verify no external dependencies beyond stdlib (unittest) before refactoring."
+      ],
+      "replan": false,
+      "tasks": []
+    },
+    {
+      "agent": "migration_planner",
+      "summary": "Baseline PASSED on Python 2.7.18 (2/2 tests). files.py uses filter() returning an iterator in Py3 vs list in Py2, and text.splitlines() semantics. Migration to Python 3 requires wrapping filter in list() to preserve list-returning contract asserted by tests. Single file, single task. Human review required for iterator/list semantics change.",
+      "tools": [],
+      "recommendations": [
+        "Human review: confirm that list(filter(...)) preserves the exact filtering semantics (falsy empty strings removed) and that no downstream caller relies on lazy iterator behavior.",
+        "Verify no other modules import files.py expecting Py2 filter iterator semantics."
+      ],
+      "replan": false,
+      "tasks": [
+        {
+          "id": "T1",
+          "description": "Migrate files.py from Python 2 to Python 3: wrap filter() in list() to preserve list-returning contract; verify splitlines() behavior unchanged.",
+          "files": [
+            "files.py"
+          ],
+          "priority": 1,
+          "dependencies": [],
+          "risk": "medium",
+          "transformation": "Change 'return filter(None, [...])' to 'return list(filter(None, [...]))' to ensure normalized_lines returns a list in Python 3, matching the existing test assertions that expect list behavior (len(), indexing).",
+          "acceptance": [
+            "test_files.FileTests.test_count passes",
+            "test_files.FileTests.test_list_contract passes",
+            "normalized_lines returns a list type in Python 3",
+            "count_lines returns correct integer count"
+          ],
+          "tests": [
+            "test_files.FileTests.test_count",
+            "test_files.FileTests.test_list_contract"
+          ],
+          "human_review": true,
+          "status": "pending",
+          "attempts": 0
+        }
+      ]
+    }
+  ],
+  "final": null,
+  "tokens": 2158,
+  "execution_time": 6.27358429999731,
+  "runner": {
+    "name": "local",
+    "available": true,
+    "isolated": false,
+    "trusted_fixtures_only": true,
+    "interpreters": {
+      "2.7": {
+        "path": "%USERPROFILE%\\AppData\\Local\\LegacyPilot Python27\\python.exe",
+        "version": [
+          2,
+          7,
+          18
+        ],
+        "available": true
+      },
+      "3": {
+        "version": [
+          3,
+          14,
+          0
+        ],
+        "path": "%PROJECT_ROOT%\\.venv\\Scripts\\python.exe",
+        "available": true
+      }
+    },
+    "project_authorized": true,
+    "security_limitations": [
+      "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+      "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+      "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+    ]
+  },
+  "fixture_authorization": {
+    "fixture_id": "files",
+    "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+    "status": "developer_approved",
+    "files": [
+      "files.py",
+      "test_files.py"
+    ],
+    "origin_path": "%PROJECT_ROOT%\\runtime\\projects\\720e922f-c563-47c7-994f-e7009cbd2e81",
+    "workspace_path": "%PROJECT_ROOT%\\runtime\\workspaces\\ed8a8751-e94e-4f1c-bbf7-8d9e497cbdab",
+    "source": "trusted-fixture:files"
+  },
+  "errors": [
+    "test_count (test_files.FileTests.test_count) ... ERROR\ntest_list_contract (test_files.FileTests.test_list_contract) ... FAIL\n\n======================================================================\nERROR: test_count (test_files.FileTests.test_count)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-cwa8rc1n\\test_files.py\", line 10, in test_count\n    self.assertEqual(count_lines('a\\n\\nb'), 2)\n                     ~~~~~~~~~~~^^^^^^^^^^\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-cwa8rc1n\\files.py\", line 6, in count_lines\n    return len(normalized_lines(text))\nTypeError: object of type 'filter' has no len()\n\n======================================================================\nFAIL: test_list_contract (test_files.FileTests.test_list_contract)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-cwa8rc1n\\test_files.py\", line 7, in test_list_contract\n    self.assertEqual(normalized_lines(' a\\n\\n b '), ['a', 'b'])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: <filter object at 0x000001DF6F1112D0> != ['a', 'b']\n\n----------------------------------------------------------------------\nRan 2 tests in 0.002s\n\nFAILED (failures=1, errors=1)\n\nLEGACYPILOT_RESULT={\"tests_run\": 2, \"failures\": 1, \"errors\": 1, \"skipped\": 0, \"test_ids\": [\"test_files.FileTests.test_count\", \"test_files.FileTests.test_list_contract\"]}",
+    "LLM quota/rate limit reached (TPD); resume later"
+  ],
+  "configuration": "D",
+  "fixture": "files",
+  "model": "qwen/qwen3.8-27b",
+  "provider": "groq",
+  "measured_at": "2026-12-11T01:43:11.247280+00:00",
+  "created_at": "2026-12-11T01:43:04.309676+00:00",
+  "elapsed_from_creation_seconds": 6.937604,
+  "wall_seconds": 7.745587000012165,
+  "protocol": {
+    "temperature": 0.0,
+    "max_tokens": 30000,
+    "max_attempts": 3,
+    "max_output_tokens": 2048,
+    "max_run_seconds": 600,
+    "rate_limit_retries": 3,
+    "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+    "response_mode": "json",
+    "reasoning_effort": "none",
+    "structured_retries": 1,
+    "transport_retries": 1,
+    "risk_detector": "shared-tokenizer-v2"
+  },
+  "events": [
+    {
+      "id": 2915,
+      "agent": "user",
+      "kind": "start",
+      "payload": {},
+      "created_at": "2026-12-11T01:43:04.437752"
+    },
+    {
+      "id": 2916,
+      "agent": "preflight",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T01:43:04.598507"
+    },
+    {
+      "id": 2917,
+      "agent": "preflight",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T01:43:04.786093"
+    },
+    {
+      "id": 2918,
+      "agent": "analyze",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T01:43:04.870583"
+    },
+    {
+      "id": 2919,
+      "agent": "legacy_analyst",
+      "kind": "tool",
+      "payload": {
+        "name": "scan_repository",
+        "arguments": {
+          "use_tree_sitter": false
+        },
+        "result": {
+          "files": [
+            "files.py",
+            "test_files.py"
+          ],
+          "inventory": [
+            {
+              "file": "files.py",
+              "symbols": [
+                {
+                  "name": "normalized_lines",
+                  "kind": "FunctionDef",
+                  "line": 1
+                },
+                {
+                  "name": "count_lines",
+                  "kind": "FunctionDef",
+                  "line": 5
+                }
+              ],
+              "imports": [],
+              "tree_sitter_errors": null,
+              "python3_syntax": true,
+              "complexity": [
+                {
+                  "name": "normalized_lines",
+                  "complexity": 2,
+                  "line": 1
+                },
+                {
+                  "name": "count_lines",
+                  "complexity": 1,
+                  "line": 5
+                }
+              ],
+              "maintainability": 100.0,
+              "lines": 6,
+              "sha256": "d27f342ff97e9b08f5b333b2da00431ea936711319f6f5b62e05fbda2f55a387"
+            },
+            {
+              "file": "test_files.py",
+              "symbols": [
+                {
+                  "name": "FileTests",
+                  "kind": "ClassDef",
+                  "line": 5
+                },
+                {
+                  "name": "test_list_contract",
+                  "kind": "FunctionDef",
+                  "line": 6
+                },
+                {
+                  "name": "test_count",
+                  "kind": "FunctionDef",
+                  "line": 9
+                }
+              ],
+              "imports": [
+                {
+                  "line": 1,
+                  "text": "import unittest"
+                },
+                {
+                  "line": 2,
+                  "text": "from files import normalized_lines, count_lines"
+                }
+              ],
+              "tree_sitter_errors": null,
+              "python3_syntax": true,
+              "complexity": [
+                {
+                  "name": "FileTests",
+                  "complexity": 2,
+                  "line": 5
+                },
+                {
+                  "name": "test_list_contract",
+                  "complexity": 1,
+                  "line": 6
+                },
+                {
+                  "name": "test_count",
+                  "complexity": 1,
+                  "line": 9
+                }
+              ],
+              "maintainability": 100.0,
+              "lines": 10,
+              "sha256": "11d113147be5ffc5245915b06da81bc6d72b9365bbbfedc9f0631ec0fe2ace4d"
+            }
+          ],
+          "issues": [],
+          "dependency_graph": [
+            {
+              "source": "test_files.py",
+              "import": "import unittest"
+            },
+            {
+              "source": "test_files.py",
+              "import": "from files import normalized_lines, count_lines"
+            }
+          ],
+          "dependencies": {},
+          "tests": [
+            "test_files.py"
+          ],
+          "skipped": [],
+          "risk": "medium",
+          "metrics": {
+            "python_files": 2,
+            "lines": 16,
+            "legacy_issues": 0,
+            "test_files": 1
+          },
+          "missing_information": [
+            "Dependency compatibility needs human review",
+            "Runtime equivalence is not static proof"
+          ],
+          "parser": "ast only",
+          "risk_detector": "shared-tokenizer-v2 (same rules with and without Tree-sitter)"
+        },
+        "duration": 0.04248679999727756,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T01:43:04.951587"
+    },
+    {
+      "id": 2920,
+      "agent": "legacy_analyst",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "files.py"
+        },
+        "result": "def normalized_lines(text):\n    return filter(None, [line.strip() for line in text.splitlines()])\n\n\ndef count_lines(text):\n    return len(normalized_lines(text))\n",
+        "duration": 0.00293059999239631,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T01:43:05.061894"
+    },
+    {
+      "id": 2921,
+      "agent": "legacy_analyst",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "test_files.py"
+        },
+        "result": "import unittest\nfrom files import normalized_lines, count_lines\n\n\nclass FileTests(unittest.TestCase):\n    def test_list_contract(self):\n        self.assertEqual(normalized_lines(' a\\n\\n b '), ['a', 'b'])\n\n    def test_count(self):\n        self.assertEqual(count_lines('a\\n\\nb'), 2)\n",
+        "duration": 0.0033231999987037852,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T01:43:05.101508"
+    },
+    {
+      "id": 2922,
+      "agent": "provider",
+      "kind": "request",
+      "payload": {
+        "status": 200,
+        "provider_code": null,
+        "tokens": 884,
+        "tokens_known": true,
+        "duration": 0.5385901000117883,
+        "mode": "json"
+      },
+      "created_at": "2026-12-11T01:43:05.751042"
+    },
+    {
+      "id": 2923,
+      "agent": "legacy_analyst",
+      "kind": "llm",
+      "payload": {
+        "tokens": 884,
+        "total_tokens": 884,
+        "model": "qwen/qwen3.8-27b"
+      },
+      "created_at": "2026-12-11T01:43:05.791632"
+    },
+    {
+      "id": 2924,
+      "agent": "legacy_analyst",
+      "kind": "decision",
+      "payload": {
+        "summary": "Two-file legacy module: files.py exposes normalized_lines (filters blank/whitespace-only lines) and count_lines (length of normalized list). test_files.py asserts exact list and count behavior. No legacy issues detected; risk is medium only because runtime equivalence and dependency compatibility are not statically proven.",
+        "tools": [],
+        "recommendations": [
+          "Run the existing unittest suite to establish a passing baseline before migration.",
+          "Preserve exact return types: normalized_lines returns a list of stripped non-empty strings; count_lines returns an int.",
+          "Verify no external dependencies beyond stdlib (unittest) before refactoring."
+        ],
+        "replan": false,
+        "tasks": []
+      },
+      "created_at": "2026-12-11T01:43:05.869882"
+    },
+    {
+      "id": 2925,
+      "agent": "analyze",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T01:43:06.020166"
+    },
+    {
+      "id": 2926,
+      "agent": "baseline",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T01:43:06.285083"
+    },
+    {
+      "id": 2927,
+      "agent": "regression_verifier",
+      "kind": "baseline",
+      "payload": {
+        "verdict": "PASSED",
+        "reason": "Actual unittest execution of an audited trusted fixture",
+        "exit_code": 0,
+        "stdout": "LEGACYPILOT_RESULT={\"failures\": 0, \"skipped\": 0, \"errors\": 0, \"tests_run\": 2, \"test_ids\": [\"test_files.FileTests.test_count\", \"test_files.FileTests.test_list_contract\"]}\n",
+        "stderr": "test_count (test_files.FileTests) ... ok\ntest_list_contract (test_files.FileTests) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+        "tests_run": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duration": 0.17711770000460092,
+        "coverage": null,
+        "test_ids": [
+          "test_files.FileTests.test_count",
+          "test_files.FileTests.test_list_contract"
+        ],
+        "runner": "local",
+        "python_version": "2.7.18",
+        "trust_status": "developer_approved",
+        "security_limitations": [
+          "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+          "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+          "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+        ],
+        "evidence": {
+          "fixture_id": "files",
+          "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+          "status": "developer_approved",
+          "files": [
+            "files.py",
+            "test_files.py"
+          ]
+        }
+      },
+      "created_at": "2026-12-11T01:43:06.705792"
+    },
+    {
+      "id": 2928,
+      "agent": "baseline",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T01:43:07.048358"
+    },
+    {
+      "id": 2929,
+      "agent": "plan",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T01:43:07.090176"
+    },
+    {
+      "id": 2930,
+      "agent": "migration_planner",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "files.py"
+        },
+        "result": "def normalized_lines(text):\n    return filter(None, [line.strip() for line in text.splitlines()])\n\n\ndef count_lines(text):\n    return len(normalized_lines(text))\n",
+        "duration": 0.0031552999862469733,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T01:43:07.130930"
+    },
+    {
+      "id": 2931,
+      "agent": "provider",
+      "kind": "request",
+      "payload": {
+        "status": 200,
+        "provider_code": null,
+        "tokens": 1274,
+        "tokens_known": true,
+        "duration": 0.9246036000113236,
+        "mode": "json"
+      },
+      "created_at": "2026-12-11T01:43:08.195835"
+    },
+    {
+      "id": 2932,
+      "agent": "migration_planner",
+      "kind": "llm",
+      "payload": {
+        "tokens": 1274,
+        "total_tokens": 2158,
+        "model": "qwen/qwen3.8-27b"
+      },
+      "created_at": "2026-12-11T01:43:08.234057"
+    },
+    {
+      "id": 2933,
+      "agent": "migration_planner",
+      "kind": "decision",
+      "payload": {
+        "summary": "Baseline PASSED on Python 2.7.18 (2/2 tests). files.py uses filter() returning an iterator in Py3 vs list in Py2, and text.splitlines() semantics. Migration to Python 3 requires wrapping filter in list() to preserve list-returning contract asserted by tests. Single file, single task. Human review required for iterator/list semantics change.",
+        "tools": [],
+        "recommendations": [
+          "Human review: confirm that list(filter(...)) preserves the exact filtering semantics (falsy empty strings removed) and that no downstream caller relies on lazy iterator behavior.",
+          "Verify no other modules import files.py expecting Py2 filter iterator semantics."
+        ],
+        "replan": false,
+        "tasks": [
+          {
+            "id": "T1",
+            "description": "Migrate files.py from Python 2 to Python 3: wrap filter() in list() to preserve list-returning contract; verify splitlines() behavior unchanged.",
+            "files": [
+              "files.py"
+            ],
+            "priority": 1,
+            "dependencies": [],
+            "risk": "medium",
+            "transformation": "Change 'return filter(None, [...])' to 'return list(filter(None, [...]))' to ensure normalized_lines returns a list in Python 3, matching the existing test assertions that expect list behavior (len(), indexing).",
+            "acceptance": [
+              "test_files.FileTests.test_count passes",
+              "test_files.FileTests.test_list_contract passes",
+              "normalized_lines returns a list type in Python 3",
+              "count_lines returns correct integer count"
+            ],
+            "tests": [
+              "test_files.FileTests.test_count",
+              "test_files.FileTests.test_list_contract"
+            ],
+            "human_review": true,
+            "status": "pending",
+            "attempts": 0
+          }
+        ]
+      },
+      "created_at": "2026-12-11T01:43:08.312415"
+    },
+    {
+      "id": 2934,
+      "agent": "plan",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T01:43:08.390044"
+    },
+    {
+      "id": 2935,
+      "agent": "approval",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T01:43:08.439688"
+    },
+    {
+      "id": 2936,
+      "agent": "developer-review",
+      "kind": "plan_review",
+      "payload": {
+        "authorization": "Explicit user mission: approved-fixture developer-reviewed experiment; no external execution",
+        "plan": [
+          {
+            "id": "T1",
+            "description": "Migrate files.py from Python 2 to Python 3: wrap filter() in list() to preserve list-returning contract; verify splitlines() behavior unchanged.",
+            "files": [
+              "files.py"
+            ],
+            "priority": 1,
+            "dependencies": [],
+            "risk": "medium",
+            "transformation": "Change 'return filter(None, [...])' to 'return list(filter(None, [...]))' to ensure normalized_lines returns a list in Python 3, matching the existing test assertions that expect list behavior (len(), indexing).",
+            "acceptance": [
+              "test_files.FileTests.test_count passes",
+              "test_files.FileTests.test_list_contract passes",
+              "normalized_lines returns a list type in Python 3",
+              "count_lines returns correct integer count"
+            ],
+            "tests": [
+              "test_files.FileTests.test_count",
+              "test_files.FileTests.test_list_contract"
+            ],
+            "human_review": true,
+            "status": "pending",
+            "attempts": 0
+          }
+        ],
+        "approved": true,
+        "risk_acknowledgment": "Integer-division contract in audited fixture tests"
+      },
+      "created_at": "2026-12-11T01:43:08.780230"
+    },
+    {
+      "id": 2937,
+      "agent": "user",
+      "kind": "approve",
+      "payload": {
+        "approved": true,
+        "excluded_tasks": [],
+        "acknowledge_risks": true
+      },
+      "created_at": "2026-12-11T01:43:08.890451"
+    },
+    {
+      "id": 2938,
+      "agent": "approval",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T01:43:09.019996"
+    },
+    {
+      "id": 2939,
+      "agent": "approval",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T01:43:09.206736"
+    },
+    {
+      "id": 2940,
+      "agent": "select",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T01:43:09.253299"
+    },
+    {
+      "id": 2941,
+      "agent": "select",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T01:43:09.346717"
+    },
+    {
+      "id": 2942,
+      "agent": "checkpoint",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T01:43:09.407613"
+    },
+    {
+      "id": 2943,
+      "agent": "checkpoint",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T01:43:09.876871"
+    },
+    {
+      "id": 2944,
+      "agent": "transform",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T01:43:09.919086"
+    },
+    {
+      "id": 2945,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "files.py"
+        },
+        "result": "def normalized_lines(text):\n    return filter(None, [line.strip() for line in text.splitlines()])\n\n\ndef count_lines(text):\n    return len(normalized_lines(text))\n",
+        "duration": 0.0012633000005735084,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T01:43:09.956372"
+    },
+    {
+      "id": 2946,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "deterministic_migration",
+        "arguments": {
+          "source": "def normalized_lines(text):\n    return filter(None, [line.strip() for line in text.splitlines()])\n\n\ndef count_lines(text):\n    return len(normalized_lines(text))\n"
+        },
+        "result": "def normalized_lines(text):\n    return filter(None, [line.strip() for line in text.splitlines()])\n\n\ndef count_lines(text):\n    return len(normalized_lines(text))\n",
+        "duration": 0.039124499991885386,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T01:43:10.043582"
+    },
+    {
+      "id": 2947,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "apply_patch",
+        "arguments": {
+          "proposal": {
+            "summary": "Targeted Fissix Python migration",
+            "edits": []
+          },
+          "allowed_files": [
+            "files.py"
+          ]
+        },
+        "result": [],
+        "duration": 5.4100004490464926e-05,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T01:43:10.076918"
+    },
+    {
+      "id": 2948,
+      "agent": "code_transformer",
+      "kind": "decision",
+      "payload": {
+        "summary": "Targeted Fissix Python migration",
+        "files": [
+          "files.py"
+        ]
+      },
+      "created_at": "2026-12-11T01:43:10.115514"
+    },
+    {
+      "id": 2949,
+      "agent": "transform",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T01:43:10.182594"
+    },
+    {
+      "id": 2950,
+      "agent": "verify",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T01:43:10.228701"
+    },
+    {
+      "id": 2951,
+      "agent": "regression_verifier",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "files.py"
+        },
+        "result": "def normalized_lines(text):\n    return filter(None, [line.strip() for line in text.splitlines()])\n\n\ndef count_lines(text):\n    return len(normalized_lines(text))\n",
+        "duration": 0.003228300003684126,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T01:43:10.265126"
+    },
+    {
+      "id": 2952,
+      "agent": "regression_verifier",
+      "kind": "tool",
+      "payload": {
+        "name": "run_unit_tests",
+        "arguments": {
+          "version": "3"
+        },
+        "result": {
+          "verdict": "FAILED",
+          "reason": "Actual unittest execution of an audited trusted fixture",
+          "exit_code": 1,
+          "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 2, \"failures\": 1, \"errors\": 1, \"skipped\": 0, \"test_ids\": [\"test_files.FileTests.test_count\", \"test_files.FileTests.test_list_contract\"]}\n",
+          "stderr": "test_count (test_files.FileTests.test_count) ... ERROR\ntest_list_contract (test_files.FileTests.test_list_contract) ... FAIL\n\n======================================================================\nERROR: test_count (test_files.FileTests.test_count)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-cwa8rc1n\\test_files.py\", line 10, in test_count\n    self.assertEqual(count_lines('a\\n\\nb'), 2)\n                     ~~~~~~~~~~~^^^^^^^^^^\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-cwa8rc1n\\files.py\", line 6, in count_lines\n    return len(normalized_lines(text))\nTypeError: object of type 'filter' has no len()\n\n======================================================================\nFAIL: test_list_contract (test_files.FileTests.test_list_contract)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-cwa8rc1n\\test_files.py\", line 7, in test_list_contract\n    self.assertEqual(normalized_lines(' a\\n\\n b '), ['a', 'b'])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: <filter object at 0x000001DF6F1112D0> != ['a', 'b']\n\n----------------------------------------------------------------------\nRan 2 tests in 0.002s\n\nFAILED (failures=1, errors=1)\n",
+          "tests_run": 2,
+          "failures": 1,
+          "errors": 1,
+          "skipped": 0,
+          "duration": 0.22661370001151226,
+          "coverage": null,
+          "test_ids": [
+            "test_files.FileTests.test_count",
+            "test_files.FileTests.test_list_contract"
+          ],
+          "runner": "local",
+          "python_version": "3.14.0",
+          "trust_status": "developer_approved",
+          "security_limitations": [
+            "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+            "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+            "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+          ],
+          "evidence": {
+            "fixture_id": "files",
+            "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+            "status": "developer_approved",
+            "files": [
+              "files.py",
+              "test_files.py"
+            ]
+          }
+        },
+        "duration": 0.22679729999799747,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T01:43:10.565617"
+    },
+    {
+      "id": 2953,
+      "agent": "regression_verifier",
+      "kind": "tool_cache_hit",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "files.py"
+        }
+      },
+      "created_at": "2026-12-11T01:43:10.643928"
+    },
+    {
+      "id": 2954,
+      "agent": "regression_verifier",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "test_files.py"
+        },
+        "result": "import unittest\nfrom files import normalized_lines, count_lines\n\n\nclass FileTests(unittest.TestCase):\n    def test_list_contract(self):\n        self.assertEqual(normalized_lines(' a\\n\\n b '), ['a', 'b'])\n\n    def test_count(self):\n        self.assertEqual(count_lines('a\\n\\nb'), 2)\n",
+        "duration": 0.002425099999527447,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T01:43:10.685490"
+    },
+    {
+      "id": 2955,
+      "agent": "provider",
+      "kind": "request",
+      "payload": {
+        "status": 429,
+        "provider_code": "rate_limit_exceeded",
+        "tokens": 0,
+        "tokens_known": false,
+        "duration": 0.16262899999856018,
+        "mode": "json"
+      },
+      "created_at": "2026-12-11T01:43:10.968025"
+    },
+    {
+      "id": 2956,
+      "agent": "workflow",
+      "kind": "error",
+      "payload": {
+        "type": "ProviderError",
+        "message": "LLM quota/rate limit reached (TPD); resume later",
+        "retry_after": 479.0,
+        "http_status": 429,
+        "provider_kind": "quota"
+      },
+      "created_at": "2026-12-11T01:43:11.163274"
+    }
+  ]
+}

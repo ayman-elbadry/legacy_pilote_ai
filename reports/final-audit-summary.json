@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-11",
+  "issues": 22,
+  "statuses": [
+    [
+      "Quatre agents, Groq et boucle de correction semantics",
+      "IMPLEMENTED_AND_TESTED",
+      "Groq réel fbed1196-31e8-4681-8032-d64f7940731c : baseline 3, deux régressions, correction et global PASSED ; 6328 tokens déclarés."
+    ],
+    [
+      "LangGraph, approbation, limites, reprise, rollback",
+      "IMPLEMENTED_AND_TESTED",
+      "Tests réels/doublures identifiés dans la suite ; interruption et limites testées. Atomicité distribuée non garantie."
+    ],
+    [
+      "Runner local et provenance des fixtures",
+      "IMPLEMENTED_AND_TESTED",
+      "Interpréteurs réels Python 2.7.18/3.14 ; empreintes et variantes contrôlées, code inconnu refusé."
+    ],
+    [
+      "Revue humaine d’un nouveau ZIP",
+      "PARTIAL",
+      "CLI interactive, registre signé et parcours d’attente testés sur sources développeur ; aucune vraie revue humaine du projet indépendant absent."
+    ],
+    [
+      "Projet moyen : mécanique et tests",
+      "IMPLEMENTED_AND_TESTED",
+      "Test développeur à 30 modules/classes et 30 tests, vraie baseline/cible, Fissix, attente/reprise/export ; aucun LLM dans ce test."
+    ],
+    [
+      "Projet moyen indépendant avec quatre agents Groq",
+      "BLOCKED",
+      "legacy_inventory_python2.zip absent ; aucune réussite garantie ni correction précalculée."
+    ],
+    [
+      "Imports ZIP, Tree-sitter, sécurité et lecture de code",
+      "IMPLEMENTED_AND_TESTED",
+      "Imports réels et refus malveillants automatisés ; inventaire et code consultables sans exécution inconnue."
+    ],
+    [
+      "Import GitHub public",
+      "IMPLEMENTED_AND_TESTED",
+      "Import réseau réel du commit historique Bottle, inventaire sans exécution ; aucun processus de test externe lancé."
+    ],
+    [
+      "Dashboard, six onglets et Research Lab",
+      "IMPLEMENTED_AND_TESTED",
+      "Parcours Chromium réels avec données enregistrées, dénominateurs et essais non exécutés."
+    ],
+    [
+      "Exports ZIP, JSON, PDF et dépôt original",
+      "IMPLEMENTED_AND_TESTED",
+      "Téléchargements navigateur et vérification du contenu ZIP ; originaux préservés."
+    ],
+    [
+      "SQLite, jobs et redémarrage",
+      "IMPLEMENTED_AND_TESTED",
+      "Concurrence contrôlée sur SQLite ; arrêt/redémarrage réel avec conservation d’un projet importé."
+    ],
+    [
+      "Installateur et démarrage dans un nouveau dossier",
+      "IMPLEMENTED_AND_TESTED",
+      "Dépendances indépendantes, build et trois services testés ; mêmes prérequis système et même PC."
+    ],
+    [
+      "Installation sur un autre PC physique",
+      "IMPLEMENTED_NOT_TESTED",
+      "Procédure portable fournie ; Python 3.14, Node, Git, interpréteur Python 2 et clé Groq à fournir par le professeur."
+    ],
+    [
+      "Campagne répétée de 75 observations",
+      "PARTIAL",
+      "44 réalisées, 31 absentes, quota TPD ; moteur historique conservé ; aucun résultat fabriqué."
+    ],
+    [
+      "Ollama réel",
+      "BLOCKED",
+      "Service localhost indisponible et aucun modèle installé ; alternative implémentée, intégration réelle non validée."
+    ],
+    [
+      "RemoteRunner / dépôts externes en isolation",
+      "BLOCKED",
+      "Infrastructure distante non connectée et non testée ; aucune publication ni transmission de secret."
+    ],
+    [
+      "Docker optionnel / PostgreSQL",
+      "IMPLEMENTED_NOT_TESTED",
+      "Conservés, sans priorité ni validation sur cette machine."
+    ],
+    [
+      "Java, JavaScript, PHP, C#",
+      "NOT_IMPLEMENTED",
+      "Périmètre livré : Python 2.7 vers Python 3, ZIP et GitHub public ; bibliothèque standard et unittest."
+    ]
+  ],
+  "live_product_migration": "fbed1196-31e8-4681-8032-d64f7940731c",
+  "historical_study_observations": 44
+}

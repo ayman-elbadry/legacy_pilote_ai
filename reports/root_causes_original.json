@@ -1,0 +1,989 @@
+{
+  "scope": "Original 25 observations, preserved unchanged",
+  "counts": {
+    "technical_block": 2,
+    "security_block": 5,
+    "functional_failure": 6,
+    "provider_error": 2,
+    "success": 10
+  },
+  "observations": [
+    {
+      "case": "imports:B",
+      "migration_id": "e54d7e43-975b-46d9-affc-19bc4a4f21fc",
+      "outcome": "technical_block",
+      "causes": [
+        "functional_regression_observed",
+        "tool_selection_exhausted"
+      ],
+      "status": "blocked",
+      "verdict": null,
+      "tokens_reported": 11906,
+      "final_reason": null,
+      "workflow_errors": [
+        {
+          "type": "BudgetExceeded",
+          "message": "Agent tool-selection loop exceeded iteration limit",
+          "retry_after": null,
+          "http_status": null
+        }
+      ],
+      "verifier_reads": [
+        {
+          "file": "legacy_imports.py"
+        },
+        {
+          "file": "legacy_imports.py"
+        },
+        {
+          "file": "legacy_imports.py"
+        },
+        {
+          "file": "legacy_imports.py"
+        }
+      ],
+      "patches": [
+        {
+          "task": "task-001",
+          "attempt": 1,
+          "agent": "code_transformer",
+          "file": "legacy_imports.py",
+          "old": "import ConfigParser\nimport Queue\nfrom StringIO import StringIO\n\n\ndef parse_config(text):\n    config = ConfigParser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = Queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+          "new": "import configparser\nimport queue\nfrom io import StringIO\n\n\ndef parse_config(text):\n    config = configparser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+          "diff": "--- a/legacy_imports.py\n+++ b/legacy_imports.py\n@@ -1,15 +1,15 @@\n-import ConfigParser\n-import Queue\n-from StringIO import StringIO\n+import configparser\n+import queue\n+from io import StringIO\n \n \n def parse_config(text):\n-    config = ConfigParser.ConfigParser()\n+    config = configparser.ConfigParser()\n     config.readfp(StringIO(text))\n     return config.get('app', 'name')\n \n \n def queue_value(value):\n-    pending = Queue.Queue()\n+    pending = queue.Queue()\n     pending.put(value)\n     return pending.get()\n",
+          "sha256": "bb5f4331fa191b2548df48a04c9a648d4727dff58726f6d53597421e6f529edc"
+        }
+      ],
+      "target_tests": [
+        {
+          "verdict": "FAILED",
+          "tests": 2,
+          "failures": 0,
+          "errors": 1
+        }
+      ]
+    },
+    {
+      "case": "files:C",
+      "migration_id": "6f3e900c-738f-488e-aaf4-b233702a01d8",
+      "outcome": "security_block",
+      "causes": [
+        "functional_regression_observed",
+        "security_variant_not_audited"
+      ],
+      "status": "blocked",
+      "verdict": "BLOCKED",
+      "tokens_reported": 9887,
+      "final_reason": "Source variant not audited for local execution: files.py Use a reviewed isolated remote runner for external code.",
+      "workflow_errors": [],
+      "verifier_reads": [
+        {
+          "file": "files.py"
+        },
+        {
+          "file": "files.py"
+        }
+      ],
+      "patches": [
+        {
+          "task": "files-py-py3",
+          "attempt": 2,
+          "agent": "code_transformer",
+          "file": "files.py",
+          "old": "def normalized_lines(text):\n    return filter(None, [line.strip() for line in text.splitlines()])\n\n\ndef count_lines(text):\n    return len(normalized_lines(text))\n",
+          "new": "def normalized_lines(text):\n    return [line for line in (line.strip() for line in text.splitlines()) if line]\n\n\ndef count_lines(text):\n    return len(normalized_lines(text))\n",
+          "diff": "--- a/files.py\n+++ b/files.py\n@@ -1,5 +1,5 @@\n def normalized_lines(text):\n-    return filter(None, [line.strip() for line in text.splitlines()])\n+    return [line for line in (line.strip() for line in text.splitlines()) if line]\n \n \n def count_lines(text):\n",
+          "sha256": "1a987923ad93afc4d8149873f6d1e285284a7c681d45658e503a390367ddae69"
+        }
+      ],
+      "target_tests": [
+        {
+          "verdict": "FAILED",
+          "tests": 2,
+          "failures": 1,
+          "errors": 1
+        },
+        {
+          "verdict": "BLOCKED",
+          "tests": 0,
+          "failures": 0,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "case": "semantics:A",
+      "migration_id": "30137054-7173-44f1-99a1-635d987a6989",
+      "outcome": "security_block",
+      "causes": [
+        "security_variant_not_audited"
+      ],
+      "status": "blocked",
+      "verdict": "BLOCKED",
+      "tokens_reported": 924,
+      "final_reason": "Source variant not audited for local execution: semantics.py Use a reviewed isolated remote runner for external code.",
+      "workflow_errors": [],
+      "verifier_reads": [],
+      "patches": [
+        {
+          "task": "single-llm",
+          "attempt": 1,
+          "agent": "code_transformer",
+          "file": "semantics.py",
+          "old": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return unicode(value)\n",
+          "new": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return int(total / people)\n\n\ndef label(value):\n    return str(value)\n",
+          "diff": "--- a/semantics.py\n+++ b/semantics.py\n@@ -1,7 +1,7 @@\n def split_bill(total, people):\n     # Business contract: integer currency units, round down as in Python 2.\n-    return total / people\n+    return int(total / people)\n \n \n def label(value):\n-    return unicode(value)\n+    return str(value)\n",
+          "sha256": "970fd6078df1086796af2d24f5a9206fab151ce09c77007fb252d98ed8598e95"
+        }
+      ],
+      "target_tests": [
+        {
+          "verdict": "BLOCKED",
+          "tests": 0,
+          "failures": 0,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "case": "files:E",
+      "migration_id": "8a31ce3d-ef6b-4dd4-bae3-e4936e4f3265",
+      "outcome": "functional_failure",
+      "causes": [
+        "functional_regression_observed"
+      ],
+      "status": "human_review_required",
+      "verdict": "HUMAN_REVIEW_REQUIRED",
+      "tokens_reported": 0,
+      "final_reason": "Task failed; checkpoint restored",
+      "workflow_errors": [],
+      "verifier_reads": [],
+      "patches": [],
+      "target_tests": [
+        {
+          "verdict": "FAILED",
+          "tests": 2,
+          "failures": 1,
+          "errors": 1
+        }
+      ]
+    },
+    {
+      "case": "imports:D",
+      "migration_id": "bfacc830-8926-4c6d-a64c-b62f5cd89be1",
+      "outcome": "security_block",
+      "causes": [
+        "functional_regression_observed",
+        "security_variant_not_audited"
+      ],
+      "status": "blocked",
+      "verdict": "BLOCKED",
+      "tokens_reported": 13201,
+      "final_reason": "Source variant not audited for local execution: legacy_imports.py Use a reviewed isolated remote runner for external code.",
+      "workflow_errors": [],
+      "verifier_reads": [
+        {
+          "file": "legacy_imports.py"
+        },
+        {
+          "file": "legacy_imports.py"
+        }
+      ],
+      "patches": [
+        {
+          "task": "T1",
+          "attempt": 1,
+          "agent": "code_transformer",
+          "file": "legacy_imports.py",
+          "old": "import ConfigParser\nimport Queue\nfrom StringIO import StringIO\n\n\ndef parse_config(text):\n    config = ConfigParser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = Queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+          "new": "import configparser\nimport queue\nfrom io import StringIO\n\n\ndef parse_config(text):\n    config = configparser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+          "diff": "--- a/legacy_imports.py\n+++ b/legacy_imports.py\n@@ -1,15 +1,15 @@\n-import ConfigParser\n-import Queue\n-from StringIO import StringIO\n+import configparser\n+import queue\n+from io import StringIO\n \n \n def parse_config(text):\n-    config = ConfigParser.ConfigParser()\n+    config = configparser.ConfigParser()\n     config.readfp(StringIO(text))\n     return config.get('app', 'name')\n \n \n def queue_value(value):\n-    pending = Queue.Queue()\n+    pending = queue.Queue()\n     pending.put(value)\n     return pending.get()\n",
+          "sha256": "bb5f4331fa191b2548df48a04c9a648d4727dff58726f6d53597421e6f529edc"
+        },
+        {
+          "task": "T1",
+          "attempt": 2,
+          "agent": "code_transformer",
+          "file": "legacy_imports.py",
+          "old": "import ConfigParser\nimport Queue\nfrom StringIO import StringIO\n\n\ndef parse_config(text):\n    config = ConfigParser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = Queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+          "new": "import configparser\nimport queue\nfrom io import StringIO\n\n\ndef parse_config(text):\n    config = configparser.ConfigParser()\n    config.read_string(text)\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+          "diff": "--- a/legacy_imports.py\n+++ b/legacy_imports.py\n@@ -1,15 +1,15 @@\n-import ConfigParser\n-import Queue\n-from StringIO import StringIO\n+import configparser\n+import queue\n+from io import StringIO\n \n \n def parse_config(text):\n-    config = ConfigParser.ConfigParser()\n-    config.readfp(StringIO(text))\n+    config = configparser.ConfigParser()\n+    config.read_string(text)\n     return config.get('app', 'name')\n \n \n def queue_value(value):\n-    pending = Queue.Queue()\n+    pending = queue.Queue()\n     pending.put(value)\n     return pending.get()\n",
+          "sha256": "a271877404afc46cf4ceccee211dd651878e0c94bb0834c6a7bfdeb4cf880c7e"
+        }
+      ],
+      "target_tests": [
+        {
+          "verdict": "FAILED",
+          "tests": 2,
+          "failures": 0,
+          "errors": 1
+        },
+        {
+          "verdict": "BLOCKED",
+          "tests": 0,
+          "failures": 0,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "case": "products:C",
+      "migration_id": "73766a12-81ba-4668-ae26-0d3720382ae2",
+      "outcome": "provider_error",
+      "causes": [
+        "provider_http400_detail_unknown"
+      ],
+      "status": "blocked",
+      "verdict": null,
+      "tokens_reported": 0,
+      "final_reason": null,
+      "workflow_errors": [
+        {
+          "type": "ProviderError",
+          "message": "LLM request failed (HTTP 400)",
+          "retry_after": null,
+          "http_status": null
+        }
+      ],
+      "verifier_reads": [],
+      "patches": [],
+      "target_tests": []
+    },
+    {
+      "case": "products:A",
+      "migration_id": "0a67b542-40b5-44df-a4fe-fb43fae27a72",
+      "outcome": "success",
+      "causes": [],
+      "status": "completed",
+      "verdict": "PASSED",
+      "tokens_reported": 924,
+      "final_reason": "Same existing tests pass; equivalence beyond this coverage remains unproven",
+      "workflow_errors": [],
+      "verifier_reads": [],
+      "patches": [
+        {
+          "task": "single-llm",
+          "attempt": 1,
+          "agent": "code_transformer",
+          "file": "products.py",
+          "old": "def inventory_total(products):\n    return sum(price * count for name, (price, count) in products.iteritems())\n\n\ndef contains(products, key):\n    return products.has_key(key)\n",
+          "new": "def inventory_total(products):\n    return sum(price * count for name, (price, count) in products.items())\n\n\ndef contains(products, key):\n    return key in products\n",
+          "diff": "--- a/products.py\n+++ b/products.py\n@@ -1,6 +1,6 @@\n def inventory_total(products):\n-    return sum(price * count for name, (price, count) in products.iteritems())\n+    return sum(price * count for name, (price, count) in products.items())\n \n \n def contains(products, key):\n-    return products.has_key(key)\n+    return key in products\n",
+          "sha256": "6c77a1d2db57579e15f3a0a99184155c7fefea211e582f75031fa695fd671876"
+        }
+      ],
+      "target_tests": [
+        {
+          "verdict": "PASSED",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "case": "calculator:D",
+      "migration_id": "49d5f6cd-eded-4327-af7e-728b74437987",
+      "outcome": "success",
+      "causes": [],
+      "status": "completed",
+      "verdict": "PASSED",
+      "tokens_reported": 8537,
+      "final_reason": "Same existing tests pass; equivalence beyond this coverage remains unproven",
+      "workflow_errors": [],
+      "verifier_reads": [
+        {
+          "file": "calculator.py"
+        }
+      ],
+      "patches": [
+        {
+          "task": "calc-001",
+          "attempt": 1,
+          "agent": "code_transformer",
+          "file": "calculator.py",
+          "old": "# -*- coding: utf-8 -*-\ndef add(left, right):\n    return left + right\n\n\ndef squares(count):\n    return [number * number for number in xrange(count)]\n\n\ndef announce(value):\n    print value\n",
+          "new": "# -*- coding: utf-8 -*-\ndef add(left, right):\n    return left + right\n\n\ndef squares(count):\n    return [number * number for number in range(count)]\n\n\ndef announce(value):\n    print(value)\n",
+          "diff": "--- a/calculator.py\n+++ b/calculator.py\n@@ -4,8 +4,8 @@\n \n \n def squares(count):\n-    return [number * number for number in xrange(count)]\n+    return [number * number for number in range(count)]\n \n \n def announce(value):\n-    print value\n+    print(value)\n",
+          "sha256": "74b918daadf499a9525cce2492ecc2d0cb59581ae42e223ffd6c3bc7f0e3db7a"
+        }
+      ],
+      "target_tests": [
+        {
+          "verdict": "PASSED",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "case": "semantics:C",
+      "migration_id": "c30a6aca-e5b3-428b-a1b8-a1a4a5cd646a",
+      "outcome": "technical_block",
+      "causes": [
+        "functional_regression_observed",
+        "tool_selection_exhausted"
+      ],
+      "status": "blocked",
+      "verdict": null,
+      "tokens_reported": 15507,
+      "final_reason": null,
+      "workflow_errors": [
+        {
+          "type": "BudgetExceeded",
+          "message": "Agent tool-selection loop exceeded iteration limit",
+          "retry_after": null,
+          "http_status": null
+        }
+      ],
+      "verifier_reads": [
+        {
+          "file": "semantics.py"
+        },
+        {
+          "file": "semantics.py"
+        },
+        {
+          "file": "test_semantics.py"
+        },
+        {
+          "file": "semantics.py"
+        },
+        {
+          "file": "test_semantics.py"
+        },
+        {
+          "file": "semantics.py"
+        },
+        {
+          "file": "test_semantics.py"
+        }
+      ],
+      "patches": [
+        {
+          "task": "task-001",
+          "attempt": 1,
+          "agent": "code_transformer",
+          "file": "semantics.py",
+          "old": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return unicode(value)\n",
+          "new": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return str(value)\n",
+          "diff": "--- a/semantics.py\n+++ b/semantics.py\n@@ -4,4 +4,4 @@\n \n \n def label(value):\n-    return unicode(value)\n+    return str(value)\n",
+          "sha256": "eb4d6f5966571b330967545e1739614b8a910e6ada0012c93a84140ec13ed90f"
+        }
+      ],
+      "target_tests": [
+        {
+          "verdict": "FAILED",
+          "tests": 3,
+          "failures": 2,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "case": "calculator:C",
+      "migration_id": "49bacee0-26f1-4754-8764-191bbf3fb194",
+      "outcome": "success",
+      "causes": [],
+      "status": "completed",
+      "verdict": "PASSED",
+      "tokens_reported": 8682,
+      "final_reason": "Same existing tests pass; equivalence beyond this coverage remains unproven",
+      "workflow_errors": [],
+      "verifier_reads": [
+        {
+          "file": "calculator.py"
+        }
+      ],
+      "patches": [
+        {
+          "task": "calc-py3",
+          "attempt": 1,
+          "agent": "code_transformer",
+          "file": "calculator.py",
+          "old": "# -*- coding: utf-8 -*-\ndef add(left, right):\n    return left + right\n\n\ndef squares(count):\n    return [number * number for number in xrange(count)]\n\n\ndef announce(value):\n    print value\n",
+          "new": "# -*- coding: utf-8 -*-\ndef add(left, right):\n    return left + right\n\n\ndef squares(count):\n    return [number * number for number in range(count)]\n\n\ndef announce(value):\n    print(value)\n",
+          "diff": "--- a/calculator.py\n+++ b/calculator.py\n@@ -4,8 +4,8 @@\n \n \n def squares(count):\n-    return [number * number for number in xrange(count)]\n+    return [number * number for number in range(count)]\n \n \n def announce(value):\n-    print value\n+    print(value)\n",
+          "sha256": "74b918daadf499a9525cce2492ecc2d0cb59581ae42e223ffd6c3bc7f0e3db7a"
+        }
+      ],
+      "target_tests": [
+        {
+          "verdict": "PASSED",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "case": "products:D",
+      "migration_id": "4e4fb67c-7cbb-4a13-a2c3-002b3d40a6cd",
+      "outcome": "provider_error",
+      "causes": [
+        "provider_http400_detail_unknown"
+      ],
+      "status": "blocked",
+      "verdict": null,
+      "tokens_reported": 0,
+      "final_reason": null,
+      "workflow_errors": [
+        {
+          "type": "ProviderError",
+          "message": "LLM request failed (HTTP 400)",
+          "retry_after": null,
+          "http_status": null
+        }
+      ],
+      "verifier_reads": [],
+      "patches": [],
+      "target_tests": []
+    },
+    {
+      "case": "products:E",
+      "migration_id": "6dc14a85-dc1a-4ed5-a038-31f303aded28",
+      "outcome": "success",
+      "causes": [],
+      "status": "completed",
+      "verdict": "PASSED",
+      "tokens_reported": 0,
+      "final_reason": "Same existing tests pass; equivalence beyond this coverage remains unproven",
+      "workflow_errors": [],
+      "verifier_reads": [],
+      "patches": [
+        {
+          "task": "fissix-only",
+          "attempt": 1,
+          "agent": "code_transformer",
+          "file": "products.py",
+          "old": "def inventory_total(products):\n    return sum(price * count for name, (price, count) in products.iteritems())\n\n\ndef contains(products, key):\n    return products.has_key(key)\n",
+          "new": "def inventory_total(products):\n    return sum(price * count for name, (price, count) in products.items())\n\n\ndef contains(products, key):\n    return key in products\n",
+          "diff": "--- a/products.py\n+++ b/products.py\n@@ -1,6 +1,6 @@\n def inventory_total(products):\n-    return sum(price * count for name, (price, count) in products.iteritems())\n+    return sum(price * count for name, (price, count) in products.items())\n \n \n def contains(products, key):\n-    return products.has_key(key)\n+    return key in products\n",
+          "sha256": "6c77a1d2db57579e15f3a0a99184155c7fefea211e582f75031fa695fd671876"
+        }
+      ],
+      "target_tests": [
+        {
+          "verdict": "PASSED",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "case": "files:A",
+      "migration_id": "40ecc470-bb87-45c7-b26b-f0bae30fb8e2",
+      "outcome": "functional_failure",
+      "causes": [
+        "functional_regression_observed"
+      ],
+      "status": "human_review_required",
+      "verdict": "HUMAN_REVIEW_REQUIRED",
+      "tokens_reported": 812,
+      "final_reason": "Task failed; checkpoint restored",
+      "workflow_errors": [],
+      "verifier_reads": [],
+      "patches": [],
+      "target_tests": [
+        {
+          "verdict": "FAILED",
+          "tests": 2,
+          "failures": 1,
+          "errors": 1
+        }
+      ]
+    },
+    {
+      "case": "files:B",
+      "migration_id": "b24d4160-4ffe-43ee-970f-b7d93a03c2c4",
+      "outcome": "functional_failure",
+      "causes": [
+        "functional_regression_observed"
+      ],
+      "status": "human_review_required",
+      "verdict": "HUMAN_REVIEW_REQUIRED",
+      "tokens_reported": 14489,
+      "final_reason": "Task failed; checkpoint restored",
+      "workflow_errors": [],
+      "verifier_reads": [
+        {
+          "file": "files.py"
+        },
+        {
+          "file": "files.py"
+        },
+        {
+          "file": "files.py"
+        }
+      ],
+      "patches": [],
+      "target_tests": [
+        {
+          "verdict": "FAILED",
+          "tests": 2,
+          "failures": 1,
+          "errors": 1
+        }
+      ]
+    },
+    {
+      "case": "calculator:A",
+      "migration_id": "c730d818-843e-4a51-905a-dda046cd65b2",
+      "outcome": "success",
+      "causes": [],
+      "status": "completed",
+      "verdict": "PASSED",
+      "tokens_reported": 909,
+      "final_reason": "Same existing tests pass; equivalence beyond this coverage remains unproven",
+      "workflow_errors": [],
+      "verifier_reads": [],
+      "patches": [
+        {
+          "task": "single-llm",
+          "attempt": 1,
+          "agent": "code_transformer",
+          "file": "calculator.py",
+          "old": "# -*- coding: utf-8 -*-\ndef add(left, right):\n    return left + right\n\n\ndef squares(count):\n    return [number * number for number in xrange(count)]\n\n\ndef announce(value):\n    print value\n",
+          "new": "# -*- coding: utf-8 -*-\ndef add(left, right):\n    return left + right\n\n\ndef squares(count):\n    return [number * number for number in range(count)]\n\n\ndef announce(value):\n    print(value)\n",
+          "diff": "--- a/calculator.py\n+++ b/calculator.py\n@@ -4,8 +4,8 @@\n \n \n def squares(count):\n-    return [number * number for number in xrange(count)]\n+    return [number * number for number in range(count)]\n \n \n def announce(value):\n-    print value\n+    print(value)\n",
+          "sha256": "74b918daadf499a9525cce2492ecc2d0cb59581ae42e223ffd6c3bc7f0e3db7a"
+        }
+      ],
+      "target_tests": [
+        {
+          "verdict": "PASSED",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "case": "imports:A",
+      "migration_id": "f80f2077-9c56-485f-be07-e22a541ba1b9",
+      "outcome": "success",
+      "causes": [],
+      "status": "completed",
+      "verdict": "PASSED",
+      "tokens_reported": 1053,
+      "final_reason": "Same existing tests pass; equivalence beyond this coverage remains unproven",
+      "workflow_errors": [],
+      "verifier_reads": [],
+      "patches": [
+        {
+          "task": "single-llm",
+          "attempt": 1,
+          "agent": "code_transformer",
+          "file": "legacy_imports.py",
+          "old": "import ConfigParser\nimport Queue\nfrom StringIO import StringIO\n\n\ndef parse_config(text):\n    config = ConfigParser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = Queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+          "new": "import configparser\nimport queue\nfrom io import StringIO\n\n\ndef parse_config(text):\n    config = configparser.ConfigParser()\n    config.read_file(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+          "diff": "--- a/legacy_imports.py\n+++ b/legacy_imports.py\n@@ -1,15 +1,15 @@\n-import ConfigParser\n-import Queue\n-from StringIO import StringIO\n+import configparser\n+import queue\n+from io import StringIO\n \n \n def parse_config(text):\n-    config = ConfigParser.ConfigParser()\n-    config.readfp(StringIO(text))\n+    config = configparser.ConfigParser()\n+    config.read_file(StringIO(text))\n     return config.get('app', 'name')\n \n \n def queue_value(value):\n-    pending = Queue.Queue()\n+    pending = queue.Queue()\n     pending.put(value)\n     return pending.get()\n",
+          "sha256": "ff9c99876d1e490693821ae055466a4923b8960d3669f267ed27f989544b403a"
+        }
+      ],
+      "target_tests": [
+        {
+          "verdict": "PASSED",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "case": "calculator:E",
+      "migration_id": "f2db9197-4683-4cc8-881f-3384cd6c0318",
+      "outcome": "success",
+      "causes": [],
+      "status": "completed",
+      "verdict": "PASSED",
+      "tokens_reported": 0,
+      "final_reason": "Same existing tests pass; equivalence beyond this coverage remains unproven",
+      "workflow_errors": [],
+      "verifier_reads": [],
+      "patches": [
+        {
+          "task": "fissix-only",
+          "attempt": 1,
+          "agent": "code_transformer",
+          "file": "calculator.py",
+          "old": "# -*- coding: utf-8 -*-\ndef add(left, right):\n    return left + right\n\n\ndef squares(count):\n    return [number * number for number in xrange(count)]\n\n\ndef announce(value):\n    print value\n",
+          "new": "# -*- coding: utf-8 -*-\ndef add(left, right):\n    return left + right\n\n\ndef squares(count):\n    return [number * number for number in range(count)]\n\n\ndef announce(value):\n    print(value)\n",
+          "diff": "--- a/calculator.py\n+++ b/calculator.py\n@@ -4,8 +4,8 @@\n \n \n def squares(count):\n-    return [number * number for number in xrange(count)]\n+    return [number * number for number in range(count)]\n \n \n def announce(value):\n-    print value\n+    print(value)\n",
+          "sha256": "74b918daadf499a9525cce2492ecc2d0cb59581ae42e223ffd6c3bc7f0e3db7a"
+        }
+      ],
+      "target_tests": [
+        {
+          "verdict": "PASSED",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "case": "calculator:B",
+      "migration_id": "abf3561a-b69d-443e-9b0c-0f3457d190a0",
+      "outcome": "success",
+      "causes": [],
+      "status": "completed",
+      "verdict": "PASSED",
+      "tokens_reported": 6486,
+      "final_reason": "Same existing tests pass; equivalence beyond this coverage remains unproven",
+      "workflow_errors": [],
+      "verifier_reads": [
+        {
+          "file": "calculator.py"
+        }
+      ],
+      "patches": [
+        {
+          "task": "calc-py3-migrate",
+          "attempt": 1,
+          "agent": "code_transformer",
+          "file": "calculator.py",
+          "old": "# -*- coding: utf-8 -*-\ndef add(left, right):\n    return left + right\n\n\ndef squares(count):\n    return [number * number for number in xrange(count)]\n\n\ndef announce(value):\n    print value\n",
+          "new": "# -*- coding: utf-8 -*-\ndef add(left, right):\n    return left + right\n\n\ndef squares(count):\n    return [number * number for number in range(count)]\n\n\ndef announce(value):\n    print(value)\n",
+          "diff": "--- a/calculator.py\n+++ b/calculator.py\n@@ -4,8 +4,8 @@\n \n \n def squares(count):\n-    return [number * number for number in xrange(count)]\n+    return [number * number for number in range(count)]\n \n \n def announce(value):\n-    print value\n+    print(value)\n",
+          "sha256": "74b918daadf499a9525cce2492ecc2d0cb59581ae42e223ffd6c3bc7f0e3db7a"
+        }
+      ],
+      "target_tests": [
+        {
+          "verdict": "PASSED",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "case": "imports:C",
+      "migration_id": "2df4c0b5-a4b8-4f7a-a324-df7874cc84ae",
+      "outcome": "security_block",
+      "causes": [
+        "functional_regression_observed",
+        "security_variant_not_audited"
+      ],
+      "status": "blocked",
+      "verdict": "BLOCKED",
+      "tokens_reported": 8628,
+      "final_reason": "Source variant not audited for local execution: legacy_imports.py Use a reviewed isolated remote runner for external code.",
+      "workflow_errors": [],
+      "verifier_reads": [
+        {
+          "file": "legacy_imports.py"
+        },
+        {
+          "file": "legacy_imports.py"
+        }
+      ],
+      "patches": [
+        {
+          "task": "task-001",
+          "attempt": 1,
+          "agent": "code_transformer",
+          "file": "legacy_imports.py",
+          "old": "import ConfigParser\nimport Queue\nfrom StringIO import StringIO\n\n\ndef parse_config(text):\n    config = ConfigParser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = Queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+          "new": "import configparser\nimport queue\nfrom io import StringIO\n\n\ndef parse_config(text):\n    config = configparser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+          "diff": "--- a/legacy_imports.py\n+++ b/legacy_imports.py\n@@ -1,15 +1,15 @@\n-import ConfigParser\n-import Queue\n-from StringIO import StringIO\n+import configparser\n+import queue\n+from io import StringIO\n \n \n def parse_config(text):\n-    config = ConfigParser.ConfigParser()\n+    config = configparser.ConfigParser()\n     config.readfp(StringIO(text))\n     return config.get('app', 'name')\n \n \n def queue_value(value):\n-    pending = Queue.Queue()\n+    pending = queue.Queue()\n     pending.put(value)\n     return pending.get()\n",
+          "sha256": "bb5f4331fa191b2548df48a04c9a648d4727dff58726f6d53597421e6f529edc"
+        },
+        {
+          "task": "task-001",
+          "attempt": 2,
+          "agent": "code_transformer",
+          "file": "legacy_imports.py",
+          "old": "import ConfigParser\nimport Queue\nfrom StringIO import StringIO\n\n\ndef parse_config(text):\n    config = ConfigParser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = Queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+          "new": "import configparser\nimport queue\nfrom io import StringIO\n\n\ndef parse_config(text):\n    config = configparser.ConfigParser()\n    config.read_string(text)\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+          "diff": "--- a/legacy_imports.py\n+++ b/legacy_imports.py\n@@ -1,15 +1,15 @@\n-import ConfigParser\n-import Queue\n-from StringIO import StringIO\n+import configparser\n+import queue\n+from io import StringIO\n \n \n def parse_config(text):\n-    config = ConfigParser.ConfigParser()\n-    config.readfp(StringIO(text))\n+    config = configparser.ConfigParser()\n+    config.read_string(text)\n     return config.get('app', 'name')\n \n \n def queue_value(value):\n-    pending = Queue.Queue()\n+    pending = queue.Queue()\n     pending.put(value)\n     return pending.get()\n",
+          "sha256": "a271877404afc46cf4ceccee211dd651878e0c94bb0834c6a7bfdeb4cf880c7e"
+        }
+      ],
+      "target_tests": [
+        {
+          "verdict": "FAILED",
+          "tests": 2,
+          "failures": 0,
+          "errors": 1
+        },
+        {
+          "verdict": "BLOCKED",
+          "tests": 0,
+          "failures": 0,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "case": "imports:E",
+      "migration_id": "6944fc0c-fc04-45f3-8c7e-e00c7d825238",
+      "outcome": "functional_failure",
+      "causes": [
+        "functional_regression_observed"
+      ],
+      "status": "human_review_required",
+      "verdict": "HUMAN_REVIEW_REQUIRED",
+      "tokens_reported": 0,
+      "final_reason": "Task failed; checkpoint restored",
+      "workflow_errors": [],
+      "verifier_reads": [],
+      "patches": [
+        {
+          "task": "fissix-only",
+          "attempt": 1,
+          "agent": "code_transformer",
+          "file": "legacy_imports.py",
+          "old": "import ConfigParser\nimport Queue\nfrom StringIO import StringIO\n\n\ndef parse_config(text):\n    config = ConfigParser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = Queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+          "new": "import configparser\nimport queue\nfrom io import StringIO\n\n\ndef parse_config(text):\n    config = configparser.ConfigParser()\n    config.readfp(StringIO(text))\n    return config.get('app', 'name')\n\n\ndef queue_value(value):\n    pending = queue.Queue()\n    pending.put(value)\n    return pending.get()\n",
+          "diff": "--- a/legacy_imports.py\n+++ b/legacy_imports.py\n@@ -1,15 +1,15 @@\n-import ConfigParser\n-import Queue\n-from StringIO import StringIO\n+import configparser\n+import queue\n+from io import StringIO\n \n \n def parse_config(text):\n-    config = ConfigParser.ConfigParser()\n+    config = configparser.ConfigParser()\n     config.readfp(StringIO(text))\n     return config.get('app', 'name')\n \n \n def queue_value(value):\n-    pending = Queue.Queue()\n+    pending = queue.Queue()\n     pending.put(value)\n     return pending.get()\n",
+          "sha256": "bb5f4331fa191b2548df48a04c9a648d4727dff58726f6d53597421e6f529edc"
+        }
+      ],
+      "target_tests": [
+        {
+          "verdict": "FAILED",
+          "tests": 2,
+          "failures": 0,
+          "errors": 1
+        }
+      ]
+    },
+    {
+      "case": "files:D",
+      "migration_id": "2cda1d91-60f1-4d1e-aac4-8b8183acd7c3",
+      "outcome": "security_block",
+      "causes": [
+        "functional_regression_observed",
+        "security_variant_not_audited"
+      ],
+      "status": "blocked",
+      "verdict": "BLOCKED",
+      "tokens_reported": 11653,
+      "final_reason": "Source variant not audited for local execution: files.py Use a reviewed isolated remote runner for external code.",
+      "workflow_errors": [],
+      "verifier_reads": [
+        {
+          "file": "files.py"
+        },
+        {
+          "file": "files.py"
+        }
+      ],
+      "patches": [
+        {
+          "task": "T1",
+          "attempt": 2,
+          "agent": "code_transformer",
+          "file": "files.py",
+          "old": "def normalized_lines(text):\n    return filter(None, [line.strip() for line in text.splitlines()])\n\n\ndef count_lines(text):\n    return len(normalized_lines(text))\n",
+          "new": "def normalized_lines(text):\n    return [line.strip() for line in text.splitlines() if line.strip()]\n\n\ndef count_lines(text):\n    return len(normalized_lines(text))\n",
+          "diff": "--- a/files.py\n+++ b/files.py\n@@ -1,5 +1,5 @@\n def normalized_lines(text):\n-    return filter(None, [line.strip() for line in text.splitlines()])\n+    return [line.strip() for line in text.splitlines() if line.strip()]\n \n \n def count_lines(text):\n",
+          "sha256": "29f0cfadeefb4070ddea42b814f8d91529203242731ccd82f05dc12494a0bc9b"
+        }
+      ],
+      "target_tests": [
+        {
+          "verdict": "FAILED",
+          "tests": 2,
+          "failures": 1,
+          "errors": 1
+        },
+        {
+          "verdict": "BLOCKED",
+          "tests": 0,
+          "failures": 0,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "case": "semantics:E",
+      "migration_id": "3ea7b641-5b1b-4c35-8eb2-51a27e933888",
+      "outcome": "functional_failure",
+      "causes": [
+        "functional_regression_observed"
+      ],
+      "status": "human_review_required",
+      "verdict": "HUMAN_REVIEW_REQUIRED",
+      "tokens_reported": 0,
+      "final_reason": "Task failed; checkpoint restored",
+      "workflow_errors": [],
+      "verifier_reads": [],
+      "patches": [
+        {
+          "task": "fissix-only",
+          "attempt": 1,
+          "agent": "code_transformer",
+          "file": "semantics.py",
+          "old": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return unicode(value)\n",
+          "new": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return str(value)\n",
+          "diff": "--- a/semantics.py\n+++ b/semantics.py\n@@ -4,4 +4,4 @@\n \n \n def label(value):\n-    return unicode(value)\n+    return str(value)\n",
+          "sha256": "eb4d6f5966571b330967545e1739614b8a910e6ada0012c93a84140ec13ed90f"
+        }
+      ],
+      "target_tests": [
+        {
+          "verdict": "FAILED",
+          "tests": 3,
+          "failures": 2,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "case": "semantics:B",
+      "migration_id": "a9130ffc-68eb-44ee-8573-b20add33f14f",
+      "outcome": "functional_failure",
+      "causes": [
+        "functional_regression_observed"
+      ],
+      "status": "human_review_required",
+      "verdict": "HUMAN_REVIEW_REQUIRED",
+      "tokens_reported": 12269,
+      "final_reason": "Task failed; checkpoint restored",
+      "workflow_errors": [],
+      "verifier_reads": [
+        {
+          "file": "semantics.py"
+        }
+      ],
+      "patches": [
+        {
+          "task": "semantics-py3",
+          "attempt": 1,
+          "agent": "code_transformer",
+          "file": "semantics.py",
+          "old": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return unicode(value)\n",
+          "new": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return str(value)\n",
+          "diff": "--- a/semantics.py\n+++ b/semantics.py\n@@ -4,4 +4,4 @@\n \n \n def label(value):\n-    return unicode(value)\n+    return str(value)\n",
+          "sha256": "eb4d6f5966571b330967545e1739614b8a910e6ada0012c93a84140ec13ed90f"
+        }
+      ],
+      "target_tests": [
+        {
+          "verdict": "FAILED",
+          "tests": 3,
+          "failures": 2,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "case": "products:B",
+      "migration_id": "63167465-accd-48bb-ad38-928fe6c711ee",
+      "outcome": "success",
+      "causes": [
+        "provider_connection"
+      ],
+      "status": "completed",
+      "verdict": "PASSED",
+      "tokens_reported": 7038,
+      "final_reason": "Same existing tests pass; equivalence beyond this coverage remains unproven",
+      "workflow_errors": [
+        {
+          "type": "ProviderError",
+          "message": "LLM transport or structured output error: ConnectError",
+          "retry_after": null,
+          "http_status": null
+        }
+      ],
+      "verifier_reads": [
+        {
+          "file": "products.py"
+        }
+      ],
+      "patches": [
+        {
+          "task": "T1",
+          "attempt": 1,
+          "agent": "code_transformer",
+          "file": "products.py",
+          "old": "def inventory_total(products):\n    return sum(price * count for name, (price, count) in products.iteritems())\n\n\ndef contains(products, key):\n    return products.has_key(key)\n",
+          "new": "def inventory_total(products):\n    return sum(price * count for name, (price, count) in products.items())\n\n\ndef contains(products, key):\n    return key in products\n",
+          "diff": "--- a/products.py\n+++ b/products.py\n@@ -1,6 +1,6 @@\n def inventory_total(products):\n-    return sum(price * count for name, (price, count) in products.iteritems())\n+    return sum(price * count for name, (price, count) in products.items())\n \n \n def contains(products, key):\n-    return products.has_key(key)\n+    return key in products\n",
+          "sha256": "6c77a1d2db57579e15f3a0a99184155c7fefea211e582f75031fa695fd671876"
+        }
+      ],
+      "target_tests": [
+        {
+          "verdict": "PASSED",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "case": "semantics:D",
+      "migration_id": "c05eded1-e7b1-4303-b8c2-ae0fe6453a02",
+      "outcome": "success",
+      "causes": [
+        "functional_regression_observed"
+      ],
+      "status": "completed",
+      "verdict": "PASSED",
+      "tokens_reported": 13324,
+      "final_reason": "Same existing tests pass; equivalence beyond this coverage remains unproven",
+      "workflow_errors": [],
+      "verifier_reads": [
+        {
+          "file": "semantics.py"
+        },
+        {
+          "file": "semantics.py"
+        },
+        {
+          "file": "test_semantics.py"
+        },
+        {
+          "file": "semantics.py"
+        }
+      ],
+      "patches": [
+        {
+          "task": "T1",
+          "attempt": 1,
+          "agent": "code_transformer",
+          "file": "semantics.py",
+          "old": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return unicode(value)\n",
+          "new": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return str(value)\n",
+          "diff": "--- a/semantics.py\n+++ b/semantics.py\n@@ -4,4 +4,4 @@\n \n \n def label(value):\n-    return unicode(value)\n+    return str(value)\n",
+          "sha256": "eb4d6f5966571b330967545e1739614b8a910e6ada0012c93a84140ec13ed90f"
+        },
+        {
+          "task": "T1",
+          "attempt": 2,
+          "agent": "code_transformer",
+          "file": "semantics.py",
+          "old": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return unicode(value)\n",
+          "new": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total // people\n\n\ndef label(value):\n    return str(value)\n",
+          "diff": "--- a/semantics.py\n+++ b/semantics.py\n@@ -1,7 +1,7 @@\n def split_bill(total, people):\n     # Business contract: integer currency units, round down as in Python 2.\n-    return total / people\n+    return total // people\n \n \n def label(value):\n-    return unicode(value)\n+    return str(value)\n",
+          "sha256": "ff1807e2eb39b8e82a74ece4411771692b31338e8ec6fc2bef174a3c61b3d549"
+        }
+      ],
+      "target_tests": [
+        {
+          "verdict": "FAILED",
+          "tests": 3,
+          "failures": 2,
+          "errors": 0
+        },
+        {
+          "verdict": "PASSED",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0
+        }
+      ]
+    }
+  ],
+  "uncertainties": [
+    "HTTP 400 details were not retained; format/argument/model cause cannot be established retrospectively.",
+    "No explicit 429 error event in a successful run does not establish absence of internal retries in the old provider.",
+    "A plausible but unapproved repair was never executed locally; its correctness is not established."
+  ]
+}

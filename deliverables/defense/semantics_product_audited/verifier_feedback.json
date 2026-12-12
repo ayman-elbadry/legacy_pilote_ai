@@ -1,0 +1,108 @@
+[
+  {
+    "id": 3016,
+    "agent": "regression_verifier",
+    "kind": "decision",
+    "payload": {
+      "summary": "FAILED: 2 of 3 tests fail. split_bill still uses true division ('/'), returning 2.5 and -2.5 instead of floor-division 2 and -3. The transformation to '//' was not applied. label() already uses str() and passes. This is a targeted repair within the approved task scope.",
+      "tools": [],
+      "recommendations": [
+        "In semantics.py line 3, replace 'return total / people' with 'return total // people' to restore Python 2 floor-division semantics.",
+        "Re-run test_semantics to confirm all 3 tests pass."
+      ],
+      "replan": false,
+      "tasks": []
+    },
+    "created_at": "2026-12-11T03:36:50.017505"
+  },
+  {
+    "id": 3017,
+    "agent": "regression_verifier",
+    "kind": "verdict",
+    "payload": {
+      "verdict": "FAILED",
+      "reason": "Tests fail after transformation",
+      "result": {
+        "verdict": "FAILED",
+        "reason": "Actual unittest execution of an audited trusted fixture",
+        "exit_code": 1,
+        "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 3, \"failures\": 2, \"errors\": 0, \"skipped\": 0, \"test_ids\": [\"test_semantics.SemanticTests.test_integer_division\", \"test_semantics.SemanticTests.test_label\", \"test_semantics.SemanticTests.test_negative_division\"]}\n",
+        "stderr": "test_integer_division (test_semantics.SemanticTests.test_integer_division) ... FAIL\ntest_label (test_semantics.SemanticTests.test_label) ... ok\ntest_negative_division (test_semantics.SemanticTests.test_negative_division) ... FAIL\n\n======================================================================\nFAIL: test_integer_division (test_semantics.SemanticTests.test_integer_division)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-m1ce2zh5\\test_semantics.py\", line 7, in test_integer_division\n    self.assertEqual(split_bill(5, 2), 2)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 2.5 != 2\n\n======================================================================\nFAIL: test_negative_division (test_semantics.SemanticTests.test_negative_division)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-m1ce2zh5\\test_semantics.py\", line 10, in test_negative_division\n    self.assertEqual(split_bill(-5, 2), -3)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: -2.5 != -3\n\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nFAILED (failures=2)\n",
+        "tests_run": 3,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0,
+        "duration": 0.22818910000205506,
+        "coverage": null,
+        "test_ids": [
+          "test_semantics.SemanticTests.test_integer_division",
+          "test_semantics.SemanticTests.test_label",
+          "test_semantics.SemanticTests.test_negative_division"
+        ],
+        "runner": "local",
+        "python_version": "3.14.0",
+        "trust_status": "developer_approved",
+        "security_limitations": [
+          "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+          "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+          "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+        ],
+        "evidence": {
+          "fixture_id": "semantics",
+          "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+          "status": "developer_approved",
+          "files": [
+            "semantics.py",
+            "test_semantics.py"
+          ]
+        }
+      }
+    },
+    "created_at": "2026-12-11T03:36:50.056114"
+  },
+  {
+    "id": 3035,
+    "agent": "regression_verifier",
+    "kind": "verdict",
+    "payload": {
+      "verdict": "PASSED",
+      "reason": "Same existing tests pass; equivalence beyond this coverage remains unproven",
+      "result": {
+        "verdict": "PASSED",
+        "reason": "Actual unittest execution of an audited trusted fixture",
+        "exit_code": 0,
+        "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 3, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"test_ids\": [\"test_semantics.SemanticTests.test_integer_division\", \"test_semantics.SemanticTests.test_label\", \"test_semantics.SemanticTests.test_negative_division\"]}\n",
+        "stderr": "test_integer_division (test_semantics.SemanticTests.test_integer_division) ... ok\ntest_label (test_semantics.SemanticTests.test_label) ... ok\ntest_negative_division (test_semantics.SemanticTests.test_negative_division) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+        "tests_run": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duration": 0.22114320000400767,
+        "coverage": null,
+        "test_ids": [
+          "test_semantics.SemanticTests.test_integer_division",
+          "test_semantics.SemanticTests.test_label",
+          "test_semantics.SemanticTests.test_negative_division"
+        ],
+        "runner": "local",
+        "python_version": "3.14.0",
+        "trust_status": "developer_approved",
+        "security_limitations": [
+          "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+          "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+          "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+        ],
+        "evidence": {
+          "fixture_id": "semantics",
+          "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+          "status": "developer_approved",
+          "files": [
+            "semantics.py",
+            "test_semantics.py"
+          ]
+        }
+      }
+    },
+    "created_at": "2026-12-11T03:36:55.736344"
+  }
+]

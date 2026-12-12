@@ -1,0 +1,1002 @@
+{
+  "date": "11 décembre 2026",
+  "report": [
+    {
+      "title": "Le projet expliqué avec une situation concrète",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "Une entreprise possède un petit programme ancien qui répartit une somme entre plusieurs personnes. Le programme fonctionne sous Python 2. L’entreprise souhaite passer à Python 3 pour maintenir son logiciel plus facilement. Elle veut conserver les règles de calcul déjà utilisées."
+        },
+        {
+          "kind": "paragraph",
+          "text": "LegacyPilot AI est l’application que nous développons pour accompagner ce travail. Elle reçoit un projet Python, examine son code, propose un plan de migration, applique des modifications dans une copie et rassemble des résultats de vérification. L’objectif est de rendre chaque transformation contrôlable et explicable."
+        },
+        {
+          "kind": "callout",
+          "text": "L’idée à retenir : moderniser un programme consiste à changer sa technologie en préservant les comportements métier couverts par les vérifications."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Le projet est réalisé par Agentic Minds, composé d’Aymane EL BADRY et d’Oumaima EL HABTI, dans le module Intelligence Artificielle Agentique du Master d’excellence en Intelligence Artificielle. L’établissement est l’Université Hassan II de Casablanca, Faculté des Sciences Ben M’Sik. L’encadrement est assuré par Pr. CHEMLAL Yman."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Cette édition conserve le projet existant et explique son fonctionnement sans Docker. Une migration réelle avec les quatre agents et Groq a réussi sur une fixture auditée. Les preuves, les échecs comparatifs et les limites de sécurité sont présentés séparément, sans confondre un cas réussi et une garantie générale."
+        }
+      ]
+    },
+    {
+      "title": "Le problème de la division et la notion de régression",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "Le terme legacy désigne ici un logiciel ancien dont les fonctionnalités restent utiles. Une migration change sa version de langage ou sa technologie. Une régression apparaît lorsqu’un comportement qui fonctionnait avant le changement ne satisfait plus le contrat attendu."
+        },
+        {
+          "kind": "code",
+          "text": "def split_bill(total, people):\n    return total / people"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Dans cet exemple, total et people sont des entiers et le métier exige un nombre entier d’unités. Sous Python 2, 5 / 2 donne 2. Sous Python 3, le même calcul donne 2.5. La fonction peut être acceptée par l’analyse syntaxique Python 3 tout en produisant un résultat différent."
+        },
+        {
+          "kind": "code",
+          "text": "# Contrat attendu dans la fixture\nself.assertEqual(split_bill(5, 2), 2)\nself.assertEqual(split_bill(-5, 2), -3)"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Ces assertions sont des attentes explicites. Si la première obtient 2.5 après migration, le test échoue et rend la différence visible. Pour ce contrat précis, une réparation possible remplace / par //, qui réalise une division avec arrondi vers le bas."
+        },
+        {
+          "kind": "code",
+          "text": "def split_bill(total, people):\n    return total // people"
+        },
+        {
+          "kind": "callout",
+          "text": "Il ne faut pas remplacer tous les / par //. La décision dépend du contrat métier. Un calcul scientifique qui exige un résultat décimal ne doit pas recevoir cette modification."
+        },
+        {
+          "kind": "paragraph",
+          "text": "La fixture semantics a réellement permis d’observer ce scénario : trois tests réussis sous Python 2.7, deux échecs de division après conversion, puis trois tests réussis après correction Groq. Le cas négatif distingue l’arrondi vers moins l’infini de la troncature vers zéro. Les traces détaillées figurent au chapitre des résultats."
+        }
+      ]
+    },
+    {
+      "title": "Le vocabulaire indispensable",
+      "blocks": [
+        {
+          "kind": "table",
+          "headers": [
+            "Mot",
+            "Sens dans LegacyPilot"
+          ],
+          "rows": [
+            [
+              "Dépôt",
+              "Dossier de code, fichiers de configuration et tests d’un projet."
+            ],
+            [
+              "Migration",
+              "Passage d’un projet vers une autre version de langage ou de technologie."
+            ],
+            [
+              "Comportement métier",
+              "Résultat attendu par l’utilisateur, par exemple la règle de partage d’une somme."
+            ],
+            [
+              "Régression",
+              "Comportement attendu qui ne fonctionne plus après une modification."
+            ],
+            [
+              "Baseline",
+              "Résultat de référence mesuré avant la transformation."
+            ],
+            [
+              "Test",
+              "Programme qui compare un résultat obtenu à une attente explicite."
+            ],
+            [
+              "LLM",
+              "Modèle de langage capable de produire du texte ou du code à partir d’une consigne."
+            ],
+            [
+              "Agent",
+              "Rôle logiciel doté d’un objectif, d’outils autorisés, d’un état et de règles de décision."
+            ],
+            [
+              "Outil",
+              "Fonction exécutée par l’application : lire un fichier, parser du code ou lancer des tests."
+            ],
+            [
+              "Patch",
+              "Modification ciblée d’un fichier, avec un contexte précis."
+            ],
+            [
+              "Diff",
+              "Présentation des lignes ajoutées et supprimées entre deux états."
+            ],
+            [
+              "Workspace",
+              "Copie de travail isolée du dépôt original."
+            ],
+            [
+              "Checkpoint",
+              "État enregistré permettant une reprise ou une restauration."
+            ],
+            [
+              "Rollback",
+              "Restauration des fichiers au checkpoint choisi."
+            ],
+            [
+              "Sandbox",
+              "Environnement restreint prévu pour exécuter le code d’un dépôt importé."
+            ],
+            [
+              "Worker",
+              "Processus distinct qui traite les tâches longues de migration."
+            ],
+            [
+              "API",
+              "Interface HTTP utilisée par le navigateur pour communiquer avec le backend."
+            ],
+            [
+              "Token",
+              "Unité de traitement du modèle, utilisée pour suivre la consommation des appels."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Le parcours complet d’une migration",
+      "blocks": [
+        {
+          "kind": "image",
+          "path": "figures/workflow_pedagogique.png",
+          "caption": "Flux général. Les branches de correction, de replanification et de rollback sont décidées selon les résultats et les limites."
+        },
+        {
+          "kind": "bullets",
+          "items": [
+            "Importer : l’utilisateur fournit un ZIP ou un dépôt GitHub public. Une copie de travail est créée.",
+            "Analyser : le moteur inventorie les fichiers et repère des risques de migration.",
+            "Mesurer la baseline : les tests de référence doivent s’exécuter dans l’environnement Python source.",
+            "Planifier : l’agent propose des tâches, leurs fichiers, risques et critères d’acceptation.",
+            "Approuver : l’utilisateur examine le plan avant l’application des modifications.",
+            "Transformer : une tâche modifie les fichiers autorisés et produit un diff.",
+            "Vérifier : les tests de la version cible sont comparés à la baseline.",
+            "Décider : accepter la tâche, demander une correction, replanifier ou restaurer le checkpoint.",
+            "Rapporter : l’application conserve les résultats disponibles et leurs limitations."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "Avec le runner local, une provenance absente ou une baseline bloquée arrête la migration. L’analyse statique peut produire un plan mais ne valide jamais les tests. Une vraie validation exige baseline et tests concordants."
+        }
+      ]
+    },
+    {
+      "title": "Les quatre agents et leurs responsabilités",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "Les quatre agents sont des rôles logiciels spécialisés. Ils ne nécessitent pas quatre modèles différents et ne s’exécutent pas obligatoirement en parallèle. Dans notre implémentation, le graphe les appelle suivant l’état de la migration et les résultats obtenus."
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "Agent",
+            "Entrées",
+            "Travail et sortie"
+          ],
+          "rows": [
+            [
+              "Legacy Analyst",
+              "Code, inventaire et observations des outils",
+              "Comprendre la structure et les risques ; produire un rapport d’analyse."
+            ],
+            [
+              "Migration Planner",
+              "Analyse, baseline et erreurs connues",
+              "Décomposer la migration ; produire des tâches avec dépendances et critères d’acceptation."
+            ],
+            [
+              "Code Transformer",
+              "Tâche approuvée, sources utiles et feedback",
+              "Proposer et appliquer des modifications ciblées ; produire un patch et un diff."
+            ],
+            [
+              "Regression Verifier",
+              "Code modifié, tests et baseline",
+              "Examiner les résultats ; produire un verdict et un feedback exploitable."
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "L’analyste utilise réellement Tree-sitter pour extraire des informations. Il peut demander une lecture de source ou une analyse complémentaire. Le planificateur doit cibler des fichiers existants et fournir des identifiants de tâches cohérents. Les dépendances d’une tâche doivent apparaître avant celle-ci dans le plan."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Le transformateur commence normalement par Fissix pour les conversions mécaniques couvertes. Après un échec, le LLM peut proposer une réparation à partir des sources, des erreurs et des patches précédemment échoués. Les modifications sont limitées aux fichiers approuvés et les fichiers de tests sont protégés."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Le vérificateur exploite les résultats d’outils. En cas d’échec, son rôle LLM peut suggérer des analyses supplémentaires, une réparation ou une replanification. Le verdict ne devient pas positif simplement parce que le modèle affirme que le changement est correct."
+        },
+        {
+          "kind": "callout",
+          "text": "À l’oral : l’analyste comprend, le planificateur organise, le transformateur modifie et le vérificateur contrôle. Chacun possède des outils autorisés et partage l’état de la migration."
+        }
+      ]
+    },
+    {
+      "title": "La décision d’un agent et le rôle du modèle de langage",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "Un LLM reçoit une consigne et un contexte, puis produit une réponse. Un agent du projet utilise cette réponse dans une boucle contrôlée : il observe les données, demande un outil autorisé, reçoit le résultat puis formule une décision ou une nouvelle demande."
+        },
+        {
+          "kind": "code",
+          "text": "Consigne du rôle + faits connus + mémoire\n        → réponse structurée du modèle\n        → validation des noms et paramètres\n        → exécution locale de l’outil autorisé\n        → nouvelle observation ou décision finale"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Les outils ont des contrats Pydantic. Par exemple, read_source_file attend un paramètre file contenant un seul chemin relatif. Une demande utilisant files avec une liste est invalide. Le moteur renvoie alors un message de correction au modèle dans la limite du nombre de tours autorisé."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Cette capacité d’observation, d’action et d’adaptation donne son caractère agentique au système. Les capacités restent encadrées : un agent ne dispose pas d’un accès shell arbitraire. Les conditions du graphe, la validation des patches et les verdicts sont aussi des règles déterministes de l’application."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Groq fournit l’accès au modèle distant. La configuration locale utilise qwen/qwen3.8-27b ; le nom est fourni par LLM_MODEL et peut être changé. Nous n’avons pas entraîné ce modèle. L’application l’utilise en inférence. Ollama possède également un provider implémenté ; son fonctionnement réel n’a pas été validé dans l’environnement décrit."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Les journaux conservent décisions synthétiques, actions et preuves. Ils ne demandent pas au modèle d’exposer son raisonnement interne privé. Les commentaires et README du dépôt sont traités comme des données non fiables et ne doivent pas modifier les autorisations des agents."
+        }
+      ]
+    },
+    {
+      "title": "Tree-sitter AST et Fissix ont des rôles différents",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "Tree-sitter construit un arbre syntaxique du code source [R1]. Le parcours de cet arbre permet de reconnaître une définition de fonction, un import ou une instruction print et de retrouver sa position. Une chaîne contenant le mot print n’est donc pas automatiquement interprétée comme une ancienne instruction print."
+        },
+        {
+          "kind": "paragraph",
+          "text": "L’AST Python fournit aussi une structure du programme, mais l’AST de Python 3 rejette certaines syntaxes Python 2. L’implémentation complète Tree-sitter avec AST lorsque le source est compatible, notamment pour vérifier la syntaxe de la cible et calculer des métriques Radon."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Fissix réalise des réécritures connues : print, xrange, certaines exceptions ou certains imports renommés. Le transformateur privilégie ces règles pour les cas mécaniques couverts. Le LLM intervient pour la planification et pour des transformations ou réparations qui demandent davantage de contexte."
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "Composant",
+            "Question traitée",
+            "Limite à connaître"
+          ],
+          "rows": [
+            [
+              "Tree-sitter",
+              "Quelle structure et quelles constructions trouve-t-on dans ce fichier ?",
+              "Un arbre syntaxique ne prouve pas le comportement métier."
+            ],
+            [
+              "AST Python",
+              "Le code est-il syntaxiquement analysable par la version cible ?",
+              "Une syntaxe acceptée peut conserver une erreur de comportement."
+            ],
+            [
+              "Fissix",
+              "Quelle conversion connue peut-on appliquer ?",
+              "Les règles mécaniques ne résolvent pas toutes les différences entre versions."
+            ],
+            [
+              "LLM",
+              "Quel plan ou quelle réparation proposer selon le contexte ?",
+              "La proposition doit être validée ; elle peut être erronée."
+            ],
+            [
+              "Tests",
+              "Les comportements couverts satisfont-ils encore leurs attentes ?",
+              "Ils ne couvrent pas forcément tous les cas possibles."
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "Dans l’étude révisée du 11 décembre, Tree-sitter conserve l’arbre, les symboles et les positions du code. Pour rendre la comparaison C/D plus équitable, les risques publiés viennent des mêmes règles tokenize dans les deux conditions ; chaînes et commentaires sont exclus. D retire l’arbre et l’outil Tree-sitter, sans supprimer ces règles. Fissix conserve sa fonction de réécriture mécanique. Cette distinction évite d’attribuer au seul parseur une différence causée par des règles manquantes."
+        }
+      ]
+    },
+    {
+      "title": "LangGraph orchestre les étapes et les retours",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "Un graphe est composé de nœuds et de transitions. Ici, les nœuds représentent l’analyse, la baseline, la planification, l’approbation, la transformation et la vérification. Une transition conditionnelle choisit la suite à partir du verdict et des limites disponibles."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Après un succès vérifié, la tâche est enregistrée puis le moteur sélectionne la suivante. Après un échec réparable, le transformateur reçoit un feedback. Une dépendance ou une stratégie inadéquate peut demander un nouveau plan. Lorsque la limite est atteinte, le checkpoint de la tâche est restauré et une intervention humaine est requise."
+        },
+        {
+          "kind": "paragraph",
+          "text": "LangGraph permet aussi d’interrompre un parcours et d’enregistrer son état en attendant une décision humaine [R2]. Le même identifiant de migration est utilisé pour retrouver le thread du graphe lors de la reprise."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Les limites comprennent le nombre de tentatives par tâche, le nombre de tours de demande d’outils, le budget de tokens, la durée et la détection d’erreurs répétées. Ces garde-fous empêchent une correction de se poursuivre indéfiniment."
+        },
+        {
+          "kind": "callout",
+          "text": "À l’oral : LangGraph choisit quand les rôles et outils travaillent. Le LLM propose des décisions ou des patches ; les règles du graphe décident si le parcours continue, revient en arrière ou attend l’utilisateur."
+        },
+        {
+          "kind": "paragraph",
+          "text": "La pause et l’annulation sont coopératives aux frontières des nœuds. Les checkpoints du graphe et les fichiers Git ne forment pas une transaction distribuée. Une extinction brutale au milieu d’un outil demande donc une vérification du workspace avant une reprise critique."
+        }
+      ]
+    },
+    {
+      "title": "L’état partagé la mémoire et les checkpoints",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "MigrationState est le dossier de travail commun d’une migration. Il contient notamment son identifiant, le chemin de la copie, l’analyse, la baseline, le plan, la tâche en cours, les tests, les erreurs, les diffs, les tokens et les checkpoints."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Les agents n’ont pas besoin de s’envoyer des messages libres entre eux. Le planificateur lit le rapport de l’analyste ; le transformateur lit le plan ; le vérificateur lit les résultats. Un retour de vérification devient une information disponible pour la tentative suivante."
+        },
+        {
+          "kind": "paragraph",
+          "text": "La mémoire persistante stocke les décisions et des patches échoués dans la base. Lors d’une réparation, le modèle reçoit ces informations afin de disposer du contexte des essais précédents. Cette mémoire est liée à la migration ; elle ne constitue pas un apprentissage des poids du modèle."
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "Mécanisme",
+            "Ce qu’il conserve",
+            "Utilité"
+          ],
+          "rows": [
+            [
+              "État LangGraph",
+              "Contexte et progression du parcours",
+              "Reprendre une étape ou attendre une approbation."
+            ],
+            [
+              "Mémoire SQL",
+              "Décisions, erreurs et traces de migration",
+              "Retrouver les preuves et alimenter une nouvelle décision."
+            ],
+            [
+              "Checkpoint Git",
+              "État des fichiers dans la copie de travail",
+              "Restaurer les fichiers après un échec."
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "Il faut distinguer ces mécanismes : retrouver la position du graphe et restaurer les fichiers sont deux opérations différentes. Les traces rendent cette différence visible et permettent une intervention humaine lorsque nécessaire."
+        }
+      ]
+    },
+    {
+      "title": "L’architecture de l’application et le trajet d’un clic",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "Le frontend React présente les formulaires, plans, événements et résultats. FastAPI reçoit les requêtes HTTP. Le service applique les règles métier ; le repository centralise l’accès SQLAlchemy à la base. Les schémas Pydantic valident les données échangées."
+        },
+        {
+          "kind": "code",
+          "text": "Navigateur React\n    → API FastAPI\n    → service et repository\n    → job enregistré dans la base\n    → worker dédié\n    → graphe LangGraph, agents et outils\n    → résultats et événements persistés\n    → affichage dans le navigateur"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Lorsque l’utilisateur clique sur lancer, l’API enregistre un job. Le worker est un autre processus qui réclame ce job et réalise le travail long. Cela évite de faire dépendre tout le traitement d’une seule requête du navigateur."
+        },
+        {
+          "kind": "paragraph",
+          "text": "La base locale utilisée est SQLite. PostgreSQL est prévu dans Docker Compose, mais n’a pas été validé sur cet hôte. Les détails de migration sont en grande partie conservés dans des états JSON et des événements ; la normalisation exhaustive du modèle relationnel reste une évolution."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Monaco affiche les différences entre deux versions de code. React Flow affiche le graphe agentique. Recharts affiche les mesures disponibles. Le moteur de migration est exécuté côté backend. L’interface lit actuellement les événements par polling ; un endpoint SSE est également exposé."
+        }
+      ]
+    },
+    {
+      "title": "La validation avant et après une transformation",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "Une baseline est une référence mesurée avant modification. Pour une migration Python 2.7 vers Python 3, le runner doit d’abord exécuter les tests dans l’environnement Python 2.7, puis exécuter les tests dans l’environnement Python 3 après transformation."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Le moteur compare la présence d’une baseline réussie, le verdict cible et l’inventaire des tests. Une diminution du nombre de tests ou une augmentation des tests ignorés empêche de conclure simplement à un succès. Les fichiers de tests sont protégés contre les patches afin d’éviter de masquer une erreur en affaiblissant les attentes."
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "Verdict",
+            "Interprétation"
+          ],
+          "rows": [
+            [
+              "PASSED",
+              "Les vérifications prévues réussissent avec une baseline concordante ; la portée reste celle des tests."
+            ],
+            [
+              "FAILED",
+              "Des tests ou vérifications échouent après transformation."
+            ],
+            [
+              "BLOCKED",
+              "Une ressource nécessaire, par exemple la sandbox, est indisponible."
+            ],
+            [
+              "INCONCLUSIVE",
+              "Les preuves disponibles ne suffisent pas pour conclure."
+            ],
+            [
+              "HUMAN_REVIEW_REQUIRED",
+              "Le parcours nécessite une intervention humaine."
+            ]
+          ]
+        },
+        {
+          "kind": "callout",
+          "text": "Un résultat PASSED n’est pas une preuve absolue d’équivalence fonctionnelle. Il indique que les comportements couverts par les vérifications retenues satisfont leurs attentes."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Le runner local exécute unittest avec les interpréteurs Python 2.7 et Python 3 installés, uniquement sur les fixtures auditées et leurs variantes approuvées. Il n’utilise aucune image Docker. Les images concernent seulement le DockerRunner optionnel, non testé sur ce poste. La génération de nouveaux tests de caractérisation, la couverture des projets et l’installation automatique des dépendances restent hors validation."
+        }
+      ]
+    },
+    {
+      "title": "L’isolation et les règles de sécurité",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "Le runner local est réservé aux fixtures de développeur auditées et aux projets dont les versions exactes ont été réellement revues et approuvées par un développeur. Il vérifie la provenance, les empreintes, l’inventaire, les tests inchangés et la copie temporaire avant chaque exécution. Les imports ZIP/GitHub sont inventoriés sans exécution ; les variantes non revues restent BLOCKED ou en attente de revue. L’approbation du plan n’accorde pas la confiance d’exécution. subprocess utilise une liste d’arguments, shell=False, timeout et environnement minimal sans clé Groq. Ce mécanisme n’isole ni le système, ni le disque, ni le réseau, ni les ressources ; subprocess et venv ne sont pas une isolation équivalente à Docker. Docker reste optionnel et non testé ici. Le runner distant est préparé, non connecté et non testé ; aucune publication n’a eu lieu."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Le développeur approuve le manifeste avant les essais ; le LLM ne peut pas élargir ses propres droits. Le contenu exécuté est une copie vérifiée. Le timeout limite la durée mais pas l’accès au disque ou au réseau. Une variante non auditée est bloquée avant son exécution et proposée à une validation distante séparée."
+        }
+      ]
+    },
+    {
+      "title": "Les résultats vérifiés et leur portée",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "Le 10 décembre 2026, une migration réelle de semantics a réussi sans Docker : analyse Tree-sitter, baseline de 3 tests réussis sous Python 2.7.18, plan Groq approuvé, conversion Fissix, 2 échecs de division sous Python 3.14.0, feedback du vérificateur, correction LLM avec // et str, puis 3 tests réussis et validation globale PASSED. Les quatre agents ont réellement appelé Groq qwen/qwen3.8-27b. Le pilote b4d512be-15c9-4478-8578-f8c880063201 a consommé 21 365 tokens déclarés, avec deux tentatives, reprises Groq comprises. Ses événements conservent aussi les réponses 429 et un incident de connexion. Ces preuves se trouvent dans experiments/local-runs/. Le pilote est distinct de la matrice comparative."
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "Preuve",
+            "Résultat",
+            "Interprétation"
+          ],
+          "rows": [
+            [
+              "Backend",
+              "151 tests réussis",
+              "Règles du produit et contrôles d’exécution"
+            ],
+            [
+              "Frontend",
+              "11 tests réussis",
+              "États et interactions d’interface"
+            ],
+            [
+              "Navigateur",
+              "7 tests réussis",
+              "Parcours réels dans Chromium"
+            ],
+            [
+              "Baseline pilote",
+              "3 tests Python 2.7.18 réussis",
+              "Référence avant migration"
+            ],
+            [
+              "Première tentative",
+              "2 échecs, 3 tests exécutés",
+              "Régression réelle de division"
+            ],
+            [
+              "Correction et validation",
+              "3 tests Python 3.14 réussis",
+              "Comportements couverts préservés"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "Les tests avec MockLLMProvider contrôlent les branches du moteur. Ils sont distincts des expériences locales, qui utilisent de vrais interpréteurs et des réponses Groq non préparées. Les trois dépôts legacy externes n’ont pas été exécutés."
+        }
+      ]
+    },
+    {
+      "title": "La question scientifique et les expériences réalisées",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "La matrice enregistrée contient 25 observations sur 25 prévues, cinq fixtures et cinq configurations A/B/C/D/E, une répétition, ordre mélangé avec graine 26. A est le LLM seul ; B les rôles sans réparation ; C les rôles avec feedback ; D C sans Tree-sitter ; E Fissix seul. Les résultats détaillent succès, régressions couvertes, blocages, tokens réels, tentatives de correction et durées incluant les attentes du fournisseur. Les variantes auditables peuvent limiter le LLM : un correctif structurellement différent est bloqué même s’il paraît correct. Les erreurs de format, quotas et limites de sélection d’outils sont conservés. Ce petit corpus et l’unique répétition ne démontrent pas de supériorité statistique ni de généralisation à des dépôts externes. La couverture des fixtures et le coût monétaire ne sont pas mesurés. Les tokens sont les compteurs disponibles des réponses structurées réussies. La consommation des requêtes échouées sans compteur disponible reste inconnue. Les durées utilisent les horodatages réels de création et de mesure finale, attentes et frais de contrôle compris. Le compteur moteur historique sous-estimait le temps avant approbation ; ce défaut a été corrigé après l’étude, et sa valeur d’origine reste disponible séparément."
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "Configuration",
+            "Succès/observations",
+            "Bloqués",
+            "Tokens"
+          ],
+          "rows": [
+            [
+              "A",
+              "3/5",
+              "1",
+              "4622"
+            ],
+            [
+              "B",
+              "2/5",
+              "1",
+              "52188"
+            ],
+            [
+              "C",
+              "1/5",
+              "4",
+              "42704"
+            ],
+            [
+              "D",
+              "2/5",
+              "3",
+              "46715"
+            ],
+            [
+              "E",
+              "2/5",
+              "0",
+              "0"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "Il faut distinguer une régression observée, un blocage de sécurité, une panne de fournisseur et une correction réussie. Les variantes approuvées restreignent les sorties du modèle. Une seule répétition ne permet pas une conclusion statistique. E mesure Fissix seul, sans consommer de tokens."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Le tableau ci-dessus conserve les 25 observations initiales. Après amélioration, l’étude distincte comporte 44 essais réels sur 75 prévus ; 31 restent non exécutés à cause du quota quotidien Groq TPD. C a réussi les cinq fixtures du premier bloc disponible, mais les trois répétitions LLM n’ont pas été obtenues. Les effectifs, taux et limites actualisés figurent dans le rapport académique final distinct."
+        }
+      ]
+    },
+    {
+      "title": "Les limites et les prochaines validations",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "Le runner local est réservé aux fixtures de développeur auditées et aux projets dont les versions exactes ont été réellement revues et approuvées par un développeur. Il vérifie la provenance, les empreintes, l’inventaire, les tests inchangés et la copie temporaire avant chaque exécution. Les imports ZIP/GitHub sont inventoriés sans exécution ; les variantes non revues restent BLOCKED ou en attente de revue. L’approbation du plan n’accorde pas la confiance d’exécution. subprocess utilise une liste d’arguments, shell=False, timeout et environnement minimal sans clé Groq. Ce mécanisme n’isole ni le système, ni le disque, ni le réseau, ni les ressources ; subprocess et venv ne sont pas une isolation équivalente à Docker. Docker reste optionnel et non testé ici. Le runner distant est préparé, non connecté et non testé ; aucune publication n’a eu lieu."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Les cinq fixtures sont petites. La politique locale est volontairement restrictive et ne remplace pas un runner isolé pour un projet inconnu. Les dépôts externes, PostgreSQL/Compose, la couverture des fixtures, la génération des tests et l’exécution distante restent à valider. Des résultats descriptifs ne prouvent pas la supériorité du multi-agents."
+        }
+      ]
+    },
+    {
+      "title": "Le parcours pratique pour découvrir l’application",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "Conserver .env. Lancer scripts/start-backend.ps1, scripts/start-worker.ps1 et npm run dev dans frontend, dans trois terminaux. Ouvrir http://127.0.0.1:5173/new. Vérifier Python 2.7.18 et Python 3.14. Choisir Fixture approuvée puis semantics. Ne pas importer l’archive ZIP pour obtenir une autorisation locale."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Lire Analyse et Baseline, examiner le Plan, accepter les risques et approuver. Suivre Agents, Diff, Vérification et Rapport. Pour une preuve déjà enregistrée, ouvrir la migration pilote : b4d512be-15c9-4478-8578-f8c880063201. Une relance peut être bloquée par Groq ; le résultat réel doit rester visible."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Sous Python 2, 5 / 2 vaut 2 et -5 / 2 vaut -3. Sous Python 3, / produit 2.5 et -2.5. // conserve ici l’arrondi vers moins l’infini. int(-2.5) donnerait -2 : il ne respecte donc pas le contrat du test négatif."
+        }
+      ]
+    },
+    {
+      "title": "Une présentation orale courte et honnête",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "LegacyPilot AI aide à migrer Python 2 vers Python 3 en conservant les comportements couverts par les tests. Quatre agents analysent, planifient, transforment et vérifient. LangGraph organise leurs échanges, la mémoire garde les erreurs et Git permet le rollback. Une migration réelle de semantics a détecté deux erreurs de division, puis Groq les a corrigées et les trois tests ont repassé. Sans Docker, nous exécutons uniquement des fixtures auditées. Ce mode local n’est pas une isolation de sécurité, et nos petites expériences ne prouvent pas une supériorité générale."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Le 10 décembre 2026, une migration réelle de semantics a réussi sans Docker : analyse Tree-sitter, baseline de 3 tests réussis sous Python 2.7.18, plan Groq approuvé, conversion Fissix, 2 échecs de division sous Python 3.14.0, feedback du vérificateur, correction LLM avec // et str, puis 3 tests réussis et validation globale PASSED. Les quatre agents ont réellement appelé Groq qwen/qwen3.8-27b. Le pilote b4d512be-15c9-4478-8578-f8c880063201 a consommé 21 365 tokens déclarés, avec deux tentatives, reprises Groq comprises. Ses événements conservent aussi les réponses 429 et un incident de connexion. Ces preuves se trouvent dans experiments/local-runs/. Le pilote est distinct de la matrice comparative."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Montrer un test, un diff, une décision et un verdict réel. Expliquer ce qu’un PASSED permet de conclure, puis les limites. Préparer les captures et JSON si le réseau est indisponible, en les présentant comme des exécutions enregistrées."
+        }
+      ]
+    },
+    {
+      "title": "Les références et les fichiers à ouvrir",
+      "blocks": [
+        {
+          "kind": "table",
+          "headers": [
+            "Référence",
+            "Source vérifiable"
+          ],
+          "rows": [
+            [
+              "R1",
+              "Tree-sitter, documentation officielle : https://tree-sitter.github.io/tree-sitter/"
+            ],
+            [
+              "R2",
+              "LangGraph, Interrupts : https://docs.langchain.com/oss/python/langgraph/interrupts"
+            ],
+            [
+              "R3",
+              "Yao et al., ReAct: Synergizing Reasoning and Acting in Language Models. https://arxiv.org/abs/2210.03629"
+            ],
+            [
+              "R4",
+              "Shinn et al., Reflexion: Language Agents with Verbal Reinforcement Learning. https://arxiv.org/abs/2303.11366"
+            ],
+            [
+              "R5",
+              "Yang et al., SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering. https://arxiv.org/abs/2405.15793"
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "Références consultées le 3 décembre 2026. Les descriptions des composants du projet proviennent du code et des preuves locales. Aucune valeur de benchmark publiée dans ces articles n’est attribuée à LegacyPilot."
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "Fichier",
+            "Ce qu’il permet de comprendre"
+          ],
+          "rows": [
+            [
+              "backend/app/workflows/migration_graph.py",
+              "Nœuds, transitions, approbation, correction et rollback."
+            ],
+            [
+              "backend/app/agents/",
+              "Rôles, outils autorisés et traitement des décisions."
+            ],
+            [
+              "backend/app/tools/tree_sitter_tools.py",
+              "Extraction syntaxique et risques détectés."
+            ],
+            [
+              "backend/app/tools/patch_tools.py",
+              "Conversions Fissix et validation des modifications."
+            ],
+            [
+              "backend/app/tools/sandbox_tools.py",
+              "TestRunner configurable et comparaison à une baseline réelle."
+            ],
+            [
+              "backend/tests/test_workflow.py",
+              "Scénarios contrôlés de feedback et de restauration."
+            ],
+            [
+              "reports/groq-agent-smoke.json",
+              "Preuve du parcours réel d’analyse et de planification Groq."
+            ],
+            [
+              "reports/verification-summary.json",
+              "Synthèse des vérifications enregistrées."
+            ],
+            [
+              "QUESTIONS_SOUTENANCE.md",
+              "Cinquante questions techniques avec réponses."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "mastery_sheet": [
+    {
+      "title": "Les huit notions à maîtriser en premier",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "Commencer par les points 1 à 8 ci-dessous. Pour chaque point, produire une explication avec ses propres mots, puis réaliser l’exercice. Les points 9 à 12 complètent la préparation technique."
+        },
+        {
+          "kind": "paragraph",
+          "text": "1. Le problème métier : Expliquer ce qu’un logiciel legacy apporte encore et pourquoi une migration peut changer ses résultats."
+        },
+        {
+          "kind": "paragraph",
+          "text": "2. La régression : Calculer 5 / 2 sous Python 2 et Python 3 dans le cas d’entiers."
+        },
+        {
+          "kind": "paragraph",
+          "text": "3. Les quatre agents : Nommer les quatre rôles et donner la sortie de chacun."
+        },
+        {
+          "kind": "paragraph",
+          "text": "4. Le rôle du LLM : Séparer propositions du modèle et règles exécutées par l’application."
+        },
+        {
+          "kind": "paragraph",
+          "text": "5. Tree-sitter AST et Fissix : Expliquer pourquoi trois outils interviennent sur le même code."
+        },
+        {
+          "kind": "paragraph",
+          "text": "6. LangGraph et le feedback : Suivre le chemin après un test échoué et après une limite atteinte."
+        },
+        {
+          "kind": "paragraph",
+          "text": "7. La baseline et les verdicts : Distinguer référence avant modification, tests après et absence de preuve."
+        },
+        {
+          "kind": "paragraph",
+          "text": "8. L’état et la mémoire : Distinguer mémoire d’une migration et entraînement des poids du modèle."
+        },
+        {
+          "kind": "callout",
+          "text": "La priorité est de comprendre le cas 5 / 2, les quatre rôles, la baseline et le retour de vérification. Ces éléments permettent de reconstruire le reste du projet."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Démonstration : référence Python 2.7.18, cible Python 3.14 ; 3 tests avant, 2 échecs détectés, puis 3 tests réussis après correction."
+        }
+      ]
+    },
+    {
+      "title": "Les réponses courtes et les exercices",
+      "blocks": [
+        {
+          "kind": "subheading",
+          "text": "1. Le problème métier"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Réponse courte : Moderniser un programme ancien tout en contrôlant les comportements couverts."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Je maîtrise ce point quand je peux : Présenter une fonction métier en deux phrases."
+        },
+        {
+          "kind": "subheading",
+          "text": "2. La régression"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Réponse courte : Un comportement attendu cesse d’être respecté après modification."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Je maîtrise ce point quand je peux : Expliquer pourquoi // est adapté à la fixture, mais pas à tous les calculs."
+        },
+        {
+          "kind": "subheading",
+          "text": "3. Les quatre agents"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Réponse courte : L’analyste décrit, le planificateur organise, le transformateur modifie, le vérificateur contrôle."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Je maîtrise ce point quand je peux : Dessiner leurs échanges sans regarder le rapport."
+        },
+        {
+          "kind": "subheading",
+          "text": "4. Le rôle du LLM"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Réponse courte : Le LLM propose ; les contrats, permissions, tests et transitions encadrent l’exécution."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Je maîtrise ce point quand je peux : Dire que nous utilisons un modèle existant sans l’entraîner."
+        },
+        {
+          "kind": "subheading",
+          "text": "5. Tree-sitter AST et Fissix"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Réponse courte : Tree-sitter extrait la structure, AST contrôle la syntaxe compatible et Fissix applique des conversions connues."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Je maîtrise ce point quand je peux : Montrer une instruction print et une chaîne contenant le mot print."
+        },
+        {
+          "kind": "subheading",
+          "text": "6. LangGraph et le feedback"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Réponse courte : Le graphe retourne vers une correction, un nouveau plan ou un rollback selon les conditions."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Je maîtrise ce point quand je peux : Repérer add_conditional_edges et interrupt dans le code."
+        },
+        {
+          "kind": "subheading",
+          "text": "7. La baseline et les verdicts"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Réponse courte : Sans baseline exécutable, on ne conclut pas à une non-régression complète."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Je maîtrise ce point quand je peux : Expliquer PASSED, FAILED, BLOCKED, INCONCLUSIVE et HUMAN_REVIEW_REQUIRED."
+        },
+        {
+          "kind": "subheading",
+          "text": "8. L’état et la mémoire"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Réponse courte : La mémoire conserve les décisions et échecs pour alimenter les prochains appels."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Je maîtrise ce point quand je peux : Nommer cinq champs de MigrationState."
+        },
+        {
+          "kind": "subheading",
+          "text": "9. Le rollback"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Réponse courte : Git restaure les fichiers de la copie ; le checkpoint LangGraph conserve la position du parcours."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Je maîtrise ce point quand je peux : Retrouver le test qui restaure effectivement un fichier."
+        },
+        {
+          "kind": "subheading",
+          "text": "10. Le worker et la base"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Réponse courte : L’API enregistre un job ; le worker traite la tâche longue ; les résultats restent en base."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Je maîtrise ce point quand je peux : Expliquer que SQLite est utilisé localement et PostgreSQL reste à vérifier."
+        },
+        {
+          "kind": "subheading",
+          "text": "11. Les runners et la confiance"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Réponse courte : Le local n’exécute que des fixtures auditées. Les dépôts inconnus restent bloqués. subprocess et venv ne sont pas une isolation Docker ; le distant reste non opérationnel."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Je maîtrise ce point quand je peux : Nommer les quatre runners, deux contrôles de confiance et une limite du mode local."
+        },
+        {
+          "kind": "subheading",
+          "text": "12. Les preuves scientifiques"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Réponse courte : 151 tests du produit ne prouvent pas une supériorité scientifique. Le pilote a réussi ; les comparaisons A/B/C/D/E sont descriptives et gardent leurs blocages."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Je maîtrise ce point quand je peux : Présenter les nombres vérifiés avec leur périmètre et les validations restantes."
+        }
+      ]
+    },
+    {
+      "title": "Une progression de révision en quatre séances",
+      "blocks": [
+        {
+          "kind": "bullets",
+          "items": [
+            "Séance 1 : lire les deux premiers chapitres du rapport, expliquer legacy, migration et régression, puis refaire l’exemple de division.",
+            "Séance 2 : dessiner les quatre agents, la baseline et l’approbation ; expliquer Tree-sitter, Fissix et LangGraph.",
+            "Séance 3 : parcourir l’interface, lancer les tests du produit et lire un scénario de feedback dans test_workflow.py.",
+            "Séance 4 : présenter le projet en trois minutes sans notes, puis faire répondre l’autre membre aux questions de preuve, sécurité et limites."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "À chaque séance, commencer par redire ce qui est déjà compris avant de lire. Lorsqu’un terme reste flou, revenir au glossaire et chercher un exemple dans la fixture. Apprendre les phrases d’une diapositive sans pouvoir expliquer leur lien ne suffit pas pour répondre aux questions."
+        }
+      ]
+    },
+    {
+      "title": "Un discours de départ à reformuler",
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "text": "LegacyPilot AI aide à migrer Python 2 vers Python 3 en conservant les comportements couverts par les tests. Quatre agents analysent, planifient, transforment et vérifient. LangGraph organise leurs échanges, la mémoire garde les erreurs et Git permet le rollback. Une migration réelle de semantics a détecté deux erreurs de division, puis Groq les a corrigées et les trois tests ont repassé. Sans Docker, nous exécutons uniquement des fixtures auditées. Ce mode local n’est pas une isolation de sécurité, et nos petites expériences ne prouvent pas une supériorité générale."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Réécrire ce discours en utilisant son propre exemple. Pouvoir montrer un fichier, une tâche, un test et un verdict vaut davantage qu’une récitation de la liste des technologies."
+        }
+      ]
+    },
+    {
+      "title": "Les affirmations à garder exactes devant le jury",
+      "blocks": [
+        {
+          "kind": "table",
+          "headers": [
+            "Sujet",
+            "Formulation exacte"
+          ],
+          "rows": [
+            [
+              "Modèle",
+              "Nous utilisons un LLM existant ; nous ne l’avons pas entraîné."
+            ],
+            [
+              "Rôles",
+              "Quatre rôles spécialisés peuvent utiliser le même modèle et suivre le graphe séquentiellement."
+            ],
+            [
+              "Tests",
+              "La suite du produit passe ; certains scénarios utilisent des doublures contrôlées."
+            ],
+            [
+              "Couverture",
+              "88,54 % des lignes du périmètre mesuré, hors workers ; pas un taux de réussite de migrations."
+            ],
+            [
+              "Groq",
+              "Analyse et planification réellement exécutées ; deux tâches attendent une approbation."
+            ],
+            [
+              "Non-régression",
+              "Pilote semantics : 3 tests avant, 2 échecs détectés, 3 tests après correction, sans Docker."
+            ],
+            [
+              "Recherche",
+              "25 essais réels A/B/C/D/E sur cinq fixtures, avec succès, échecs et blocages conservés. Une seule répétition : aucune supériorité statistique démontrée."
+            ],
+            [
+              "Périmètre",
+              "Python est implémenté ; les autres langages sont des extensions envisagées."
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

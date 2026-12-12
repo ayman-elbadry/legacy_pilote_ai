@@ -1,0 +1,18 @@
+{
+  "approval_events.json": "b4a5b23bbbe3da57d7a73f4065bf8f4c46b5d822445e5c2daa7a3cdbcb7a35a4",
+  "approved_plan.json": "844d441ba5bda50a868769c089e46b95ed9cc4e5f3c8c161fb12c42e685e28c8",
+  "baseline.json": "45cbe8b4938facb22a0bf5ee7057ddaf98200558c1606b9587b181d7ca9bce51",
+  "code_after/semantics.py": "7efb4586b4dd0781ecaadbf5dfc76be8f3d3eebe1ddcf1bfcaeb9310be82d071",
+  "code_before/semantics.py": "0eca4b57ca3de4a8df0b46dbfaab55b1c0ff68c90bc7f0276cb24476e35799a4",
+  "code_before/test_semantics.py": "c91e861416260ff31aab8cb711783b7cd7f6200952bba13558cc145e513ed66e",
+  "final_tests.json": "3b7b67b6e0c37eccce4c1acf2446a33bbd1b5b1c93cef207c6ad1f36978e7c85",
+  "first_patch.diff": "95e6a3cca6f8255e87296af8ec3a37694a2eefb25eb0d85aa7eeff3984eccc41",
+  "first_patch.json": "936a58bc6a1bd24a4084957891e2a1857eb9b66dbea49d3f0d02505c55a19cc5",
+  "four_agent_traces.json": "ae949f542c9a5649c1068985500b76da17f8cbbfd28647169e647b0df53884c0",
+  "full_report.json": "a2b5bc4fa92c64c585c10e87a38f5c950423eb7a13d38df4deb878a679ec897f",
+  "git.diff": "9260db1de5af3f28663cbdc3e39d6fc3d9e138befe1e641e824f41e2a175fce2",
+  "groq_correction.json": "d8f4905eab95f14f241ef9e60b96ad2d78a0754c824d867d47bc20a083c42a12",
+  "README.md": "e8ad50a2f720fb49d772ac7a447e9274c95dd949297b5363103cefcb0095a010",
+  "two_regressions.json": "d412364966b5c2c7e0c6e36b8d398f362dca914ceffab90992aca258239a60ab",
+  "verifier_feedback.json": "5bef4057f0ece528bef8d8a42c43b7f6a6c57d8b6de5bfbe48f45dc291536523"
+}

@@ -1,0 +1,27 @@
+﻿{
+    "date":  "2026-12-11",
+    "clean_folder":  "runtime/clean-install-audit",
+    "original_dependencies_copied":  false,
+    "pip_install":  "passed",
+    "exact_constraints":  "passed",
+    "npm_ci":  "passed",
+    "production_build":  "passed",
+    "api_status":  "ok",
+    "llm_configured":  false,
+    "real_python_versions":  [
+                                 [
+                                     2,
+                                     7,
+                                     18
+                                 ],
+                                 [
+                                     3,
+                                     14,
+                                     0
+                                 ]
+                             ],
+    "fixture_import":  "passed",
+    "persistence_after_real_stop_restart":  true,
+    "stop_start_script":  "passed",
+    "limitations":  "Same Windows machine and existing system Python/Git/Node/Python2; not a second physical computer; Groq secret intentionally absent"
+}

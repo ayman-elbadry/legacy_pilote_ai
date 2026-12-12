@@ -1,0 +1,52 @@
+[
+  {
+    "id": 2994,
+    "agent": "developer-review",
+    "kind": "plan_review",
+    "payload": {
+      "authorization": "Explicit user mission: approved-fixture developer-reviewed experiment; no external execution",
+      "plan": [
+        {
+          "id": "T1",
+          "description": "Fix division semantics (line 3: / → //) and unicode→str (line 7) in semantics.py to preserve Python 2 floor-division contract and remove removed builtin.",
+          "files": [
+            "semantics.py"
+          ],
+          "priority": 1,
+          "dependencies": [],
+          "risk": "high",
+          "transformation": "Replace 'total / people' with 'total // people' on line 3 to preserve floor-division semantics. Replace 'unicode(value)' with 'str(value)' on line 7 to use Python 3 builtin.",
+          "acceptance": [
+            "test_semantics.SemanticTests.test_integer_division passes (5//2 == 2)",
+            "test_semantics.SemanticTests.test_negative_division passes (-5//2 == -3)",
+            "test_semantics.SemanticTests.test_label passes (str conversion works)",
+            "No syntax errors in semantics.py under Python 3",
+            "Full test suite (3 tests) passes with zero failures"
+          ],
+          "tests": [
+            "test_semantics.SemanticTests.test_integer_division",
+            "test_semantics.SemanticTests.test_negative_division",
+            "test_semantics.SemanticTests.test_label"
+          ],
+          "human_review": true,
+          "status": "pending",
+          "attempts": 0
+        }
+      ],
+      "approved": true,
+      "risk_acknowledgment": "Integer-division contract in audited fixture tests"
+    },
+    "created_at": "2026-12-11T03:36:46.364482"
+  },
+  {
+    "id": 2995,
+    "agent": "user",
+    "kind": "approve",
+    "payload": {
+      "approved": true,
+      "excluded_tasks": [],
+      "acknowledge_risks": true
+    },
+    "created_at": "2026-12-11T03:36:46.497055"
+  }
+]

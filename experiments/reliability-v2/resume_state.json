@@ -1,0 +1,14 @@
+{
+  "status": "quota_wait",
+  "last_completed": "29ca800d-876e-4b8b-870a-f84dbe357ce7",
+  "pending_count": 31,
+  "resume_command": ".\\.venv\\Scripts\\python.exe scripts/resume_frozen_campaign.py --approve-reviewed-plans",
+  "last_error": {
+    "type": "ProviderError",
+    "message": "LLM quota/rate limit reached (TPD); resume later",
+    "retry_after": 30.0,
+    "http_status": 429,
+    "provider_kind": "quota"
+  },
+  "next_check_not_before": "2026-12-11T03:39:52.713290+00:00"
+}

@@ -1,0 +1,686 @@
+{
+  "migration_id": "26a45a81-ff82-4f66-825d-b81614def31e",
+  "status": "completed",
+  "analysis": null,
+  "plan": [
+    {
+      "id": "single-llm",
+      "description": "Single LLM migration baseline",
+      "files": [
+        "semantics.py"
+      ],
+      "priority": 1,
+      "risk": "high",
+      "human_review": true,
+      "dependencies": [],
+      "acceptance": [
+        "Same baseline tests pass"
+      ],
+      "status": "passed",
+      "attempts": 1
+    }
+  ],
+  "baseline": {
+    "verdict": "PASSED",
+    "reason": "Actual unittest execution of an audited trusted fixture",
+    "exit_code": 0,
+    "stdout": "LEGACYPILOT_RESULT={\"failures\": 0, \"skipped\": 0, \"errors\": 0, \"tests_run\": 3, \"test_ids\": [\"test_semantics.SemanticTests.test_integer_division\", \"test_semantics.SemanticTests.test_label\", \"test_semantics.SemanticTests.test_negative_division\"]}\n",
+    "stderr": "test_integer_division (test_semantics.SemanticTests) ... ok\ntest_label (test_semantics.SemanticTests) ... ok\ntest_negative_division (test_semantics.SemanticTests) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+    "tests_run": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration": 0.1859204999927897,
+    "coverage": null,
+    "test_ids": [
+      "test_semantics.SemanticTests.test_integer_division",
+      "test_semantics.SemanticTests.test_label",
+      "test_semantics.SemanticTests.test_negative_division"
+    ],
+    "runner": "local",
+    "python_version": "2.7.18",
+    "trust_status": "developer_approved",
+    "security_limitations": [
+      "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+      "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+      "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+    ],
+    "evidence": {
+      "fixture_id": "semantics",
+      "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+      "status": "developer_approved",
+      "files": [
+        "semantics.py",
+        "test_semantics.py"
+      ]
+    }
+  },
+  "tests": [
+    {
+      "verdict": "PASSED",
+      "reason": "Actual unittest execution of an audited trusted fixture",
+      "exit_code": 0,
+      "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 3, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"test_ids\": [\"test_semantics.SemanticTests.test_integer_division\", \"test_semantics.SemanticTests.test_label\", \"test_semantics.SemanticTests.test_negative_division\"]}\n",
+      "stderr": "test_integer_division (test_semantics.SemanticTests.test_integer_division) ... ok\ntest_label (test_semantics.SemanticTests.test_label) ... ok\ntest_negative_division (test_semantics.SemanticTests.test_negative_division) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+      "tests_run": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration": 0.2219626000005519,
+      "coverage": null,
+      "test_ids": [
+        "test_semantics.SemanticTests.test_integer_division",
+        "test_semantics.SemanticTests.test_label",
+        "test_semantics.SemanticTests.test_negative_division"
+      ],
+      "runner": "local",
+      "python_version": "3.14.0",
+      "trust_status": "developer_approved",
+      "security_limitations": [
+        "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+        "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+        "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+      ],
+      "evidence": {
+        "fixture_id": "semantics",
+        "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+        "status": "developer_approved",
+        "files": [
+          "semantics.py",
+          "test_semantics.py"
+        ]
+      }
+    }
+  ],
+  "changes": [
+    {
+      "task": "single-llm",
+      "attempt": 1,
+      "agent": "code_transformer",
+      "file": "semantics.py",
+      "old": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return unicode(value)\n",
+      "new": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total // people\n\n\ndef label(value):\n    return str(value)\n",
+      "diff": "--- a/semantics.py\n+++ b/semantics.py\n@@ -1,7 +1,7 @@\n def split_bill(total, people):\n     # Business contract: integer currency units, round down as in Python 2.\n-    return total / people\n+    return total // people\n \n \n def label(value):\n-    return unicode(value)\n+    return str(value)\n",
+      "sha256": "ff1807e2eb39b8e82a74ece4411771692b31338e8ec6fc2bef174a3c61b3d549"
+    }
+  ],
+  "decisions": [],
+  "final": {
+    "verdict": "PASSED",
+    "reason": "Same existing tests pass; equivalence beyond this coverage remains unproven",
+    "global_tests": {
+      "verdict": "PASSED",
+      "reason": "Actual unittest execution of an audited trusted fixture",
+      "exit_code": 0,
+      "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 3, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"test_ids\": [\"test_semantics.SemanticTests.test_integer_division\", \"test_semantics.SemanticTests.test_label\", \"test_semantics.SemanticTests.test_negative_division\"]}\n",
+      "stderr": "test_integer_division (test_semantics.SemanticTests.test_integer_division) ... ok\ntest_label (test_semantics.SemanticTests.test_label) ... ok\ntest_negative_division (test_semantics.SemanticTests.test_negative_division) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+      "tests_run": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration": 0.2518523000035202,
+      "coverage": null,
+      "test_ids": [
+        "test_semantics.SemanticTests.test_integer_division",
+        "test_semantics.SemanticTests.test_label",
+        "test_semantics.SemanticTests.test_negative_division"
+      ],
+      "runner": "local",
+      "python_version": "3.14.0",
+      "trust_status": "developer_approved",
+      "security_limitations": [
+        "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+        "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+        "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+      ],
+      "evidence": {
+        "fixture_id": "semantics",
+        "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+        "status": "developer_approved",
+        "files": [
+          "semantics.py",
+          "test_semantics.py"
+        ]
+      }
+    },
+    "partial": false,
+    "limitations": [
+      "Passing tests are not proof of complete functional equivalence",
+      "Only unittest discovery is currently supported by the execution runners",
+      "Project dependencies are not installed automatically",
+      "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+      "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+      "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+    ],
+    "runner": {
+      "name": "local",
+      "available": true,
+      "isolated": false,
+      "trusted_fixtures_only": true,
+      "interpreters": {
+        "2.7": {
+          "path": "%USERPROFILE%\\AppData\\Local\\LegacyPilot Python27\\python.exe",
+          "version": [
+            2,
+            7,
+            18
+          ],
+          "available": true
+        },
+        "3": {
+          "version": [
+            3,
+            14,
+            0
+          ],
+          "path": "%PROJECT_ROOT%\\.venv\\Scripts\\python.exe",
+          "available": true
+        }
+      },
+      "project_authorized": true,
+      "security_limitations": [
+        "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+        "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+        "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+      ]
+    },
+    "diff": "diff --git a/semantics.py b/semantics.py\nindex 743d7e7..cc18b5b 100644\n--- a/semantics.py\n+++ b/semantics.py\n@@ -1,7 +1,7 @@\n def split_bill(total, people):\n     # Business contract: integer currency units, round down as in Python 2.\n-    return total / people\n+    return total // people\n \n \n def label(value):\n-    return unicode(value)\n+    return str(value)"
+  },
+  "tokens": 661,
+  "execution_time": 25.732881100004306,
+  "runner": {
+    "name": "local",
+    "available": true,
+    "isolated": false,
+    "trusted_fixtures_only": true,
+    "interpreters": {
+      "2.7": {
+        "path": "%USERPROFILE%\\AppData\\Local\\LegacyPilot Python27\\python.exe",
+        "version": [
+          2,
+          7,
+          18
+        ],
+        "available": true
+      },
+      "3": {
+        "version": [
+          3,
+          14,
+          0
+        ],
+        "path": "%PROJECT_ROOT%\\.venv\\Scripts\\python.exe",
+        "available": true
+      }
+    },
+    "project_authorized": true,
+    "security_limitations": [
+      "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+      "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+      "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+    ]
+  },
+  "fixture_authorization": {
+    "fixture_id": "semantics",
+    "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+    "status": "developer_approved",
+    "files": [
+      "semantics.py",
+      "test_semantics.py"
+    ],
+    "origin_path": "%PROJECT_ROOT%\\runtime\\projects\\3e2d94d8-3587-4722-9b13-954fde0a84cc",
+    "workspace_path": "%PROJECT_ROOT%\\runtime\\workspaces\\0400cd24-246d-4bfc-a605-1cd6d86c7069",
+    "source": "trusted-fixture:semantics"
+  },
+  "errors": [],
+  "configuration": "A",
+  "fixture": "semantics",
+  "model": "qwen/qwen3.8-27b",
+  "provider": "groq",
+  "measured_at": "2026-12-11T00:17:41.689138+00:00",
+  "created_at": "2026-12-11T00:17:15.314079+00:00",
+  "elapsed_from_creation_seconds": 26.375059,
+  "wall_seconds": 28.027180899996893,
+  "protocol": {
+    "temperature": 0.0,
+    "max_tokens": 30000,
+    "max_attempts": 3,
+    "max_output_tokens": 2048,
+    "max_run_seconds": 600,
+    "rate_limit_retries": 3,
+    "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+    "response_mode": "json",
+    "reasoning_effort": "none",
+    "structured_retries": 1,
+    "transport_retries": 1,
+    "risk_detector": "shared-tokenizer-v2"
+  },
+  "events": [
+    {
+      "id": 1606,
+      "agent": "user",
+      "kind": "start",
+      "payload": {},
+      "created_at": "2026-12-11T00:17:15.422450"
+    },
+    {
+      "id": 1607,
+      "agent": "preflight",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T00:17:15.561018"
+    },
+    {
+      "id": 1608,
+      "agent": "preflight",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T00:17:15.689050"
+    },
+    {
+      "id": 1609,
+      "agent": "single_prepare",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T00:17:15.765547"
+    },
+    {
+      "id": 1610,
+      "agent": "single_prepare",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T00:17:15.890613"
+    },
+    {
+      "id": 1611,
+      "agent": "baseline",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T00:17:15.960589"
+    },
+    {
+      "id": 1612,
+      "agent": "regression_verifier",
+      "kind": "baseline",
+      "payload": {
+        "verdict": "PASSED",
+        "reason": "Actual unittest execution of an audited trusted fixture",
+        "exit_code": 0,
+        "stdout": "LEGACYPILOT_RESULT={\"failures\": 0, \"skipped\": 0, \"errors\": 0, \"tests_run\": 3, \"test_ids\": [\"test_semantics.SemanticTests.test_integer_division\", \"test_semantics.SemanticTests.test_label\", \"test_semantics.SemanticTests.test_negative_division\"]}\n",
+        "stderr": "test_integer_division (test_semantics.SemanticTests) ... ok\ntest_label (test_semantics.SemanticTests) ... ok\ntest_negative_division (test_semantics.SemanticTests) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+        "tests_run": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duration": 0.1859204999927897,
+        "coverage": null,
+        "test_ids": [
+          "test_semantics.SemanticTests.test_integer_division",
+          "test_semantics.SemanticTests.test_label",
+          "test_semantics.SemanticTests.test_negative_division"
+        ],
+        "runner": "local",
+        "python_version": "2.7.18",
+        "trust_status": "developer_approved",
+        "security_limitations": [
+          "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+          "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+          "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+        ],
+        "evidence": {
+          "fixture_id": "semantics",
+          "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+          "status": "developer_approved",
+          "files": [
+            "semantics.py",
+            "test_semantics.py"
+          ]
+        }
+      },
+      "created_at": "2026-12-11T00:17:16.203116"
+    },
+    {
+      "id": 1613,
+      "agent": "baseline",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T00:17:16.289011"
+    },
+    {
+      "id": 1614,
+      "agent": "approval",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T00:17:16.339024"
+    },
+    {
+      "id": 1615,
+      "agent": "developer-review",
+      "kind": "plan_review",
+      "payload": {
+        "authorization": "Explicit user mission: approved-fixture developer-reviewed experiment; no external execution",
+        "plan": [
+          {
+            "id": "single-llm",
+            "description": "Single LLM migration baseline",
+            "files": [
+              "semantics.py"
+            ],
+            "priority": 1,
+            "risk": "high",
+            "human_review": true,
+            "dependencies": [],
+            "acceptance": [
+              "Same baseline tests pass"
+            ],
+            "status": "pending",
+            "attempts": 0
+          }
+        ],
+        "approved": true,
+        "risk_acknowledgment": "Integer-division contract in audited fixture tests"
+      },
+      "created_at": "2026-12-11T00:17:16.638563"
+    },
+    {
+      "id": 1616,
+      "agent": "user",
+      "kind": "approve",
+      "payload": {
+        "approved": true,
+        "excluded_tasks": [],
+        "acknowledge_risks": true
+      },
+      "created_at": "2026-12-11T00:17:16.756147"
+    },
+    {
+      "id": 1617,
+      "agent": "approval",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T00:17:16.887976"
+    },
+    {
+      "id": 1618,
+      "agent": "approval",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T00:17:17.090818"
+    },
+    {
+      "id": 1619,
+      "agent": "select",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T00:17:17.137699"
+    },
+    {
+      "id": 1620,
+      "agent": "select",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T00:17:17.239177"
+    },
+    {
+      "id": 1621,
+      "agent": "checkpoint",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T00:17:17.309086"
+    },
+    {
+      "id": 1622,
+      "agent": "checkpoint",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T00:17:17.725972"
+    },
+    {
+      "id": 1623,
+      "agent": "transform",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T00:17:17.767978"
+    },
+    {
+      "id": 1624,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "semantics.py"
+        },
+        "result": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return unicode(value)\n",
+        "duration": 0.0009616000024834648,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T00:17:17.804829"
+    },
+    {
+      "id": 1625,
+      "agent": "provider",
+      "kind": "request",
+      "payload": {
+        "status": 429,
+        "provider_code": "rate_limit_exceeded",
+        "tokens": 0,
+        "tokens_known": false,
+        "duration": 0.19901120000577066,
+        "mode": "json"
+      },
+      "created_at": "2026-12-11T00:17:18.093895"
+    },
+    {
+      "id": 1626,
+      "agent": "provider",
+      "kind": "retry",
+      "payload": {
+        "kind": "quota",
+        "quota_category": "TPM",
+        "delay_seconds": 9.0
+      },
+      "created_at": "2026-12-11T00:17:18.134605"
+    },
+    {
+      "id": 1627,
+      "agent": "provider",
+      "kind": "request",
+      "payload": {
+        "status": 429,
+        "provider_code": "rate_limit_exceeded",
+        "tokens": 0,
+        "tokens_known": false,
+        "duration": 0.20647720000124536,
+        "mode": "json"
+      },
+      "created_at": "2026-12-11T00:17:27.371050"
+    },
+    {
+      "id": 1628,
+      "agent": "provider",
+      "kind": "retry",
+      "payload": {
+        "kind": "quota",
+        "quota_category": "TPM",
+        "delay_seconds": 7.0
+      },
+      "created_at": "2026-12-11T00:17:27.405912"
+    },
+    {
+      "id": 1629,
+      "agent": "provider",
+      "kind": "request",
+      "payload": {
+        "status": 429,
+        "provider_code": "rate_limit_exceeded",
+        "tokens": 0,
+        "tokens_known": false,
+        "duration": 0.1690500999975484,
+        "mode": "json"
+      },
+      "created_at": "2026-12-11T00:17:34.603721"
+    },
+    {
+      "id": 1630,
+      "agent": "provider",
+      "kind": "retry",
+      "payload": {
+        "kind": "quota",
+        "quota_category": "TPM",
+        "delay_seconds": 4.0
+      },
+      "created_at": "2026-12-11T00:17:34.730512"
+    },
+    {
+      "id": 1631,
+      "agent": "provider",
+      "kind": "request",
+      "payload": {
+        "status": 200,
+        "provider_code": null,
+        "tokens": 661,
+        "tokens_known": true,
+        "duration": 0.893896900000982,
+        "mode": "json"
+      },
+      "created_at": "2026-12-11T00:17:39.653151"
+    },
+    {
+      "id": 1632,
+      "agent": "code_transformer",
+      "kind": "llm",
+      "payload": {
+        "tokens": 661,
+        "total_tokens": 661,
+        "model": "qwen/qwen3.8-27b"
+      },
+      "created_at": "2026-12-11T00:17:39.713130"
+    },
+    {
+      "id": 1633,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "apply_patch",
+        "arguments": {
+          "proposal": {
+            "summary": "Fix Python 2-only syntax in semantics.py: replace integer division with floor division and unicode() with str() for Python 3 compatibility.",
+            "edits": [
+              {
+                "file": "semantics.py",
+                "old": "    return total / people",
+                "new": "    return total // people"
+              },
+              {
+                "file": "semantics.py",
+                "old": "    return unicode(value)",
+                "new": "    return str(value)"
+              }
+            ]
+          },
+          "allowed_files": [
+            "semantics.py"
+          ]
+        },
+        "result": [
+          {
+            "file": "semantics.py",
+            "old": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return unicode(value)\n",
+            "new": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total // people\n\n\ndef label(value):\n    return str(value)\n",
+            "diff": "--- a/semantics.py\n+++ b/semantics.py\n@@ -1,7 +1,7 @@\n def split_bill(total, people):\n     # Business contract: integer currency units, round down as in Python 2.\n-    return total / people\n+    return total // people\n \n \n def label(value):\n-    return unicode(value)\n+    return str(value)\n",
+            "sha256": "ff1807e2eb39b8e82a74ece4411771692b31338e8ec6fc2bef174a3c61b3d549"
+          }
+        ],
+        "duration": 0.0059711000067181885,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T00:17:39.758233"
+    },
+    {
+      "id": 1634,
+      "agent": "code_transformer",
+      "kind": "decision",
+      "payload": {
+        "summary": "Fix Python 2-only syntax in semantics.py: replace integer division with floor division and unicode() with str() for Python 3 compatibility.",
+        "files": [
+          "semantics.py"
+        ]
+      },
+      "created_at": "2026-12-11T00:17:39.801434"
+    },
+    {
+      "id": 1635,
+      "agent": "transform",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T00:17:39.890435"
+    },
+    {
+      "id": 1636,
+      "agent": "verify",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T00:17:39.932186"
+    },
+    {
+      "id": 1637,
+      "agent": "verify",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T00:17:40.251287"
+    },
+    {
+      "id": 1638,
+      "agent": "accept",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T00:17:40.295034"
+    },
+    {
+      "id": 1639,
+      "agent": "code_transformer",
+      "kind": "checkpoint",
+      "payload": {
+        "commit": "f7dfed1bcc401496749a54b1628f25ddba0aaa42",
+        "task": "single-llm"
+      },
+      "created_at": "2026-12-11T00:17:40.824600"
+    },
+    {
+      "id": 1640,
+      "agent": "accept",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T00:17:40.894080"
+    },
+    {
+      "id": 1641,
+      "agent": "select",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T00:17:40.938333"
+    },
+    {
+      "id": 1642,
+      "agent": "select",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T00:17:41.021822"
+    },
+    {
+      "id": 1643,
+      "agent": "finalize",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T00:17:41.079452"
+    },
+    {
+      "id": 1644,
+      "agent": "finalize",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T00:17:41.463295"
+    }
+  ]
+}

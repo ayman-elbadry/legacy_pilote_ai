@@ -1,0 +1,60 @@
+// Actual browser recording of saved evidence; no model/test result is injected.
+const {chromium}=require('playwright');
+const fs=require('node:fs');
+const path=require('node:path');
+const root=path.resolve(__dirname,'../..');
+(async()=>{
+ const manifest=JSON.parse(fs.readFileSync(path.join(root,'reports/defense-evidence.json'),'utf8'));
+ const product=process.env.LEGACYPILOT_PROOF_LABEL==='semantics_product_audited';
+ const proof=manifest.find(x=>x.label===(product?'semantics_product_audited':'semantics_reproduced'));
+ const output=path.join(root,'deliverables/defense',product?'production-audit':'');fs.mkdirSync(output,{recursive:true});
+ const browser=await chromium.launch({headless:true});
+ const context=await browser.newContext({viewport:{width:1440,height:1000},recordVideo:{dir:path.join(root,'runtime/defense-video'),size:{width:1440,height:1000}}});
+ const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const base='http://127.0.0.1:5173/migrations/'+proof.migration_id+'/';
+ const scenes=[];
+ const hold=async(label,seconds=2)=>{scenes.push({label,video_elapsed_seconds:(Date.now()-started)/1000});await page.waitForTimeout(seconds*1000);};
+ const started=Date.now();
+ try{
+  await page.goto('http://127.0.0.1:5173/new');
+  await page.getByRole('button',{name:'Fixture approuvée'}).click();
+  await page.getByLabel('Fixture de confiance').selectOption('semantics');
+  await page.getByText('2.7.18',{exact:true}).waitFor();
+  await hold('Fixture approuvée, interpréteurs et limites locales');
+  await page.screenshot({path:path.join(output,'runner-reel.png'),fullPage:true});
+  await page.goto(base+'analysis');await page.getByRole('heading',{name:'Inventaire du projet'}).waitFor();
+  await hold('Analyse réellement enregistrée et risques de division');
+  await page.screenshot({path:path.join(output,'analyse-reelle.png'),fullPage:true});
+  await page.goto(base+'plan');await page.getByRole('heading',{name:'Un plan incrémental, sous votre contrôle'}).waitFor();
+  await hold('Plan exécuté, périmètre et risque approuvé');
+  await page.screenshot({path:path.join(output,'plan-reel.png'),fullPage:true});
+  await page.goto(base+'tests');await page.getByRole('heading',{name:'Preuves de non-régression'}).waitFor();
+  const cards=page.locator('.test-card');if(await cards.count()!==4)throw new Error('Expected baseline, two attempts and global evidence');
+  await hold('Baseline Python 2 et trois tests réussis');
+  await cards.nth(1).scrollIntoViewIfNeeded();
+  await cards.nth(1).getByText('Sorties et erreurs du lanceur de tests',{exact:true}).click();
+  const trace=await cards.nth(1).innerText();if(!trace.includes('2.5 != 2')||!trace.includes('-2.5 != -3'))throw new Error('Missing real positive and negative regressions');
+  await hold('Deux régressions réelles : division positive et négative',4);
+  await page.screenshot({path:path.join(output,'regressions-reelles.png'),fullPage:true});
+  await cards.nth(1).getByText('Sorties et erreurs du lanceur de tests',{exact:true}).click();
+  await cards.nth(2).scrollIntoViewIfNeeded();await hold('Trois tests réussis après correction Groq');
+  await page.screenshot({path:path.join(output,'tests-finaux-reels.png'),fullPage:true});
+  await page.goto(base+'diff');
+  const select=page.getByLabel('Fichier et tentative');await select.selectOption('0');
+  await page.waitForSelector('.monaco-diff-editor');await hold('Premier patch Fissix');
+  await select.selectOption('1');await hold('Correction minimale Groq : / devient //',3);
+  await page.screenshot({path:path.join(output,'correction-reelle.png'),fullPage:true});
+  await page.goto(base+'workspace');await page.waitForSelector('.react-flow');
+  await hold('Quatre agents et journal persistant',3);
+  await page.screenshot({path:path.join(output,'agents-reels.png'),fullPage:true});
+  await page.goto(base+'report');await page.getByRole('heading',{name:'Rapport de migration'}).waitFor();
+  await hold('Rapport final et portée des preuves');
+ }finally{
+  await context.close();
+  await page.video().saveAs(path.join(output,'demonstration-enregistree.webm'));
+  await browser.close();
+ }
+ if(errors.length)throw new Error(errors.join('\n'));
+ fs.writeFileSync(path.join(root,product?'reports/defense-recording-product.json':'reports/defense-recording.json'),JSON.stringify({migration_id:proof.migration_id,recording:path.relative(root,path.join(output,'demonstration-enregistree.webm')).replaceAll('\\','/'),kind:'Actual browser recording of an already completed real run; not a live model execution',duration_seconds:(Date.now()-started)/1000,scenes,browser_errors:errors},null,2));
+ console.log('Actual recorded demonstration saved with',scenes.length,'scenes.');
+})().catch(e=>{console.error(e);process.exit(1);});

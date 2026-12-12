@@ -1,0 +1,607 @@
+{
+  "migration_id": "d1148129-c2c4-40f4-9ac5-3a9a0f8f814d",
+  "status": "completed",
+  "analysis": null,
+  "plan": [
+    {
+      "id": "single-llm",
+      "description": "Single LLM migration baseline",
+      "files": [
+        "products.py"
+      ],
+      "priority": 1,
+      "risk": "high",
+      "human_review": true,
+      "dependencies": [],
+      "acceptance": [
+        "Same baseline tests pass"
+      ],
+      "status": "passed",
+      "attempts": 1
+    }
+  ],
+  "baseline": {
+    "verdict": "PASSED",
+    "reason": "Actual unittest execution of an audited trusted fixture",
+    "exit_code": 0,
+    "stdout": "LEGACYPILOT_RESULT={\"failures\": 0, \"skipped\": 0, \"errors\": 0, \"tests_run\": 2, \"test_ids\": [\"test_products.ProductTests.test_contains\", \"test_products.ProductTests.test_total\"]}\n",
+    "stderr": "test_contains (test_products.ProductTests) ... ok\ntest_total (test_products.ProductTests) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+    "tests_run": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration": 0.22180879999359604,
+    "coverage": null,
+    "test_ids": [
+      "test_products.ProductTests.test_contains",
+      "test_products.ProductTests.test_total"
+    ],
+    "runner": "local",
+    "python_version": "2.7.18",
+    "trust_status": "developer_approved",
+    "security_limitations": [
+      "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+      "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+      "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+    ],
+    "evidence": {
+      "fixture_id": "products",
+      "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+      "status": "developer_approved",
+      "files": [
+        "products.py",
+        "test_products.py"
+      ]
+    }
+  },
+  "tests": [
+    {
+      "verdict": "PASSED",
+      "reason": "Actual unittest execution of an audited trusted fixture",
+      "exit_code": 0,
+      "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 2, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"test_ids\": [\"test_products.ProductTests.test_contains\", \"test_products.ProductTests.test_total\"]}\n",
+      "stderr": "test_contains (test_products.ProductTests.test_contains) ... ok\ntest_total (test_products.ProductTests.test_total) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+      "tests_run": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration": 0.2516804999904707,
+      "coverage": null,
+      "test_ids": [
+        "test_products.ProductTests.test_contains",
+        "test_products.ProductTests.test_total"
+      ],
+      "runner": "local",
+      "python_version": "3.14.0",
+      "trust_status": "developer_approved",
+      "security_limitations": [
+        "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+        "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+        "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+      ],
+      "evidence": {
+        "fixture_id": "products",
+        "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+        "status": "developer_approved",
+        "files": [
+          "products.py",
+          "test_products.py"
+        ]
+      }
+    }
+  ],
+  "changes": [
+    {
+      "task": "single-llm",
+      "attempt": 1,
+      "agent": "code_transformer",
+      "file": "products.py",
+      "old": "def inventory_total(products):\n    return sum(price * count for name, (price, count) in products.iteritems())\n\n\ndef contains(products, key):\n    return products.has_key(key)\n",
+      "new": "def inventory_total(products):\n    return sum(price * count for name, (price, count) in products.items())\n\n\ndef contains(products, key):\n    return key in products\n",
+      "diff": "--- a/products.py\n+++ b/products.py\n@@ -1,6 +1,6 @@\n def inventory_total(products):\n-    return sum(price * count for name, (price, count) in products.iteritems())\n+    return sum(price * count for name, (price, count) in products.items())\n \n \n def contains(products, key):\n-    return products.has_key(key)\n+    return key in products\n",
+      "sha256": "6c77a1d2db57579e15f3a0a99184155c7fefea211e582f75031fa695fd671876"
+    }
+  ],
+  "decisions": [],
+  "final": {
+    "verdict": "PASSED",
+    "reason": "Same existing tests pass; equivalence beyond this coverage remains unproven",
+    "global_tests": {
+      "verdict": "PASSED",
+      "reason": "Actual unittest execution of an audited trusted fixture",
+      "exit_code": 0,
+      "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 2, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"test_ids\": [\"test_products.ProductTests.test_contains\", \"test_products.ProductTests.test_total\"]}\n",
+      "stderr": "test_contains (test_products.ProductTests.test_contains) ... ok\ntest_total (test_products.ProductTests.test_total) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+      "tests_run": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration": 0.23474220000207424,
+      "coverage": null,
+      "test_ids": [
+        "test_products.ProductTests.test_contains",
+        "test_products.ProductTests.test_total"
+      ],
+      "runner": "local",
+      "python_version": "3.14.0",
+      "trust_status": "developer_approved",
+      "security_limitations": [
+        "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+        "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+        "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+      ],
+      "evidence": {
+        "fixture_id": "products",
+        "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+        "status": "developer_approved",
+        "files": [
+          "products.py",
+          "test_products.py"
+        ]
+      }
+    },
+    "partial": false,
+    "limitations": [
+      "Passing tests are not proof of complete functional equivalence",
+      "Only unittest discovery is currently supported by the execution runners",
+      "Project dependencies are not installed automatically",
+      "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+      "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+      "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+    ],
+    "runner": {
+      "name": "local",
+      "available": true,
+      "isolated": false,
+      "trusted_fixtures_only": true,
+      "interpreters": {
+        "2.7": {
+          "path": "%USERPROFILE%\\AppData\\Local\\LegacyPilot Python27\\python.exe",
+          "version": [
+            2,
+            7,
+            18
+          ],
+          "available": true
+        },
+        "3": {
+          "version": [
+            3,
+            14,
+            0
+          ],
+          "path": "%PROJECT_ROOT%\\.venv\\Scripts\\python.exe",
+          "available": true
+        }
+      },
+      "project_authorized": true,
+      "security_limitations": [
+        "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+        "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+        "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+      ]
+    },
+    "diff": "diff --git a/products.py b/products.py\nindex 484a1d8..5c8e47d 100644\n--- a/products.py\n+++ b/products.py\n@@ -1,6 +1,6 @@\n def inventory_total(products):\n-    return sum(price * count for name, (price, count) in products.iteritems())\n+    return sum(price * count for name, (price, count) in products.items())\n \n \n def contains(products, key):\n-    return products.has_key(key)\n+    return key in products"
+  },
+  "tokens": 689,
+  "execution_time": 4.609192800009623,
+  "runner": {
+    "name": "local",
+    "available": true,
+    "isolated": false,
+    "trusted_fixtures_only": true,
+    "interpreters": {
+      "2.7": {
+        "path": "%USERPROFILE%\\AppData\\Local\\LegacyPilot Python27\\python.exe",
+        "version": [
+          2,
+          7,
+          18
+        ],
+        "available": true
+      },
+      "3": {
+        "version": [
+          3,
+          14,
+          0
+        ],
+        "path": "%PROJECT_ROOT%\\.venv\\Scripts\\python.exe",
+        "available": true
+      }
+    },
+    "project_authorized": true,
+    "security_limitations": [
+      "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+      "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+      "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+    ]
+  },
+  "fixture_authorization": {
+    "fixture_id": "products",
+    "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+    "status": "developer_approved",
+    "files": [
+      "products.py",
+      "test_products.py"
+    ],
+    "origin_path": "%PROJECT_ROOT%\\runtime\\projects\\dfd9bf0c-489c-4088-baf7-8094f370e81b",
+    "workspace_path": "%PROJECT_ROOT%\\runtime\\workspaces\\5dfc44e4-6c0b-4ea0-9229-a92f3966a92c",
+    "source": "trusted-fixture:products"
+  },
+  "errors": [],
+  "configuration": "A",
+  "fixture": "products",
+  "model": "qwen/qwen3.8-27b",
+  "provider": "groq",
+  "measured_at": "2026-12-11T01:41:16.267436+00:00",
+  "created_at": "2026-12-11T01:41:10.086358+00:00",
+  "elapsed_from_creation_seconds": 6.181078,
+  "wall_seconds": 7.221099500005948,
+  "protocol": {
+    "temperature": 0.0,
+    "max_tokens": 30000,
+    "max_attempts": 3,
+    "max_output_tokens": 2048,
+    "max_run_seconds": 600,
+    "rate_limit_retries": 3,
+    "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+    "response_mode": "json",
+    "reasoning_effort": "none",
+    "structured_retries": 1,
+    "transport_retries": 1,
+    "risk_detector": "shared-tokenizer-v2"
+  },
+  "events": [
+    {
+      "id": 2771,
+      "agent": "user",
+      "kind": "start",
+      "payload": {},
+      "created_at": "2026-12-11T01:41:10.256316"
+    },
+    {
+      "id": 2772,
+      "agent": "preflight",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T01:41:10.421474"
+    },
+    {
+      "id": 2773,
+      "agent": "preflight",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T01:41:10.706589"
+    },
+    {
+      "id": 2774,
+      "agent": "single_prepare",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T01:41:10.753155"
+    },
+    {
+      "id": 2775,
+      "agent": "single_prepare",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T01:41:10.883535"
+    },
+    {
+      "id": 2776,
+      "agent": "baseline",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T01:41:10.929323"
+    },
+    {
+      "id": 2777,
+      "agent": "regression_verifier",
+      "kind": "baseline",
+      "payload": {
+        "verdict": "PASSED",
+        "reason": "Actual unittest execution of an audited trusted fixture",
+        "exit_code": 0,
+        "stdout": "LEGACYPILOT_RESULT={\"failures\": 0, \"skipped\": 0, \"errors\": 0, \"tests_run\": 2, \"test_ids\": [\"test_products.ProductTests.test_contains\", \"test_products.ProductTests.test_total\"]}\n",
+        "stderr": "test_contains (test_products.ProductTests) ... ok\ntest_total (test_products.ProductTests) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+        "tests_run": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duration": 0.22180879999359604,
+        "coverage": null,
+        "test_ids": [
+          "test_products.ProductTests.test_contains",
+          "test_products.ProductTests.test_total"
+        ],
+        "runner": "local",
+        "python_version": "2.7.18",
+        "trust_status": "developer_approved",
+        "security_limitations": [
+          "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+          "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+          "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+        ],
+        "evidence": {
+          "fixture_id": "products",
+          "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+          "status": "developer_approved",
+          "files": [
+            "products.py",
+            "test_products.py"
+          ]
+        }
+      },
+      "created_at": "2026-12-11T01:41:11.194748"
+    },
+    {
+      "id": 2778,
+      "agent": "baseline",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T01:41:11.271936"
+    },
+    {
+      "id": 2779,
+      "agent": "approval",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T01:41:11.320897"
+    },
+    {
+      "id": 2780,
+      "agent": "developer-review",
+      "kind": "plan_review",
+      "payload": {
+        "authorization": "Explicit user mission: approved-fixture developer-reviewed experiment; no external execution",
+        "plan": [
+          {
+            "id": "single-llm",
+            "description": "Single LLM migration baseline",
+            "files": [
+              "products.py"
+            ],
+            "priority": 1,
+            "risk": "high",
+            "human_review": true,
+            "dependencies": [],
+            "acceptance": [
+              "Same baseline tests pass"
+            ],
+            "status": "pending",
+            "attempts": 0
+          }
+        ],
+        "approved": true,
+        "risk_acknowledgment": "Integer-division contract in audited fixture tests"
+      },
+      "created_at": "2026-12-11T01:41:11.607800"
+    },
+    {
+      "id": 2781,
+      "agent": "user",
+      "kind": "approve",
+      "payload": {
+        "approved": true,
+        "excluded_tasks": [],
+        "acknowledge_risks": true
+      },
+      "created_at": "2026-12-11T01:41:11.710516"
+    },
+    {
+      "id": 2782,
+      "agent": "approval",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T01:41:11.873779"
+    },
+    {
+      "id": 2783,
+      "agent": "approval",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T01:41:12.060838"
+    },
+    {
+      "id": 2784,
+      "agent": "select",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T01:41:12.102864"
+    },
+    {
+      "id": 2785,
+      "agent": "select",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T01:41:12.210549"
+    },
+    {
+      "id": 2786,
+      "agent": "checkpoint",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T01:41:12.264465"
+    },
+    {
+      "id": 2787,
+      "agent": "checkpoint",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T01:41:12.636845"
+    },
+    {
+      "id": 2788,
+      "agent": "transform",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T01:41:12.677498"
+    },
+    {
+      "id": 2789,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "products.py"
+        },
+        "result": "def inventory_total(products):\n    return sum(price * count for name, (price, count) in products.iteritems())\n\n\ndef contains(products, key):\n    return products.has_key(key)\n",
+        "duration": 0.001087199998437427,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T01:41:12.715833"
+    },
+    {
+      "id": 2790,
+      "agent": "provider",
+      "kind": "request",
+      "payload": {
+        "status": 200,
+        "provider_code": null,
+        "tokens": 689,
+        "tokens_known": true,
+        "duration": 0.5535072000056971,
+        "mode": "json"
+      },
+      "created_at": "2026-12-11T01:41:13.369329"
+    },
+    {
+      "id": 2791,
+      "agent": "code_transformer",
+      "kind": "llm",
+      "payload": {
+        "tokens": 689,
+        "total_tokens": 689,
+        "model": "qwen/qwen3.8-27b"
+      },
+      "created_at": "2026-12-11T01:41:13.409511"
+    },
+    {
+      "id": 2792,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "apply_patch",
+        "arguments": {
+          "proposal": {
+            "summary": "Migrate products.py from Python 2 dict APIs to Python 3: replace iteritems() with items() and has_key() with the 'in' operator.",
+            "edits": [
+              {
+                "file": "products.py",
+                "old": "    return sum(price * count for name, (price, count) in products.iteritems())",
+                "new": "    return sum(price * count for name, (price, count) in products.items())"
+              },
+              {
+                "file": "products.py",
+                "old": "    return products.has_key(key)",
+                "new": "    return key in products"
+              }
+            ]
+          },
+          "allowed_files": [
+            "products.py"
+          ]
+        },
+        "result": [
+          {
+            "file": "products.py",
+            "old": "def inventory_total(products):\n    return sum(price * count for name, (price, count) in products.iteritems())\n\n\ndef contains(products, key):\n    return products.has_key(key)\n",
+            "new": "def inventory_total(products):\n    return sum(price * count for name, (price, count) in products.items())\n\n\ndef contains(products, key):\n    return key in products\n",
+            "diff": "--- a/products.py\n+++ b/products.py\n@@ -1,6 +1,6 @@\n def inventory_total(products):\n-    return sum(price * count for name, (price, count) in products.iteritems())\n+    return sum(price * count for name, (price, count) in products.items())\n \n \n def contains(products, key):\n-    return products.has_key(key)\n+    return key in products\n",
+            "sha256": "6c77a1d2db57579e15f3a0a99184155c7fefea211e582f75031fa695fd671876"
+          }
+        ],
+        "duration": 0.006720699995639734,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T01:41:13.443102"
+    },
+    {
+      "id": 2793,
+      "agent": "code_transformer",
+      "kind": "decision",
+      "payload": {
+        "summary": "Migrate products.py from Python 2 dict APIs to Python 3: replace iteritems() with items() and has_key() with the 'in' operator.",
+        "files": [
+          "products.py"
+        ]
+      },
+      "created_at": "2026-12-11T01:41:13.486870"
+    },
+    {
+      "id": 2794,
+      "agent": "transform",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T01:41:13.565489"
+    },
+    {
+      "id": 2795,
+      "agent": "verify",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T01:41:13.615291"
+    },
+    {
+      "id": 2796,
+      "agent": "verify",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T01:41:13.946924"
+    },
+    {
+      "id": 2797,
+      "agent": "accept",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T01:41:13.996696"
+    },
+    {
+      "id": 2798,
+      "agent": "code_transformer",
+      "kind": "checkpoint",
+      "payload": {
+        "commit": "bbdbc68432e7d7667d0c11662855dce10dbb6923",
+        "task": "single-llm"
+      },
+      "created_at": "2026-12-11T01:41:14.451276"
+    },
+    {
+      "id": 2799,
+      "agent": "accept",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T01:41:14.539062"
+    },
+    {
+      "id": 2800,
+      "agent": "select",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T01:41:14.579575"
+    },
+    {
+      "id": 2801,
+      "agent": "select",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T01:41:14.666819"
+    },
+    {
+      "id": 2802,
+      "agent": "finalize",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T01:41:14.744387"
+    },
+    {
+      "id": 2803,
+      "agent": "finalize",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T01:41:15.103763"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+project,parser,python_files,legacy_issues,symbols,changed_files,python3_compilable_files,duration_seconds,tests_executed,tokens,status,errors
+calculator,tree-sitter,2,2,6,1,1,1.035404,0,0,STATIC_ONLY,
+calculator,ast-only,2,0,3,1,1,0.044611,0,0,STATIC_ONLY,
+files,tree-sitter,2,0,5,0,1,0.062384,0,0,STATIC_ONLY,
+files,ast-only,2,0,5,0,1,0.06559,0,0,STATIC_ONLY,
+imports,tree-sitter,2,3,5,1,1,0.042742,0,0,STATIC_ONLY,
+imports,ast-only,2,0,5,1,1,0.034456,0,0,STATIC_ONLY,
+products,tree-sitter,2,2,5,1,1,0.052442,0,0,STATIC_ONLY,
+products,ast-only,2,0,5,1,1,0.032458,0,0,STATIC_ONLY,
+semantics,tree-sitter,2,2,6,1,1,0.036985,0,0,STATIC_ONLY,
+semantics,ast-only,2,0,6,1,1,0.033623,0,0,STATIC_ONLY,

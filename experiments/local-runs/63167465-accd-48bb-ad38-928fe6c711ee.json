@@ -1,0 +1,1647 @@
+{
+  "migration_id": "63167465-accd-48bb-ad38-928fe6c711ee",
+  "status": "completed",
+  "analysis": {
+    "files": [
+      "products.py",
+      "test_products.py"
+    ],
+    "inventory": [
+      {
+        "file": "products.py",
+        "symbols": [
+          {
+            "name": "inventory_total",
+            "kind": "function_definition",
+            "line": 1,
+            "end_line": 2
+          },
+          {
+            "name": "contains",
+            "kind": "function_definition",
+            "line": 5,
+            "end_line": 6
+          }
+        ],
+        "imports": [],
+        "tree_sitter_errors": false,
+        "python3_syntax": true,
+        "complexity": [
+          {
+            "name": "inventory_total",
+            "complexity": 2,
+            "line": 1
+          },
+          {
+            "name": "contains",
+            "complexity": 1,
+            "line": 5
+          }
+        ],
+        "maintainability": 81.85633424453339,
+        "lines": 6,
+        "sha256": "69c42e9f9236f8843fd2f7d6beb1a845bce1599ce3e0ab626dec2d8c64c4dc20"
+      },
+      {
+        "file": "test_products.py",
+        "symbols": [
+          {
+            "name": "ProductTests",
+            "kind": "class_definition",
+            "line": 5,
+            "end_line": 10
+          },
+          {
+            "name": "test_total",
+            "kind": "function_definition",
+            "line": 6,
+            "end_line": 7
+          },
+          {
+            "name": "test_contains",
+            "kind": "function_definition",
+            "line": 9,
+            "end_line": 10
+          }
+        ],
+        "imports": [
+          {
+            "line": 1,
+            "text": "import unittest"
+          },
+          {
+            "line": 2,
+            "text": "from products import inventory_total, contains"
+          }
+        ],
+        "tree_sitter_errors": false,
+        "python3_syntax": true,
+        "complexity": [
+          {
+            "name": "ProductTests",
+            "complexity": 2,
+            "line": 5
+          },
+          {
+            "name": "test_total",
+            "complexity": 1,
+            "line": 6
+          },
+          {
+            "name": "test_contains",
+            "complexity": 1,
+            "line": 9
+          }
+        ],
+        "maintainability": 100.0,
+        "lines": 10,
+        "sha256": "5c03d2cca3da2f5b39dd66a81721b9cc17476ec758eb4fbae97b90f91b72d6a1"
+      }
+    ],
+    "issues": [
+      {
+        "line": 2,
+        "kind": "dictionary_api",
+        "evidence": "products.iteritems",
+        "risk": "high",
+        "message": "Semantic review required",
+        "file": "products.py"
+      },
+      {
+        "line": 6,
+        "kind": "dictionary_api",
+        "evidence": "products.has_key",
+        "risk": "high",
+        "message": "Semantic review required",
+        "file": "products.py"
+      }
+    ],
+    "dependency_graph": [
+      {
+        "source": "test_products.py",
+        "import": "import unittest"
+      },
+      {
+        "source": "test_products.py",
+        "import": "from products import inventory_total, contains"
+      }
+    ],
+    "dependencies": {},
+    "tests": [
+      "test_products.py"
+    ],
+    "skipped": [],
+    "risk": "high",
+    "metrics": {
+      "python_files": 2,
+      "lines": 16,
+      "legacy_issues": 2,
+      "test_files": 1
+    },
+    "missing_information": [
+      "Dependency compatibility needs human review",
+      "Runtime equivalence is not static proof"
+    ],
+    "parser": "tree-sitter-python + ast",
+    "recommendations": [
+      "Run the existing unittest suite (test_products.py) under Python 3 after applying T1 and T2 to confirm inventory_total returns 16 and contains returns True for the given fixtures.",
+      "No additional source files or dependencies are missing; the dependency graph is fully resolved (only stdlib unittest and local products module).",
+      "The two legacy API replacements are mechanical and low-risk; no human review is required unless the team policy mandates it for any Python 2→3 change."
+    ],
+    "summary": "Analyzed 2 Python files (16 lines). Found 2 high-risk Python 2 legacy issues in products.py: (1) products.iteritems() on line 2 — Python 2 dict method removed in Python 3, must become products.items(); (2) products.has_key(key) on line 6 — Python 2 dict method removed in Python 3, must become key in products. Both are straightforward mechanical replacements with no semantic change. test_products.py imports unittest and the two functions; its assertions (inventory_total == 16, contains truthy) are compatible with Python 3 dict behavior. Ruff reports only an import-sorting style issue (I001) in test_products.py, not a migration blocker. Bandit found no security issues. No missing evidence beyond the standard caveat that runtime equivalence requires an executable baseline."
+  },
+  "plan": [
+    {
+      "id": "T1",
+      "description": "Migrate products.py from Python 2 to Python 3 dictionary APIs: replace products.iteritems() with products.items() (line 2) and replace products.has_key(key) with key in products (line 6). Both changes are in the same file and must be applied together to avoid leaving a known regression between tasks. The full existing test suite (test_products.ProductTests.test_contains, test_products.ProductTests.test_total) must pass after this task.",
+      "files": [
+        "products.py"
+      ],
+      "priority": 1,
+      "dependencies": [],
+      "risk": "high",
+      "transformation": "python2_to_3",
+      "acceptance": [
+        "Python 3 syntax",
+        "No changed test assertions",
+        "Baseline comparison: 2 tests pass, 0 failures, 0 errors",
+        "iteritems replaced with items",
+        "has_key replaced with 'in' operator"
+      ],
+      "tests": [
+        "unittest discovery",
+        "test_products.ProductTests.test_contains",
+        "test_products.ProductTests.test_total"
+      ],
+      "human_review": true,
+      "status": "passed",
+      "attempts": 1
+    }
+  ],
+  "baseline": {
+    "verdict": "PASSED",
+    "reason": "Actual unittest execution of an audited trusted fixture",
+    "exit_code": 0,
+    "stdout": "LEGACYPILOT_RESULT={\"failures\": 0, \"skipped\": 0, \"errors\": 0, \"tests_run\": 2, \"test_ids\": [\"test_products.ProductTests.test_contains\", \"test_products.ProductTests.test_total\"]}\n",
+    "stderr": "test_contains (test_products.ProductTests) ... ok\ntest_total (test_products.ProductTests) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+    "tests_run": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration": 0.20230889999947976,
+    "coverage": null,
+    "test_ids": [
+      "test_products.ProductTests.test_contains",
+      "test_products.ProductTests.test_total"
+    ],
+    "runner": "local",
+    "python_version": "2.7.18",
+    "trust_status": "developer_approved",
+    "security_limitations": [
+      "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+      "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+      "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+    ],
+    "evidence": {
+      "fixture_id": "products",
+      "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+      "status": "developer_approved",
+      "files": [
+        "products.py",
+        "test_products.py"
+      ]
+    }
+  },
+  "tests": [
+    {
+      "task": "T1",
+      "attempt": 1,
+      "verdict": "PASSED",
+      "reason": "Actual unittest execution of an audited trusted fixture",
+      "exit_code": 0,
+      "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 2, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"test_ids\": [\"test_products.ProductTests.test_contains\", \"test_products.ProductTests.test_total\"]}\n",
+      "stderr": "test_contains (test_products.ProductTests.test_contains) ... ok\ntest_total (test_products.ProductTests.test_total) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+      "tests_run": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration": 0.20391409999865573,
+      "coverage": null,
+      "test_ids": [
+        "test_products.ProductTests.test_contains",
+        "test_products.ProductTests.test_total"
+      ],
+      "runner": "local",
+      "python_version": "3.14.0",
+      "trust_status": "developer_approved",
+      "security_limitations": [
+        "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+        "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+        "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+      ],
+      "evidence": {
+        "fixture_id": "products",
+        "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+        "status": "developer_approved",
+        "files": [
+          "products.py",
+          "test_products.py"
+        ]
+      }
+    }
+  ],
+  "changes": [
+    {
+      "task": "T1",
+      "attempt": 1,
+      "agent": "code_transformer",
+      "file": "products.py",
+      "old": "def inventory_total(products):\n    return sum(price * count for name, (price, count) in products.iteritems())\n\n\ndef contains(products, key):\n    return products.has_key(key)\n",
+      "new": "def inventory_total(products):\n    return sum(price * count for name, (price, count) in products.items())\n\n\ndef contains(products, key):\n    return key in products\n",
+      "diff": "--- a/products.py\n+++ b/products.py\n@@ -1,6 +1,6 @@\n def inventory_total(products):\n-    return sum(price * count for name, (price, count) in products.iteritems())\n+    return sum(price * count for name, (price, count) in products.items())\n \n \n def contains(products, key):\n-    return products.has_key(key)\n+    return key in products\n",
+      "sha256": "6c77a1d2db57579e15f3a0a99184155c7fefea211e582f75031fa695fd671876"
+    }
+  ],
+  "decisions": [
+    {
+      "agent": "legacy_analyst",
+      "summary": "Analyzed 2 Python files (16 lines). Found 2 high-risk Python 2 legacy issues in products.py: (1) products.iteritems() on line 2 — Python 2 dict method removed in Python 3, must become products.items(); (2) products.has_key(key) on line 6 — Python 2 dict method removed in Python 3, must become key in products. Both are straightforward mechanical replacements with no semantic change. test_products.py imports unittest and the two functions; its assertions (inventory_total == 16, contains truthy) are compatible with Python 3 dict behavior. Ruff reports only an import-sorting style issue (I001) in test_products.py, not a migration blocker. Bandit found no security issues. No missing evidence beyond the standard caveat that runtime equivalence requires an executable baseline.",
+      "tools": [],
+      "recommendations": [
+        "Run the existing unittest suite (test_products.py) under Python 3 after applying T1 and T2 to confirm inventory_total returns 16 and contains returns True for the given fixtures.",
+        "No additional source files or dependencies are missing; the dependency graph is fully resolved (only stdlib unittest and local products module).",
+        "The two legacy API replacements are mechanical and low-risk; no human review is required unless the team policy mandates it for any Python 2→3 change."
+      ],
+      "tasks": [
+        {
+          "id": "T1",
+          "description": "Replace products.iteritems() with products.items() in products.py line 2. Python 2 dict.iteritems() was removed in Python 3; .items() returns a view that supports the same unpacking used in the generator expression.",
+          "files": [
+            "products.py"
+          ],
+          "priority": 5,
+          "dependencies": [],
+          "risk": "low",
+          "transformation": "python2_to_3",
+          "acceptance": [
+            "Python 3 syntax",
+            "No changed test assertions",
+            "Baseline comparison"
+          ],
+          "tests": [
+            "unittest discovery"
+          ],
+          "human_review": false,
+          "status": "pending",
+          "attempts": 0
+        },
+        {
+          "id": "T2",
+          "description": "Replace products.has_key(key) with (key in products) in products.py line 6. Python 2 dict.has_key() was removed in Python 3; the 'in' operator is the idiomatic equivalent and preserves the boolean return.",
+          "files": [
+            "products.py"
+          ],
+          "priority": 5,
+          "dependencies": [],
+          "risk": "low",
+          "transformation": "python2_to_3",
+          "acceptance": [
+            "Python 3 syntax",
+            "No changed test assertions",
+            "Baseline comparison"
+          ],
+          "tests": [
+            "unittest discovery"
+          ],
+          "human_review": false,
+          "status": "pending",
+          "attempts": 0
+        },
+        {
+          "id": "T3",
+          "description": "Fix import ordering in test_products.py (ruff I001): sort 'from products import contains, inventory_total' alphabetically. Style-only change; no behavioral impact.",
+          "files": [
+            "test_products.py"
+          ],
+          "priority": 2,
+          "dependencies": [],
+          "risk": "low",
+          "transformation": "python2_to_3",
+          "acceptance": [
+            "Python 3 syntax",
+            "No changed test assertions",
+            "Baseline comparison"
+          ],
+          "tests": [
+            "unittest discovery"
+          ],
+          "human_review": false,
+          "status": "pending",
+          "attempts": 0
+        }
+      ],
+      "replan": false
+    },
+    {
+      "agent": "migration_planner",
+      "summary": "Baseline PASSED (2/2 tests, Python 2.7.18, developer-approved fixture). products.py has two high-risk dictionary API issues: iteritems (line 2) and has_key (line 6). Both are in the same file and are coupled edits, so they are grouped into ONE task. Both require human review due to semantic changes (iterator vs list, key-check semantics). No previous errors to avoid.",
+      "tools": [],
+      "recommendations": [
+        "Verify that products.items() returns a view in Python 3 (not a list) and that the consuming code does not rely on list-specific behavior (e.g., indexing, len() on the result).",
+        "Confirm that the has_key replacement (key in products) preserves the same truthiness semantics for all key types used in the codebase.",
+        "Run the full test suite under Python 3 after applying the changes to confirm no regressions."
+      ],
+      "tasks": [
+        {
+          "id": "T1",
+          "description": "Migrate products.py from Python 2 to Python 3 dictionary APIs: replace products.iteritems() with products.items() (line 2) and replace products.has_key(key) with key in products (line 6). Both changes are in the same file and must be applied together to avoid leaving a known regression between tasks. The full existing test suite (test_products.ProductTests.test_contains, test_products.ProductTests.test_total) must pass after this task.",
+          "files": [
+            "products.py"
+          ],
+          "priority": 1,
+          "dependencies": [],
+          "risk": "high",
+          "transformation": "python2_to_3",
+          "acceptance": [
+            "Python 3 syntax",
+            "No changed test assertions",
+            "Baseline comparison: 2 tests pass, 0 failures, 0 errors",
+            "iteritems replaced with items",
+            "has_key replaced with 'in' operator"
+          ],
+          "tests": [
+            "unittest discovery",
+            "test_products.ProductTests.test_contains",
+            "test_products.ProductTests.test_total"
+          ],
+          "human_review": true,
+          "status": "pending",
+          "attempts": 0
+        }
+      ],
+      "replan": false
+    }
+  ],
+  "final": {
+    "verdict": "PASSED",
+    "reason": "Same existing tests pass; equivalence beyond this coverage remains unproven",
+    "global_tests": {
+      "verdict": "PASSED",
+      "reason": "Actual unittest execution of an audited trusted fixture",
+      "exit_code": 0,
+      "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 2, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"test_ids\": [\"test_products.ProductTests.test_contains\", \"test_products.ProductTests.test_total\"]}\n",
+      "stderr": "test_contains (test_products.ProductTests.test_contains) ... ok\ntest_total (test_products.ProductTests.test_total) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+      "tests_run": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration": 0.22149169999465812,
+      "coverage": null,
+      "test_ids": [
+        "test_products.ProductTests.test_contains",
+        "test_products.ProductTests.test_total"
+      ],
+      "runner": "local",
+      "python_version": "3.14.0",
+      "trust_status": "developer_approved",
+      "security_limitations": [
+        "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+        "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+        "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+      ],
+      "evidence": {
+        "fixture_id": "products",
+        "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+        "status": "developer_approved",
+        "files": [
+          "products.py",
+          "test_products.py"
+        ]
+      }
+    },
+    "partial": false,
+    "limitations": [
+      "Passing tests are not proof of complete functional equivalence",
+      "Only unittest discovery is currently supported by the execution runners",
+      "Project dependencies are not installed automatically",
+      "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+      "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+      "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+    ],
+    "runner": {
+      "name": "local",
+      "available": true,
+      "isolated": false,
+      "trusted_fixtures_only": true,
+      "interpreters": {
+        "2.7": {
+          "path": "%USERPROFILE%\\AppData\\Local\\LegacyPilot Python27\\python.exe",
+          "version": [
+            2,
+            7,
+            18
+          ],
+          "available": true
+        },
+        "3": {
+          "version": [
+            3,
+            14,
+            0
+          ],
+          "path": "%PROJECT_ROOT%\\.venv\\Scripts\\python.exe",
+          "available": true
+        }
+      },
+      "project_authorized": true,
+      "security_limitations": [
+        "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+        "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+        "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+      ]
+    },
+    "diff": "diff --git a/products.py b/products.py\nindex 484a1d8..5c8e47d 100644\n--- a/products.py\n+++ b/products.py\n@@ -1,6 +1,6 @@\n def inventory_total(products):\n-    return sum(price * count for name, (price, count) in products.iteritems())\n+    return sum(price * count for name, (price, count) in products.items())\n \n \n def contains(products, key):\n-    return products.has_key(key)\n+    return key in products"
+  },
+  "tokens": 7038,
+  "execution_time": 10.664646999997785,
+  "runner": {
+    "name": "local",
+    "available": true,
+    "isolated": false,
+    "trusted_fixtures_only": true,
+    "interpreters": {
+      "2.7": {
+        "path": "%USERPROFILE%\\AppData\\Local\\LegacyPilot Python27\\python.exe",
+        "version": [
+          2,
+          7,
+          18
+        ],
+        "available": true
+      },
+      "3": {
+        "version": [
+          3,
+          14,
+          0
+        ],
+        "path": "%PROJECT_ROOT%\\.venv\\Scripts\\python.exe",
+        "available": true
+      }
+    },
+    "project_authorized": true,
+    "security_limitations": [
+      "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+      "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+      "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+    ]
+  },
+  "fixture_authorization": {
+    "fixture_id": "products",
+    "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+    "status": "developer_approved",
+    "files": [
+      "products.py",
+      "test_products.py"
+    ],
+    "origin_path": "%PROJECT_ROOT%\\runtime\\projects\\4d314e77-1174-415b-945c-0e5dd14dd018",
+    "workspace_path": "%PROJECT_ROOT%\\runtime\\workspaces\\2b9eec55-dfb7-412d-8391-aad54ab5b8b1",
+    "source": "trusted-fixture:products"
+  },
+  "errors": [],
+  "configuration": "B",
+  "fixture": "products",
+  "model": "qwen/qwen3.8-27b",
+  "provider": "groq",
+  "measured_at": "2026-12-10T22:50:37.284231+00:00",
+  "wall_seconds": 66.8617258999875,
+  "protocol": {
+    "temperature": 0.0,
+    "max_tokens": 30000,
+    "max_attempts": 3,
+    "max_output_tokens": 2048,
+    "max_run_seconds": 600,
+    "rate_limit_retries": 3,
+    "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa"
+  },
+  "events": [
+    {
+      "id": 1152,
+      "agent": "user",
+      "kind": "start",
+      "payload": {}
+    },
+    {
+      "id": 1153,
+      "agent": "preflight",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 1154,
+      "agent": "preflight",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 1155,
+      "agent": "analyze",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 1156,
+      "agent": "legacy_analyst",
+      "kind": "tool",
+      "payload": {
+        "name": "scan_repository",
+        "arguments": {
+          "use_tree_sitter": true
+        },
+        "result": {
+          "files": [
+            "products.py",
+            "test_products.py"
+          ],
+          "inventory": [
+            {
+              "file": "products.py",
+              "symbols": [
+                {
+                  "name": "inventory_total",
+                  "kind": "function_definition",
+                  "line": 1,
+                  "end_line": 2
+                },
+                {
+                  "name": "contains",
+                  "kind": "function_definition",
+                  "line": 5,
+                  "end_line": 6
+                }
+              ],
+              "imports": [],
+              "tree_sitter_errors": false,
+              "python3_syntax": true,
+              "complexity": [
+                {
+                  "name": "inventory_total",
+                  "complexity": 2,
+                  "line": 1
+                },
+                {
+                  "name": "contains",
+                  "complexity": 1,
+                  "line": 5
+                }
+              ],
+              "maintainability": 81.85633424453339,
+              "lines": 6,
+              "sha256": "69c42e9f9236f8843fd2f7d6beb1a845bce1599ce3e0ab626dec2d8c64c4dc20"
+            },
+            {
+              "file": "test_products.py",
+              "symbols": [
+                {
+                  "name": "ProductTests",
+                  "kind": "class_definition",
+                  "line": 5,
+                  "end_line": 10
+                },
+                {
+                  "name": "test_total",
+                  "kind": "function_definition",
+                  "line": 6,
+                  "end_line": 7
+                },
+                {
+                  "name": "test_contains",
+                  "kind": "function_definition",
+                  "line": 9,
+                  "end_line": 10
+                }
+              ],
+              "imports": [
+                {
+                  "line": 1,
+                  "text": "import unittest"
+                },
+                {
+                  "line": 2,
+                  "text": "from products import inventory_total, contains"
+                }
+              ],
+              "tree_sitter_errors": false,
+              "python3_syntax": true,
+              "complexity": [
+                {
+                  "name": "ProductTests",
+                  "complexity": 2,
+                  "line": 5
+                },
+                {
+                  "name": "test_total",
+                  "complexity": 1,
+                  "line": 6
+                },
+                {
+                  "name": "test_contains",
+                  "complexity": 1,
+                  "line": 9
+                }
+              ],
+              "maintainability": 100.0,
+              "lines": 10,
+              "sha256": "5c03d2cca3da2f5b39dd66a81721b9cc17476ec758eb4fbae97b90f91b72d6a1"
+            }
+          ],
+          "issues": [
+            {
+              "line": 2,
+              "kind": "dictionary_api",
+              "evidence": "products.iteritems",
+              "risk": "high",
+              "message": "Semantic review required",
+              "file": "products.py"
+            },
+            {
+              "line": 6,
+              "kind": "dictionary_api",
+              "evidence": "products.has_key",
+              "risk": "high",
+              "message": "Semantic review required",
+              "file": "products.py"
+            }
+          ],
+          "dependency_graph": [
+            {
+              "source": "test_products.py",
+              "import": "import unittest"
+            },
+            {
+              "source": "test_products.py",
+              "import": "from products import inventory_total, contains"
+            }
+          ],
+          "dependencies": {},
+          "tests": [
+            "test_products.py"
+          ],
+          "skipped": [],
+          "risk": "high",
+          "metrics": {
+            "python_files": 2,
+            "lines": 16,
+            "legacy_issues": 2,
+            "test_files": 1
+          },
+          "missing_information": [
+            "Dependency compatibility needs human review",
+            "Runtime equivalence is not static proof"
+          ],
+          "parser": "tree-sitter-python + ast"
+        },
+        "duration": 0.019678900003782474,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 1157,
+      "agent": "workflow",
+      "kind": "error",
+      "payload": {
+        "type": "ProviderError",
+        "message": "LLM transport or structured output error: ConnectError",
+        "retry_after": null,
+        "http_status": null
+      }
+    },
+    {
+      "id": 1158,
+      "agent": "user",
+      "kind": "resume",
+      "payload": {}
+    },
+    {
+      "id": 1159,
+      "agent": "analyze",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 1160,
+      "agent": "legacy_analyst",
+      "kind": "tool",
+      "payload": {
+        "name": "scan_repository",
+        "arguments": {
+          "use_tree_sitter": true
+        },
+        "result": {
+          "files": [
+            "products.py",
+            "test_products.py"
+          ],
+          "inventory": [
+            {
+              "file": "products.py",
+              "symbols": [
+                {
+                  "name": "inventory_total",
+                  "kind": "function_definition",
+                  "line": 1,
+                  "end_line": 2
+                },
+                {
+                  "name": "contains",
+                  "kind": "function_definition",
+                  "line": 5,
+                  "end_line": 6
+                }
+              ],
+              "imports": [],
+              "tree_sitter_errors": false,
+              "python3_syntax": true,
+              "complexity": [
+                {
+                  "name": "inventory_total",
+                  "complexity": 2,
+                  "line": 1
+                },
+                {
+                  "name": "contains",
+                  "complexity": 1,
+                  "line": 5
+                }
+              ],
+              "maintainability": 81.85633424453339,
+              "lines": 6,
+              "sha256": "69c42e9f9236f8843fd2f7d6beb1a845bce1599ce3e0ab626dec2d8c64c4dc20"
+            },
+            {
+              "file": "test_products.py",
+              "symbols": [
+                {
+                  "name": "ProductTests",
+                  "kind": "class_definition",
+                  "line": 5,
+                  "end_line": 10
+                },
+                {
+                  "name": "test_total",
+                  "kind": "function_definition",
+                  "line": 6,
+                  "end_line": 7
+                },
+                {
+                  "name": "test_contains",
+                  "kind": "function_definition",
+                  "line": 9,
+                  "end_line": 10
+                }
+              ],
+              "imports": [
+                {
+                  "line": 1,
+                  "text": "import unittest"
+                },
+                {
+                  "line": 2,
+                  "text": "from products import inventory_total, contains"
+                }
+              ],
+              "tree_sitter_errors": false,
+              "python3_syntax": true,
+              "complexity": [
+                {
+                  "name": "ProductTests",
+                  "complexity": 2,
+                  "line": 5
+                },
+                {
+                  "name": "test_total",
+                  "complexity": 1,
+                  "line": 6
+                },
+                {
+                  "name": "test_contains",
+                  "complexity": 1,
+                  "line": 9
+                }
+              ],
+              "maintainability": 100.0,
+              "lines": 10,
+              "sha256": "5c03d2cca3da2f5b39dd66a81721b9cc17476ec758eb4fbae97b90f91b72d6a1"
+            }
+          ],
+          "issues": [
+            {
+              "line": 2,
+              "kind": "dictionary_api",
+              "evidence": "products.iteritems",
+              "risk": "high",
+              "message": "Semantic review required",
+              "file": "products.py"
+            },
+            {
+              "line": 6,
+              "kind": "dictionary_api",
+              "evidence": "products.has_key",
+              "risk": "high",
+              "message": "Semantic review required",
+              "file": "products.py"
+            }
+          ],
+          "dependency_graph": [
+            {
+              "source": "test_products.py",
+              "import": "import unittest"
+            },
+            {
+              "source": "test_products.py",
+              "import": "from products import inventory_total, contains"
+            }
+          ],
+          "dependencies": {},
+          "tests": [
+            "test_products.py"
+          ],
+          "skipped": [],
+          "risk": "high",
+          "metrics": {
+            "python_files": 2,
+            "lines": 16,
+            "legacy_issues": 2,
+            "test_files": 1
+          },
+          "missing_information": [
+            "Dependency compatibility needs human review",
+            "Runtime equivalence is not static proof"
+          ],
+          "parser": "tree-sitter-python + ast"
+        },
+        "duration": 0.006195900001330301,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 1161,
+      "agent": "legacy_analyst",
+      "kind": "llm",
+      "payload": {
+        "tokens": 1899,
+        "total_tokens": 1899,
+        "model": "qwen/qwen3.8-27b"
+      }
+    },
+    {
+      "id": 1162,
+      "agent": "legacy_analyst",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "products.py"
+        },
+        "result": "def inventory_total(products):\n    return sum(price * count for name, (price, count) in products.iteritems())\n\n\ndef contains(products, key):\n    return products.has_key(key)\n",
+        "duration": 0.0035242000012658536,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 1163,
+      "agent": "legacy_analyst",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "test_products.py"
+        },
+        "result": "import unittest\nfrom products import inventory_total, contains\n\n\nclass ProductTests(unittest.TestCase):\n    def test_total(self):\n        self.assertEqual(inventory_total({'pen': (2, 3), 'book': (5, 2)}), 16)\n\n    def test_contains(self):\n        self.assertTrue(contains({'pen': 2}, 'pen'))\n",
+        "duration": 0.0029089000017847866,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 1164,
+      "agent": "legacy_analyst",
+      "kind": "tool",
+      "payload": {
+        "name": "run_static_analysis",
+        "arguments": {},
+        "result": {
+          "ruff": {
+            "exit_code": 1,
+            "report": [
+              {
+                "cell": null,
+                "code": "I001",
+                "end_location": {
+                  "column": 47,
+                  "row": 2
+                },
+                "filename": "%PROJECT_ROOT%\\runtime\\workspaces\\2b9eec55-dfb7-412d-8391-aad54ab5b8b1\\test_products.py",
+                "fix": {
+                  "applicability": "safe",
+                  "edits": [
+                    {
+                      "content": "import unittest\n\nfrom products import contains, inventory_total\n\n\n",
+                      "end_location": {
+                        "column": 1,
+                        "row": 5
+                      },
+                      "location": {
+                        "column": 1,
+                        "row": 1
+                      }
+                    }
+                  ],
+                  "message": "Organize imports"
+                },
+                "location": {
+                  "column": 1,
+                  "row": 1
+                },
+                "message": "Import block is un-sorted or un-formatted",
+                "name": "unsorted-imports",
+                "noqa_row": 1,
+                "severity": "error",
+                "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+              }
+            ],
+            "stderr": ""
+          },
+          "bandit": {
+            "exit_code": 0,
+            "report": {
+              "errors": [],
+              "generated_at": "2026-12-10T22:49:37Z",
+              "metrics": {
+                "%PROJECT_ROOT%\\runtime\\workspaces\\2b9eec55-dfb7-412d-8391-aad54ab5b8b1\\products.py": {
+                  "CONFIDENCE.HIGH": 0,
+                  "CONFIDENCE.LOW": 0,
+                  "CONFIDENCE.MEDIUM": 0,
+                  "CONFIDENCE.UNDEFINED": 0,
+                  "SEVERITY.HIGH": 0,
+                  "SEVERITY.LOW": 0,
+                  "SEVERITY.MEDIUM": 0,
+                  "SEVERITY.UNDEFINED": 0,
+                  "loc": 4,
+                  "nosec": 0,
+                  "skipped_tests": 0
+                },
+                "%PROJECT_ROOT%\\runtime\\workspaces\\2b9eec55-dfb7-412d-8391-aad54ab5b8b1\\test_products.py": {
+                  "CONFIDENCE.HIGH": 0,
+                  "CONFIDENCE.LOW": 0,
+                  "CONFIDENCE.MEDIUM": 0,
+                  "CONFIDENCE.UNDEFINED": 0,
+                  "SEVERITY.HIGH": 0,
+                  "SEVERITY.LOW": 0,
+                  "SEVERITY.MEDIUM": 0,
+                  "SEVERITY.UNDEFINED": 0,
+                  "loc": 7,
+                  "nosec": 0,
+                  "skipped_tests": 0
+                },
+                "_totals": {
+                  "CONFIDENCE.HIGH": 0,
+                  "CONFIDENCE.LOW": 0,
+                  "CONFIDENCE.MEDIUM": 0,
+                  "CONFIDENCE.UNDEFINED": 0,
+                  "SEVERITY.HIGH": 0,
+                  "SEVERITY.LOW": 0,
+                  "SEVERITY.MEDIUM": 0,
+                  "SEVERITY.UNDEFINED": 0,
+                  "loc": 11,
+                  "nosec": 0,
+                  "skipped_tests": 0
+                }
+              },
+              "results": []
+            },
+            "stderr": "[main]\tINFO\tprofile include tests: None\n[main]\tINFO\tprofile exclude tests: None\n[main]\tINFO\tcli include tests: None\n[main]\tINFO\tcli exclude tests: None\n"
+          }
+        },
+        "duration": 0.6982839999982389,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 1165,
+      "agent": "legacy_analyst",
+      "kind": "llm",
+      "payload": {
+        "tokens": 2962,
+        "total_tokens": 4861,
+        "model": "qwen/qwen3.8-27b"
+      }
+    },
+    {
+      "id": 1166,
+      "agent": "legacy_analyst",
+      "kind": "decision",
+      "payload": {
+        "summary": "Analyzed 2 Python files (16 lines). Found 2 high-risk Python 2 legacy issues in products.py: (1) products.iteritems() on line 2 — Python 2 dict method removed in Python 3, must become products.items(); (2) products.has_key(key) on line 6 — Python 2 dict method removed in Python 3, must become key in products. Both are straightforward mechanical replacements with no semantic change. test_products.py imports unittest and the two functions; its assertions (inventory_total == 16, contains truthy) are compatible with Python 3 dict behavior. Ruff reports only an import-sorting style issue (I001) in test_products.py, not a migration blocker. Bandit found no security issues. No missing evidence beyond the standard caveat that runtime equivalence requires an executable baseline.",
+        "tools": [],
+        "recommendations": [
+          "Run the existing unittest suite (test_products.py) under Python 3 after applying T1 and T2 to confirm inventory_total returns 16 and contains returns True for the given fixtures.",
+          "No additional source files or dependencies are missing; the dependency graph is fully resolved (only stdlib unittest and local products module).",
+          "The two legacy API replacements are mechanical and low-risk; no human review is required unless the team policy mandates it for any Python 2→3 change."
+        ],
+        "tasks": [
+          {
+            "id": "T1",
+            "description": "Replace products.iteritems() with products.items() in products.py line 2. Python 2 dict.iteritems() was removed in Python 3; .items() returns a view that supports the same unpacking used in the generator expression.",
+            "files": [
+              "products.py"
+            ],
+            "priority": 5,
+            "dependencies": [],
+            "risk": "low",
+            "transformation": "python2_to_3",
+            "acceptance": [
+              "Python 3 syntax",
+              "No changed test assertions",
+              "Baseline comparison"
+            ],
+            "tests": [
+              "unittest discovery"
+            ],
+            "human_review": false,
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "T2",
+            "description": "Replace products.has_key(key) with (key in products) in products.py line 6. Python 2 dict.has_key() was removed in Python 3; the 'in' operator is the idiomatic equivalent and preserves the boolean return.",
+            "files": [
+              "products.py"
+            ],
+            "priority": 5,
+            "dependencies": [],
+            "risk": "low",
+            "transformation": "python2_to_3",
+            "acceptance": [
+              "Python 3 syntax",
+              "No changed test assertions",
+              "Baseline comparison"
+            ],
+            "tests": [
+              "unittest discovery"
+            ],
+            "human_review": false,
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "T3",
+            "description": "Fix import ordering in test_products.py (ruff I001): sort 'from products import contains, inventory_total' alphabetically. Style-only change; no behavioral impact.",
+            "files": [
+              "test_products.py"
+            ],
+            "priority": 2,
+            "dependencies": [],
+            "risk": "low",
+            "transformation": "python2_to_3",
+            "acceptance": [
+              "Python 3 syntax",
+              "No changed test assertions",
+              "Baseline comparison"
+            ],
+            "tests": [
+              "unittest discovery"
+            ],
+            "human_review": false,
+            "status": "pending",
+            "attempts": 0
+          }
+        ],
+        "replan": false
+      }
+    },
+    {
+      "id": 1167,
+      "agent": "analyze",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 1168,
+      "agent": "baseline",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 1169,
+      "agent": "regression_verifier",
+      "kind": "baseline",
+      "payload": {
+        "verdict": "PASSED",
+        "reason": "Actual unittest execution of an audited trusted fixture",
+        "exit_code": 0,
+        "stdout": "LEGACYPILOT_RESULT={\"failures\": 0, \"skipped\": 0, \"errors\": 0, \"tests_run\": 2, \"test_ids\": [\"test_products.ProductTests.test_contains\", \"test_products.ProductTests.test_total\"]}\n",
+        "stderr": "test_contains (test_products.ProductTests) ... ok\ntest_total (test_products.ProductTests) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+        "tests_run": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duration": 0.20230889999947976,
+        "coverage": null,
+        "test_ids": [
+          "test_products.ProductTests.test_contains",
+          "test_products.ProductTests.test_total"
+        ],
+        "runner": "local",
+        "python_version": "2.7.18",
+        "trust_status": "developer_approved",
+        "security_limitations": [
+          "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+          "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+          "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+        ],
+        "evidence": {
+          "fixture_id": "products",
+          "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+          "status": "developer_approved",
+          "files": [
+            "products.py",
+            "test_products.py"
+          ]
+        }
+      }
+    },
+    {
+      "id": 1170,
+      "agent": "baseline",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 1171,
+      "agent": "plan",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 1172,
+      "agent": "migration_planner",
+      "kind": "llm",
+      "payload": {
+        "tokens": 2177,
+        "total_tokens": 7038,
+        "model": "qwen/qwen3.8-27b"
+      }
+    },
+    {
+      "id": 1173,
+      "agent": "migration_planner",
+      "kind": "decision",
+      "payload": {
+        "summary": "Baseline PASSED (2/2 tests, Python 2.7.18, developer-approved fixture). products.py has two high-risk dictionary API issues: iteritems (line 2) and has_key (line 6). Both are in the same file and are coupled edits, so they are grouped into ONE task. Both require human review due to semantic changes (iterator vs list, key-check semantics). No previous errors to avoid.",
+        "tools": [],
+        "recommendations": [
+          "Verify that products.items() returns a view in Python 3 (not a list) and that the consuming code does not rely on list-specific behavior (e.g., indexing, len() on the result).",
+          "Confirm that the has_key replacement (key in products) preserves the same truthiness semantics for all key types used in the codebase.",
+          "Run the full test suite under Python 3 after applying the changes to confirm no regressions."
+        ],
+        "tasks": [
+          {
+            "id": "T1",
+            "description": "Migrate products.py from Python 2 to Python 3 dictionary APIs: replace products.iteritems() with products.items() (line 2) and replace products.has_key(key) with key in products (line 6). Both changes are in the same file and must be applied together to avoid leaving a known regression between tasks. The full existing test suite (test_products.ProductTests.test_contains, test_products.ProductTests.test_total) must pass after this task.",
+            "files": [
+              "products.py"
+            ],
+            "priority": 1,
+            "dependencies": [],
+            "risk": "high",
+            "transformation": "python2_to_3",
+            "acceptance": [
+              "Python 3 syntax",
+              "No changed test assertions",
+              "Baseline comparison: 2 tests pass, 0 failures, 0 errors",
+              "iteritems replaced with items",
+              "has_key replaced with 'in' operator"
+            ],
+            "tests": [
+              "unittest discovery",
+              "test_products.ProductTests.test_contains",
+              "test_products.ProductTests.test_total"
+            ],
+            "human_review": true,
+            "status": "pending",
+            "attempts": 0
+          }
+        ],
+        "replan": false
+      }
+    },
+    {
+      "id": 1174,
+      "agent": "plan",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 1175,
+      "agent": "approval",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 1176,
+      "agent": "developer-review",
+      "kind": "plan_review",
+      "payload": {
+        "authorization": "Explicit user mission 2026-12-10, approved-fixture experiment",
+        "plan": [
+          {
+            "id": "T1",
+            "description": "Migrate products.py from Python 2 to Python 3 dictionary APIs: replace products.iteritems() with products.items() (line 2) and replace products.has_key(key) with key in products (line 6). Both changes are in the same file and must be applied together to avoid leaving a known regression between tasks. The full existing test suite (test_products.ProductTests.test_contains, test_products.ProductTests.test_total) must pass after this task.",
+            "files": [
+              "products.py"
+            ],
+            "priority": 1,
+            "dependencies": [],
+            "risk": "high",
+            "transformation": "python2_to_3",
+            "acceptance": [
+              "Python 3 syntax",
+              "No changed test assertions",
+              "Baseline comparison: 2 tests pass, 0 failures, 0 errors",
+              "iteritems replaced with items",
+              "has_key replaced with 'in' operator"
+            ],
+            "tests": [
+              "unittest discovery",
+              "test_products.ProductTests.test_contains",
+              "test_products.ProductTests.test_total"
+            ],
+            "human_review": true,
+            "status": "pending",
+            "attempts": 0
+          }
+        ],
+        "approved": true,
+        "risk_acknowledgment": "Integer-division contract in audited fixture tests"
+      }
+    },
+    {
+      "id": 1177,
+      "agent": "user",
+      "kind": "approve",
+      "payload": {
+        "approved": true,
+        "excluded_tasks": [],
+        "acknowledge_risks": true
+      }
+    },
+    {
+      "id": 1178,
+      "agent": "approval",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 1179,
+      "agent": "approval",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 1180,
+      "agent": "select",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 1181,
+      "agent": "select",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 1182,
+      "agent": "checkpoint",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 1183,
+      "agent": "checkpoint",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 1184,
+      "agent": "transform",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 1185,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "products.py"
+        },
+        "result": "def inventory_total(products):\n    return sum(price * count for name, (price, count) in products.iteritems())\n\n\ndef contains(products, key):\n    return products.has_key(key)\n",
+        "duration": 0.0012493999965954572,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 1186,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "parse_with_tree_sitter",
+        "arguments": {
+          "file": "products.py"
+        },
+        "result": {
+          "symbols": [
+            {
+              "name": "inventory_total",
+              "kind": "function_definition",
+              "line": 1,
+              "end_line": 2
+            },
+            {
+              "name": "contains",
+              "kind": "function_definition",
+              "line": 5,
+              "end_line": 6
+            }
+          ],
+          "imports": [],
+          "issues": [
+            {
+              "line": 2,
+              "kind": "dictionary_api",
+              "evidence": "products.iteritems",
+              "risk": "high",
+              "message": "Semantic review required"
+            },
+            {
+              "line": 6,
+              "kind": "dictionary_api",
+              "evidence": "products.has_key",
+              "risk": "high",
+              "message": "Semantic review required"
+            }
+          ],
+          "tree_sitter_errors": false,
+          "python3_syntax": true,
+          "complexity": [
+            {
+              "name": "inventory_total",
+              "complexity": 2,
+              "line": 1
+            },
+            {
+              "name": "contains",
+              "complexity": 1,
+              "line": 5
+            }
+          ],
+          "maintainability": 81.85633424453339,
+          "lines": 6,
+          "sha256": "69c42e9f9236f8843fd2f7d6beb1a845bce1599ce3e0ab626dec2d8c64c4dc20"
+        },
+        "duration": 0.0020693999977083877,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 1187,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "deterministic_migration",
+        "arguments": {
+          "source": "def inventory_total(products):\n    return sum(price * count for name, (price, count) in products.iteritems())\n\n\ndef contains(products, key):\n    return products.has_key(key)\n"
+        },
+        "result": "def inventory_total(products):\n    return sum(price * count for name, (price, count) in products.items())\n\n\ndef contains(products, key):\n    return key in products\n",
+        "duration": 0.04344570000830572,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 1188,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "apply_patch",
+        "arguments": {
+          "proposal": {
+            "summary": "Targeted Fissix Python migration",
+            "edits": [
+              {
+                "file": "products.py",
+                "old": "def inventory_total(products):\n    return sum(price * count for name, (price, count) in products.iteritems())\n\n\ndef contains(products, key):\n    return products.has_key(key)\n",
+                "new": "def inventory_total(products):\n    return sum(price * count for name, (price, count) in products.items())\n\n\ndef contains(products, key):\n    return key in products\n"
+              }
+            ]
+          },
+          "allowed_files": [
+            "products.py"
+          ]
+        },
+        "result": [
+          {
+            "file": "products.py",
+            "old": "def inventory_total(products):\n    return sum(price * count for name, (price, count) in products.iteritems())\n\n\ndef contains(products, key):\n    return products.has_key(key)\n",
+            "new": "def inventory_total(products):\n    return sum(price * count for name, (price, count) in products.items())\n\n\ndef contains(products, key):\n    return key in products\n",
+            "diff": "--- a/products.py\n+++ b/products.py\n@@ -1,6 +1,6 @@\n def inventory_total(products):\n-    return sum(price * count for name, (price, count) in products.iteritems())\n+    return sum(price * count for name, (price, count) in products.items())\n \n \n def contains(products, key):\n-    return products.has_key(key)\n+    return key in products\n",
+            "sha256": "6c77a1d2db57579e15f3a0a99184155c7fefea211e582f75031fa695fd671876"
+          }
+        ],
+        "duration": 0.002162699995096773,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 1189,
+      "agent": "code_transformer",
+      "kind": "decision",
+      "payload": {
+        "summary": "Targeted Fissix Python migration",
+        "files": [
+          "products.py"
+        ]
+      }
+    },
+    {
+      "id": 1190,
+      "agent": "transform",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 1191,
+      "agent": "verify",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 1192,
+      "agent": "regression_verifier",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "products.py"
+        },
+        "result": "def inventory_total(products):\n    return sum(price * count for name, (price, count) in products.items())\n\n\ndef contains(products, key):\n    return key in products\n",
+        "duration": 0.005320900003425777,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 1193,
+      "agent": "regression_verifier",
+      "kind": "tool",
+      "payload": {
+        "name": "run_unit_tests",
+        "arguments": {
+          "version": "3"
+        },
+        "result": {
+          "verdict": "PASSED",
+          "reason": "Actual unittest execution of an audited trusted fixture",
+          "exit_code": 0,
+          "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 2, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"test_ids\": [\"test_products.ProductTests.test_contains\", \"test_products.ProductTests.test_total\"]}\n",
+          "stderr": "test_contains (test_products.ProductTests.test_contains) ... ok\ntest_total (test_products.ProductTests.test_total) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+          "tests_run": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "duration": 0.20391409999865573,
+          "coverage": null,
+          "test_ids": [
+            "test_products.ProductTests.test_contains",
+            "test_products.ProductTests.test_total"
+          ],
+          "runner": "local",
+          "python_version": "3.14.0",
+          "trust_status": "developer_approved",
+          "security_limitations": [
+            "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+            "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+            "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+          ],
+          "evidence": {
+            "fixture_id": "products",
+            "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+            "status": "developer_approved",
+            "files": [
+              "products.py",
+              "test_products.py"
+            ]
+          }
+        },
+        "duration": 0.20400149999477435,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 1194,
+      "agent": "regression_verifier",
+      "kind": "verdict",
+      "payload": {
+        "verdict": "PASSED",
+        "reason": "Same existing tests pass; equivalence beyond this coverage remains unproven",
+        "result": {
+          "verdict": "PASSED",
+          "reason": "Actual unittest execution of an audited trusted fixture",
+          "exit_code": 0,
+          "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 2, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"test_ids\": [\"test_products.ProductTests.test_contains\", \"test_products.ProductTests.test_total\"]}\n",
+          "stderr": "test_contains (test_products.ProductTests.test_contains) ... ok\ntest_total (test_products.ProductTests.test_total) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+          "tests_run": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "duration": 0.20391409999865573,
+          "coverage": null,
+          "test_ids": [
+            "test_products.ProductTests.test_contains",
+            "test_products.ProductTests.test_total"
+          ],
+          "runner": "local",
+          "python_version": "3.14.0",
+          "trust_status": "developer_approved",
+          "security_limitations": [
+            "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+            "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+            "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+          ],
+          "evidence": {
+            "fixture_id": "products",
+            "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+            "status": "developer_approved",
+            "files": [
+              "products.py",
+              "test_products.py"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 1195,
+      "agent": "verify",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 1196,
+      "agent": "accept",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 1197,
+      "agent": "code_transformer",
+      "kind": "checkpoint",
+      "payload": {
+        "commit": "c5a03e5a4441e9b68fe5ac5fbce2a66dd45f4877",
+        "task": "T1"
+      }
+    },
+    {
+      "id": 1198,
+      "agent": "accept",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 1199,
+      "agent": "select",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 1200,
+      "agent": "select",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 1201,
+      "agent": "finalize",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 1202,
+      "agent": "finalize",
+      "kind": "completed",
+      "payload": {}
+    }
+  ],
+  "created_at": "2026-12-10T22:48:22.427561+00:00",
+  "elapsed_from_creation_seconds": 134.85667,
+  "timing_note": "Actual host wall timestamps: migration row creation to report measurement; includes provider waits, approvals, retry delays and control overhead. Original execution_time undercounts pre-approval phases in the study engine and is retained for transparency."
+}

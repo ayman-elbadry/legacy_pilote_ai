@@ -1,0 +1,21 @@
+# PROPOSITION NON TESTÉE. Aucun workflow actif sous .github/workflows.
+name: LegacyPilot remote execution proposal
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  review-required:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Stop until the remote protocol has been reviewed
+        run: |
+          echo 'BLOCKED: proposal only; no source uploaded or executed remotely.'
+          exit 1
+# Après revue et autorisation de publication des seules sources publiques :
+# - obtenir les sources au commit et SHA-256 approuvés
+# - préparer les images épinglées, hors conteneur d'exécution du projet
+# - docker run --network none --read-only --cap-drop ALL --pids-limit 64
+#   --memory 256m --cpus 1 --security-opt no-new-privileges --user 65534:65534
+# - monter uniquement projet et harness, jamais secrets ou socket Docker
+# - imposer timeout/sortie bornée côté hôte et vérifier l'intégrité de TestResult

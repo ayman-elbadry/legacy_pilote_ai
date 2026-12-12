@@ -1,0 +1,1091 @@
+{
+  "started_at": "2026-12-11T00:15:06.917461+00:00",
+  "repetitions_planned": 3,
+  "seed": 2611,
+  "source_head": "d6a7521658f777ebbcd709e4bec35f06472a250d",
+  "source_files_sha256": {
+    "backend/app/__init__.py": "03ce404784c8e0312b2a69e3d7572d9ce0152183e9e366b9de6cb0dd4c018f2b",
+    "backend/app/agents/base_agent.py": "83fc8306a0486d1f75ede3ee231a4515b2820e985c7e4d31d186402db9297872",
+    "backend/app/agents/code_transformer.py": "afbc91c2a5ad8057ead5a5944951ed021368ede813adb9cdd1643d23118d5bab",
+    "backend/app/agents/legacy_analyst.py": "4f5a1369bf5ef3ece5df5fb7736194e9036ece4ac341d48434fb0671891a9cf8",
+    "backend/app/agents/migration_planner.py": "a30c46a42f4a6028bda9a2ad55df089d9d363f07f128d053abb1a3f10c6cc60b",
+    "backend/app/agents/prompt_context.py": "e0502e3bf8c5ea53465332d129f1aa9208822568307918ae7f1c82c94116e7d6",
+    "backend/app/agents/regression_verifier.py": "7f224f74481ebb0b847476df5494f39d73fa711e7adecdffdd8d6bb1d810a87b",
+    "backend/app/api/routes.py": "bb04aef144b35139f0383e0c46e66274d40ac380875a16e66487e37ccceb278f",
+    "backend/app/core/config.py": "23fbb05f2235698b6fd570f673008ed98fcdc1570f395ab1480f67051c94b793",
+    "backend/app/core/security.py": "b600bfd12e81f8c0e9cecf1ee7cc9a175ee8ac0ad6732be5e8b9b914a4060e31",
+    "backend/app/database/models.py": "64a38c3a6b4b539d0e56977cbc4ff8bcd6a8d310087956bfd6b17224886bcfb8",
+    "backend/app/database/session.py": "33050954e4b7bc27da82dd52c0d3264b67867cb2a1c3128b71ec625ecbdf07ba",
+    "backend/app/llm/providers.py": "910f50d4af13a90348d7a8235060a20f3fa6ea163b9c5669781d5633590b4e13",
+    "backend/app/llm/reliable_chat.py": "1f167b208a1a8e0e1fbe0a1242fa0cf80b1397b0e39fea492785b7bc97e08b21",
+    "backend/app/main.py": "ac6d1f61515adf215cdf11f6123cf25ce5411d5da2103aba25622b53eda1dcec",
+    "backend/app/repositories/store.py": "92e29997c75fb00073ceba268f0522e65c3520a813fdde4ef33d4125c8262160",
+    "backend/app/schemas/domain.py": "5a572f4ea8bedb3920139958bdcf53eea2235853cadf7c40e5149f64387b256c",
+    "backend/app/services/migration_service.py": "3cc0ee0a1ccadcfafdd972a7070386a45f37aef9e4fae7061960f2c39e342e11",
+    "backend/app/testing/__init__.py": "6a74e5e5789f7e9bc9e49a088757d64c21ac0bd10601cf736455dd5420a674d0",
+    "backend/app/testing/interpreters.py": "4151c279f308d2c788cc09169ce7a5dfa19a60c0671d7956d5d3dc1a15dabcc8",
+    "backend/app/testing/local_harness.py": "55a85cc4754fa5f9ad4bb75c1800e2aea38d56c82a23e7de8156115ffbb4aeea",
+    "backend/app/testing/runners.py": "df3df00060107d5127b0134465ba80801a0037baea6a18f7f73c18fdcc40c98b",
+    "backend/app/testing/trust.py": "a6aeeb6be509311b892f94a653a94ab7097b364f21cb8e90415aaa7247f843af",
+    "backend/app/tools/code_analysis_tools.py": "b1ff629d0b9d9b6b6650e91f9125fa63cee959976c236932bf9f4ba67456f3e9",
+    "backend/app/tools/contracts.py": "ef0f5230b43614fc4c1cdd39370613e925da7b896b47d90318a77f75314e71f8",
+    "backend/app/tools/git_tools.py": "5902487d4a599d9cb5c8399e5edeacc6a2994976bf1b5d4dc9b36d7e19cf0655",
+    "backend/app/tools/patch_tools.py": "d2b26bee88d9df9da4423d0e242be0979d4172034fe1a00c69bd6f7faae3d5f1",
+    "backend/app/tools/repository_tools.py": "bc053397b34f5e41c2c34294444c060e3e12877b631ca47511a62eaf0d4fdef6",
+    "backend/app/tools/sandbox_tools.py": "578cd6e15fdd58afc4520d260cb2e6c0fce809f0e025e15bd262890374e0bae4",
+    "backend/app/tools/tree_sitter_tools.py": "ca77e16230bfed37c66d5edfb9dc68b112d90ccf9d0818b5667d214966dc87f5",
+    "backend/app/workers/worker.py": "0ac065b4f99da583fe603b1f8700613e81480fb6a03cd6e44941d9f077cc80d5",
+    "backend/app/workflows/context.py": "54ecaf5cac5daca50e99330640ab9a69793a9f838d5459aa4636528fd886b7c9",
+    "backend/app/workflows/migration_graph.py": "32053fc3437741b178427347c48ca5a2802fe413c88ef58d4685799bc38754fa",
+    "backend/app/workflows/state.py": "c8d41a67efed4b669a9fee4fd9d25afc06bed79a470835c87f9d31e83d746434"
+  },
+  "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+  "model": "qwen/qwen3.8-27b",
+  "provider": "groq",
+  "settings": {
+    "llm_temperature": 0.0,
+    "max_tokens_per_run": 30000,
+    "max_run_seconds": 600,
+    "max_agent_iterations": 3,
+    "llm_max_output_tokens": 2048,
+    "llm_rate_limit_retries": 3,
+    "llm_structured_retries": 1,
+    "llm_transport_retries": 1,
+    "groq_response_mode": "json",
+    "groq_reasoning_effort": "none",
+    "test_runner": "local"
+  },
+  "old_study_sha256": "bfecff0c54f6240b427106e636875f764ae9cf54ced2303f07040304eee13479",
+  "runs": [
+    {
+      "repetition": 1,
+      "fixture": "semantics",
+      "configuration": "D",
+      "id": "12f33566-2a02-4603-a345-ea5e595e7a51",
+      "report": "runs/12f33566-2a02-4603-a345-ea5e595e7a51.json",
+      "outcome": "success",
+      "causes": [
+        "functional_regression_observed"
+      ]
+    },
+    {
+      "repetition": 1,
+      "fixture": "imports",
+      "configuration": "B",
+      "id": "b400f1ed-006f-40fa-b094-c0a47267a35e",
+      "report": "runs/b400f1ed-006f-40fa-b094-c0a47267a35e.json",
+      "outcome": "functional_failure",
+      "causes": [
+        "functional_regression_observed"
+      ]
+    },
+    {
+      "repetition": 1,
+      "fixture": "files",
+      "configuration": "E",
+      "id": "e8cdc718-665d-4da6-a387-0d4a5cf684d7",
+      "report": "runs/e8cdc718-665d-4da6-a387-0d4a5cf684d7.json",
+      "outcome": "functional_failure",
+      "causes": [
+        "functional_regression_observed"
+      ]
+    },
+    {
+      "repetition": 1,
+      "fixture": "imports",
+      "configuration": "C",
+      "id": "1e0cf509-1184-4c09-bf2d-6db345c49822",
+      "report": "runs/1e0cf509-1184-4c09-bf2d-6db345c49822.json",
+      "outcome": "success",
+      "causes": [
+        "functional_regression_observed"
+      ]
+    },
+    {
+      "repetition": 1,
+      "fixture": "products",
+      "configuration": "B",
+      "id": "284965be-1e28-4cde-91ca-dd2d61aef98f",
+      "report": "runs/284965be-1e28-4cde-91ca-dd2d61aef98f.json",
+      "outcome": "success",
+      "causes": []
+    },
+    {
+      "repetition": 1,
+      "fixture": "semantics",
+      "configuration": "A",
+      "id": "26a45a81-ff82-4f66-825d-b81614def31e",
+      "report": "runs/26a45a81-ff82-4f66-825d-b81614def31e.json",
+      "outcome": "success",
+      "causes": []
+    },
+    {
+      "repetition": 1,
+      "fixture": "semantics",
+      "configuration": "C",
+      "id": "342c4add-9690-4de0-a105-0d0e12ee8885",
+      "report": "runs/342c4add-9690-4de0-a105-0d0e12ee8885.json",
+      "outcome": "success",
+      "causes": [
+        "functional_regression_observed"
+      ]
+    },
+    {
+      "repetition": 1,
+      "fixture": "calculator",
+      "configuration": "B",
+      "id": "e442b62f-a4d4-4b28-bdad-9da26fa356aa",
+      "report": "runs/e442b62f-a4d4-4b28-bdad-9da26fa356aa.json",
+      "outcome": "success",
+      "causes": []
+    },
+    {
+      "repetition": 1,
+      "fixture": "products",
+      "configuration": "D",
+      "id": "8a7d4637-0790-44b8-b728-ce5eadc5da58",
+      "report": "runs/8a7d4637-0790-44b8-b728-ce5eadc5da58.json",
+      "outcome": "success",
+      "causes": []
+    },
+    {
+      "repetition": 1,
+      "fixture": "files",
+      "configuration": "B",
+      "id": "452bcaf6-c10e-41bf-ad87-f5ba8ff37a91",
+      "report": "runs/452bcaf6-c10e-41bf-ad87-f5ba8ff37a91.json",
+      "outcome": "functional_failure",
+      "causes": [
+        "functional_regression_observed"
+      ]
+    },
+    {
+      "repetition": 1,
+      "fixture": "imports",
+      "configuration": "E",
+      "id": "4fd51fb1-3ce2-40d1-89ab-2645d922ab32",
+      "report": "runs/4fd51fb1-3ce2-40d1-89ab-2645d922ab32.json",
+      "outcome": "functional_failure",
+      "causes": [
+        "functional_regression_observed"
+      ]
+    },
+    {
+      "repetition": 1,
+      "fixture": "semantics",
+      "configuration": "E",
+      "id": "b88eb334-6174-4891-b9a7-ffa2177743ff",
+      "report": "runs/b88eb334-6174-4891-b9a7-ffa2177743ff.json",
+      "outcome": "functional_failure",
+      "causes": [
+        "functional_regression_observed"
+      ]
+    },
+    {
+      "repetition": 1,
+      "fixture": "calculator",
+      "configuration": "C",
+      "id": "6c835bec-2f57-4b59-9b1c-e13098355bb7",
+      "report": "runs/6c835bec-2f57-4b59-9b1c-e13098355bb7.json",
+      "outcome": "success",
+      "causes": []
+    },
+    {
+      "repetition": 1,
+      "fixture": "products",
+      "configuration": "E",
+      "id": "915e1313-a5d5-4cce-9e6b-978abd27ebe0",
+      "report": "runs/915e1313-a5d5-4cce-9e6b-978abd27ebe0.json",
+      "outcome": "success",
+      "causes": []
+    },
+    {
+      "repetition": 1,
+      "fixture": "imports",
+      "configuration": "D",
+      "id": "1396e92b-bd2e-467b-8047-e7d89059b190",
+      "report": "runs/1396e92b-bd2e-467b-8047-e7d89059b190.json",
+      "outcome": "security_block",
+      "causes": [
+        "functional_regression_observed",
+        "security_variant_not_audited"
+      ]
+    },
+    {
+      "repetition": 1,
+      "fixture": "files",
+      "configuration": "A",
+      "id": "36974501-5895-4e5d-a850-f665ea173462",
+      "report": "runs/36974501-5895-4e5d-a850-f665ea173462.json",
+      "outcome": "functional_failure",
+      "causes": [
+        "functional_regression_observed"
+      ]
+    },
+    {
+      "repetition": 1,
+      "fixture": "files",
+      "configuration": "C",
+      "id": "11049e0e-18bc-421d-bd11-c8c8c00838d3",
+      "report": "runs/11049e0e-18bc-421d-bd11-c8c8c00838d3.json",
+      "outcome": "success",
+      "causes": [
+        "functional_regression_observed"
+      ]
+    },
+    {
+      "repetition": 1,
+      "fixture": "imports",
+      "configuration": "A",
+      "id": "8e6cdc69-1001-4083-b790-6c7bbe824c91",
+      "report": "runs/8e6cdc69-1001-4083-b790-6c7bbe824c91.json",
+      "outcome": "success",
+      "causes": []
+    },
+    {
+      "repetition": 1,
+      "fixture": "calculator",
+      "configuration": "D",
+      "id": "10e9e5e3-7118-4e31-93e6-58874f5e23bd",
+      "report": "runs/10e9e5e3-7118-4e31-93e6-58874f5e23bd.json",
+      "outcome": "success",
+      "causes": []
+    },
+    {
+      "repetition": 1,
+      "fixture": "calculator",
+      "configuration": "E",
+      "id": "425e36fa-4756-4a66-840c-26adaf899d2e",
+      "report": "runs/425e36fa-4756-4a66-840c-26adaf899d2e.json",
+      "outcome": "success",
+      "causes": []
+    },
+    {
+      "repetition": 1,
+      "fixture": "products",
+      "configuration": "C",
+      "id": "899cad90-0266-4336-9988-eb06ee2a6e57",
+      "report": "runs/899cad90-0266-4336-9988-eb06ee2a6e57.json",
+      "outcome": "success",
+      "causes": []
+    },
+    {
+      "repetition": 1,
+      "fixture": "calculator",
+      "configuration": "A",
+      "id": "b3a88f9c-a85e-4c19-b1ac-071f1d01788d",
+      "report": "runs/b3a88f9c-a85e-4c19-b1ac-071f1d01788d.json",
+      "outcome": "success",
+      "causes": []
+    },
+    {
+      "repetition": 1,
+      "fixture": "files",
+      "configuration": "D",
+      "id": "0ea258dd-0289-41f8-a42a-6e175a7fb8aa",
+      "report": "runs/0ea258dd-0289-41f8-a42a-6e175a7fb8aa.json",
+      "outcome": "security_block",
+      "causes": [
+        "functional_regression_observed",
+        "security_variant_not_audited"
+      ]
+    },
+    {
+      "repetition": 1,
+      "fixture": "semantics",
+      "configuration": "B",
+      "id": "c5ca6e29-0e84-4517-b506-e874f3242a7e",
+      "report": "runs/c5ca6e29-0e84-4517-b506-e874f3242a7e.json",
+      "outcome": "provider_error",
+      "causes": [
+        "provider_quota"
+      ]
+    },
+    {
+      "repetition": 2,
+      "fixture": "calculator",
+      "configuration": "E",
+      "id": "9d9bd0ec-b3a0-4f5d-a33e-6643753ca6b6",
+      "report": "runs/9d9bd0ec-b3a0-4f5d-a33e-6643753ca6b6.json",
+      "outcome": "success",
+      "causes": []
+    },
+    {
+      "repetition": 2,
+      "fixture": "imports",
+      "configuration": "E",
+      "id": "b76c488d-d7d2-4b4d-84e3-8fa321d959e2",
+      "report": "runs/b76c488d-d7d2-4b4d-84e3-8fa321d959e2.json",
+      "outcome": "functional_failure",
+      "causes": [
+        "functional_regression_observed"
+      ]
+    },
+    {
+      "repetition": 2,
+      "fixture": "files",
+      "configuration": "E",
+      "id": "e773a360-18e0-4bc1-9770-1f8f340be3d1",
+      "report": "runs/e773a360-18e0-4bc1-9770-1f8f340be3d1.json",
+      "outcome": "functional_failure",
+      "causes": [
+        "functional_regression_observed"
+      ]
+    },
+    {
+      "repetition": 2,
+      "fixture": "products",
+      "configuration": "E",
+      "id": "c736ce81-915d-4059-888b-1c7076932590",
+      "report": "runs/c736ce81-915d-4059-888b-1c7076932590.json",
+      "outcome": "success",
+      "causes": []
+    },
+    {
+      "repetition": 2,
+      "fixture": "semantics",
+      "configuration": "E",
+      "id": "e1947340-601b-4c44-a0de-499422fc401d",
+      "report": "runs/e1947340-601b-4c44-a0de-499422fc401d.json",
+      "outcome": "functional_failure",
+      "causes": [
+        "functional_regression_observed"
+      ]
+    },
+    {
+      "repetition": 3,
+      "fixture": "semantics",
+      "configuration": "E",
+      "id": "e89dbe2d-3b91-45b3-bb6f-16602017ae5a",
+      "report": "runs/e89dbe2d-3b91-45b3-bb6f-16602017ae5a.json",
+      "outcome": "functional_failure",
+      "causes": [
+        "functional_regression_observed"
+      ]
+    },
+    {
+      "repetition": 3,
+      "fixture": "imports",
+      "configuration": "E",
+      "id": "86d4b7f1-b566-4c78-8022-aed688c8b2ef",
+      "report": "runs/86d4b7f1-b566-4c78-8022-aed688c8b2ef.json",
+      "outcome": "functional_failure",
+      "causes": [
+        "functional_regression_observed"
+      ]
+    },
+    {
+      "repetition": 3,
+      "fixture": "products",
+      "configuration": "E",
+      "id": "66844ca4-9ea4-4174-86bb-795ba57c9cca",
+      "report": "runs/66844ca4-9ea4-4174-86bb-795ba57c9cca.json",
+      "outcome": "success",
+      "causes": []
+    },
+    {
+      "repetition": 3,
+      "fixture": "files",
+      "configuration": "E",
+      "id": "3fc83438-61a6-4b55-9b0a-c77ea6f16c19",
+      "report": "runs/3fc83438-61a6-4b55-9b0a-c77ea6f16c19.json",
+      "outcome": "functional_failure",
+      "causes": [
+        "functional_regression_observed"
+      ]
+    },
+    {
+      "repetition": 3,
+      "fixture": "calculator",
+      "configuration": "E",
+      "id": "07c2459c-a4fd-405c-922a-10ea6acba1e1",
+      "report": "runs/07c2459c-a4fd-405c-922a-10ea6acba1e1.json",
+      "outcome": "success",
+      "causes": []
+    },
+    {
+      "repetition": 1,
+      "fixture": "products",
+      "configuration": "A",
+      "id": "d1148129-c2c4-40f4-9ac5-3a9a0f8f814d",
+      "report": "runs/d1148129-c2c4-40f4-9ac5-3a9a0f8f814d.json",
+      "outcome": "success",
+      "causes": []
+    },
+    {
+      "repetition": 2,
+      "fixture": "imports",
+      "configuration": "B",
+      "id": "d99c20f1-00cf-422b-ac12-30eefcee09e5",
+      "report": "runs/d99c20f1-00cf-422b-ac12-30eefcee09e5.json",
+      "outcome": "functional_failure",
+      "causes": [
+        "functional_regression_observed"
+      ]
+    },
+    {
+      "repetition": 2,
+      "fixture": "imports",
+      "configuration": "D",
+      "id": "6186e347-47fa-4009-a9ba-03bfbc70f9c1",
+      "report": "runs/6186e347-47fa-4009-a9ba-03bfbc70f9c1.json",
+      "outcome": "security_block",
+      "causes": [
+        "functional_regression_observed",
+        "security_variant_not_audited"
+      ]
+    },
+    {
+      "repetition": 2,
+      "fixture": "files",
+      "configuration": "D",
+      "id": "65d8782f-bd49-40f0-969a-7991407f2594",
+      "report": "runs/65d8782f-bd49-40f0-969a-7991407f2594.json",
+      "outcome": "provider_error",
+      "causes": [
+        "functional_regression_observed",
+        "provider_quota"
+      ]
+    },
+    {
+      "repetition": 2,
+      "fixture": "semantics",
+      "configuration": "A",
+      "id": "a567aa3f-5b85-491c-94fc-5da523bc6886",
+      "report": "runs/a567aa3f-5b85-491c-94fc-5da523bc6886.json",
+      "outcome": "success",
+      "causes": []
+    },
+    {
+      "repetition": 2,
+      "fixture": "calculator",
+      "configuration": "D",
+      "id": "377f18a4-d77a-4918-a67d-5a0d00ca215a",
+      "report": "runs/377f18a4-d77a-4918-a67d-5a0d00ca215a.json",
+      "outcome": "success",
+      "causes": []
+    },
+    {
+      "repetition": 2,
+      "fixture": "imports",
+      "configuration": "A",
+      "id": "63712f87-d763-4ff3-96aa-4ace39e4f3c7",
+      "report": "runs/63712f87-d763-4ff3-96aa-4ace39e4f3c7.json",
+      "outcome": "success",
+      "causes": []
+    },
+    {
+      "repetition": 2,
+      "fixture": "calculator",
+      "configuration": "B",
+      "id": "03eca40f-d52e-4e6d-b6c2-34c4d8359ad0",
+      "report": "runs/03eca40f-d52e-4e6d-b6c2-34c4d8359ad0.json",
+      "outcome": "success",
+      "causes": []
+    },
+    {
+      "repetition": 2,
+      "fixture": "products",
+      "configuration": "B",
+      "id": "816d8fff-d23a-49cd-9bf3-d55adcc2f9f8",
+      "report": "runs/816d8fff-d23a-49cd-9bf3-d55adcc2f9f8.json",
+      "outcome": "success",
+      "causes": []
+    },
+    {
+      "repetition": 2,
+      "fixture": "semantics",
+      "configuration": "D",
+      "id": "29ca800d-876e-4b8b-870a-f84dbe357ce7",
+      "report": "runs/29ca800d-876e-4b8b-870a-f84dbe357ce7.json",
+      "outcome": "provider_error",
+      "causes": [
+        "provider_quota"
+      ]
+    }
+  ],
+  "unexecuted": [
+    [
+      2,
+      "products",
+      "A"
+    ],
+    [
+      2,
+      "semantics",
+      "C"
+    ],
+    [
+      2,
+      "calculator",
+      "C"
+    ],
+    [
+      2,
+      "files",
+      "B"
+    ],
+    [
+      2,
+      "imports",
+      "C"
+    ],
+    [
+      2,
+      "semantics",
+      "B"
+    ],
+    [
+      2,
+      "calculator",
+      "A"
+    ],
+    [
+      2,
+      "files",
+      "A"
+    ],
+    [
+      2,
+      "products",
+      "C"
+    ],
+    [
+      2,
+      "files",
+      "C"
+    ],
+    [
+      2,
+      "products",
+      "D"
+    ],
+    [
+      3,
+      "calculator",
+      "C"
+    ],
+    [
+      3,
+      "semantics",
+      "A"
+    ],
+    [
+      3,
+      "imports",
+      "C"
+    ],
+    [
+      3,
+      "semantics",
+      "D"
+    ],
+    [
+      3,
+      "imports",
+      "D"
+    ],
+    [
+      3,
+      "files",
+      "C"
+    ],
+    [
+      3,
+      "files",
+      "B"
+    ],
+    [
+      3,
+      "products",
+      "B"
+    ],
+    [
+      3,
+      "calculator",
+      "D"
+    ],
+    [
+      3,
+      "calculator",
+      "B"
+    ],
+    [
+      3,
+      "imports",
+      "A"
+    ],
+    [
+      3,
+      "products",
+      "A"
+    ],
+    [
+      3,
+      "imports",
+      "B"
+    ],
+    [
+      3,
+      "files",
+      "A"
+    ],
+    [
+      3,
+      "products",
+      "D"
+    ],
+    [
+      3,
+      "semantics",
+      "B"
+    ],
+    [
+      3,
+      "semantics",
+      "C"
+    ],
+    [
+      3,
+      "files",
+      "D"
+    ],
+    [
+      3,
+      "calculator",
+      "A"
+    ],
+    [
+      3,
+      "products",
+      "C"
+    ]
+  ],
+  "limitations": [
+    "Small developer-owned corpus and fixed audit allowlist",
+    "Three repetitions target; provider quota may stop the study",
+    "Bundled prompt/provider/context improvements cannot isolate individual causal contributions",
+    "Identical tokenizer risk rules in C and D; structural parser and available tools differ"
+  ],
+  "schedule": [
+    [
+      1,
+      "semantics",
+      "D"
+    ],
+    [
+      1,
+      "imports",
+      "B"
+    ],
+    [
+      1,
+      "files",
+      "E"
+    ],
+    [
+      1,
+      "imports",
+      "C"
+    ],
+    [
+      1,
+      "products",
+      "B"
+    ],
+    [
+      1,
+      "semantics",
+      "A"
+    ],
+    [
+      1,
+      "semantics",
+      "C"
+    ],
+    [
+      1,
+      "calculator",
+      "B"
+    ],
+    [
+      1,
+      "products",
+      "D"
+    ],
+    [
+      1,
+      "files",
+      "B"
+    ],
+    [
+      1,
+      "imports",
+      "E"
+    ],
+    [
+      1,
+      "semantics",
+      "E"
+    ],
+    [
+      1,
+      "calculator",
+      "C"
+    ],
+    [
+      1,
+      "products",
+      "E"
+    ],
+    [
+      1,
+      "imports",
+      "D"
+    ],
+    [
+      1,
+      "files",
+      "A"
+    ],
+    [
+      1,
+      "files",
+      "C"
+    ],
+    [
+      1,
+      "imports",
+      "A"
+    ],
+    [
+      1,
+      "calculator",
+      "D"
+    ],
+    [
+      1,
+      "calculator",
+      "E"
+    ],
+    [
+      1,
+      "products",
+      "C"
+    ],
+    [
+      1,
+      "calculator",
+      "A"
+    ],
+    [
+      1,
+      "files",
+      "D"
+    ],
+    [
+      1,
+      "semantics",
+      "B"
+    ],
+    [
+      1,
+      "products",
+      "A"
+    ],
+    [
+      2,
+      "calculator",
+      "E"
+    ],
+    [
+      2,
+      "imports",
+      "B"
+    ],
+    [
+      2,
+      "imports",
+      "D"
+    ],
+    [
+      2,
+      "files",
+      "D"
+    ],
+    [
+      2,
+      "semantics",
+      "A"
+    ],
+    [
+      2,
+      "calculator",
+      "D"
+    ],
+    [
+      2,
+      "imports",
+      "A"
+    ],
+    [
+      2,
+      "calculator",
+      "B"
+    ],
+    [
+      2,
+      "products",
+      "B"
+    ],
+    [
+      2,
+      "imports",
+      "E"
+    ],
+    [
+      2,
+      "files",
+      "E"
+    ],
+    [
+      2,
+      "products",
+      "E"
+    ],
+    [
+      2,
+      "semantics",
+      "D"
+    ],
+    [
+      2,
+      "products",
+      "A"
+    ],
+    [
+      2,
+      "semantics",
+      "C"
+    ],
+    [
+      2,
+      "calculator",
+      "C"
+    ],
+    [
+      2,
+      "files",
+      "B"
+    ],
+    [
+      2,
+      "semantics",
+      "E"
+    ],
+    [
+      2,
+      "imports",
+      "C"
+    ],
+    [
+      2,
+      "semantics",
+      "B"
+    ],
+    [
+      2,
+      "calculator",
+      "A"
+    ],
+    [
+      2,
+      "files",
+      "A"
+    ],
+    [
+      2,
+      "products",
+      "C"
+    ],
+    [
+      2,
+      "files",
+      "C"
+    ],
+    [
+      2,
+      "products",
+      "D"
+    ],
+    [
+      3,
+      "calculator",
+      "C"
+    ],
+    [
+      3,
+      "semantics",
+      "A"
+    ],
+    [
+      3,
+      "imports",
+      "C"
+    ],
+    [
+      3,
+      "semantics",
+      "D"
+    ],
+    [
+      3,
+      "imports",
+      "D"
+    ],
+    [
+      3,
+      "files",
+      "C"
+    ],
+    [
+      3,
+      "semantics",
+      "E"
+    ],
+    [
+      3,
+      "files",
+      "B"
+    ],
+    [
+      3,
+      "imports",
+      "E"
+    ],
+    [
+      3,
+      "products",
+      "B"
+    ],
+    [
+      3,
+      "calculator",
+      "D"
+    ],
+    [
+      3,
+      "calculator",
+      "B"
+    ],
+    [
+      3,
+      "products",
+      "E"
+    ],
+    [
+      3,
+      "imports",
+      "A"
+    ],
+    [
+      3,
+      "products",
+      "A"
+    ],
+    [
+      3,
+      "imports",
+      "B"
+    ],
+    [
+      3,
+      "files",
+      "A"
+    ],
+    [
+      3,
+      "products",
+      "D"
+    ],
+    [
+      3,
+      "semantics",
+      "B"
+    ],
+    [
+      3,
+      "semantics",
+      "C"
+    ],
+    [
+      3,
+      "files",
+      "D"
+    ],
+    [
+      3,
+      "calculator",
+      "A"
+    ],
+    [
+      3,
+      "products",
+      "C"
+    ],
+    [
+      3,
+      "files",
+      "E"
+    ],
+    [
+      3,
+      "calculator",
+      "E"
+    ]
+  ],
+  "engine_snapshot_sha256": "146f1c59db897ad81064a5a7da3677b17bc1fb653a842b4f409f3a0578710001",
+  "quota_stop": {
+    "observed_on": "c5ca6e29-0e84-4517-b506-e874f3242a7e",
+    "reason": "LLM quota/rate limit reached (TPD); resume later"
+  },
+  "finished_at": "2026-12-11T03:39:22.714234+00:00",
+  "llm_stopped_at": "2026-12-11T00:25:24.648481+00:00",
+  "supplement_note": "After the daily Groq stop, only the remaining zero-LLM E controls were completed. Model conditions remain unexecuted; no quota bypass.",
+  "quota_diagnostics": [
+    {
+      "checked_at": "2026-12-11T01:41:08.691361+00:00",
+      "scope": "Quota diagnostic, not an experimental observation",
+      "available": true,
+      "http_status": 200,
+      "tokens_reported": 24
+    },
+    {
+      "checked_at": "2026-12-11T03:37:53.892889+00:00",
+      "scope": "Quota diagnostic, not an experimental observation",
+      "available": true,
+      "http_status": 200,
+      "tokens_reported": 24
+    }
+  ],
+  "continuations": [
+    {
+      "started_at": "2026-12-11T01:41:09.020348+00:00",
+      "old_observations": 34
+    },
+    {
+      "started_at": "2026-12-11T03:37:54.278054+00:00",
+      "old_observations": 38
+    }
+  ],
+  "additional_quota_stops": [
+    {
+      "id": "65d8782f-bd49-40f0-969a-7991407f2594",
+      "reason": "LLM quota/rate limit reached (TPD); resume later"
+    },
+    {
+      "id": "29ca800d-876e-4b8b-870a-f84dbe357ce7",
+      "reason": "LLM quota/rate limit reached (TPD); resume later"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-11",
+  "initial_comparative_observations": 25,
+  "documents": {
+    "rapport_pedagogique": {
+      "pdf_pages": 20,
+      "pdf_text_characters": 31146,
+      "characters_outside_page": 0,
+      "word_paragraphs": 149,
+      "word_tables": 9,
+      "secret_scan": "passed",
+      "rendered_pages": [
+        1,
+        4,
+        14
+      ]
+    },
+    "points_a_maitriser": {
+      "pdf_pages": 4,
+      "pdf_text_characters": 7194,
+      "characters_outside_page": 0,
+      "word_paragraphs": 63,
+      "word_tables": 1,
+      "secret_scan": "passed",
+      "rendered_pages": [
+        1,
+        3,
+        4
+      ]
+    },
+    "rapport_academique": {
+      "pdf_pages": 15,
+      "pdf_text_characters": 32068,
+      "characters_outside_page": 0,
+      "word_paragraphs": 149,
+      "word_tables": 0,
+      "secret_scan": "passed",
+      "rendered_pages": [
+        1,
+        3,
+        15
+      ]
+    },
+    "rapport_academique_final": {
+      "pdf_pages": 21,
+      "pdf_text_characters": 25661,
+      "characters_outside_page": 0,
+      "word_paragraphs": 138,
+      "word_tables": 10,
+      "secret_scan": "passed",
+      "rendered_pages": [
+        1,
+        3,
+        18
+      ]
+    },
+    "guide_code_fichier_par_fichier": {
+      "pdf_pages": 54,
+      "pdf_text_characters": 40688,
+      "characters_outside_page": 0,
+      "word_paragraphs": 341,
+      "word_tables": 1,
+      "secret_scan": "passed",
+      "rendered_pages": [
+        1,
+        6,
+        54
+      ]
+    }
+  },
+  "notebook": "all authored code cells executed without error",
+  "new_comparative_observations": 44,
+  "unexecuted": 31
+}

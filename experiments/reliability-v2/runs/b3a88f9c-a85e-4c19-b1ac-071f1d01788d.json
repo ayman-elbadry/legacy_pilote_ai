@@ -1,0 +1,607 @@
+{
+  "migration_id": "b3a88f9c-a85e-4c19-b1ac-071f1d01788d",
+  "status": "completed",
+  "analysis": null,
+  "plan": [
+    {
+      "id": "single-llm",
+      "description": "Single LLM migration baseline",
+      "files": [
+        "calculator.py"
+      ],
+      "priority": 1,
+      "risk": "high",
+      "human_review": true,
+      "dependencies": [],
+      "acceptance": [
+        "Same baseline tests pass"
+      ],
+      "status": "passed",
+      "attempts": 1
+    }
+  ],
+  "baseline": {
+    "verdict": "PASSED",
+    "reason": "Actual unittest execution of an audited trusted fixture",
+    "exit_code": 0,
+    "stdout": "LEGACYPILOT_RESULT={\"failures\": 0, \"skipped\": 0, \"errors\": 0, \"tests_run\": 2, \"test_ids\": [\"test_calculator.CalculatorTests.test_add\", \"test_calculator.CalculatorTests.test_squares\"]}\n",
+    "stderr": "test_add (test_calculator.CalculatorTests) ... ok\ntest_squares (test_calculator.CalculatorTests) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+    "tests_run": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration": 0.1886132999934489,
+    "coverage": null,
+    "test_ids": [
+      "test_calculator.CalculatorTests.test_add",
+      "test_calculator.CalculatorTests.test_squares"
+    ],
+    "runner": "local",
+    "python_version": "2.7.18",
+    "trust_status": "developer_approved",
+    "security_limitations": [
+      "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+      "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+      "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+    ],
+    "evidence": {
+      "fixture_id": "calculator",
+      "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+      "status": "developer_approved",
+      "files": [
+        "calculator.py",
+        "test_calculator.py"
+      ]
+    }
+  },
+  "tests": [
+    {
+      "verdict": "PASSED",
+      "reason": "Actual unittest execution of an audited trusted fixture",
+      "exit_code": 0,
+      "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 2, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"test_ids\": [\"test_calculator.CalculatorTests.test_add\", \"test_calculator.CalculatorTests.test_squares\"]}\n",
+      "stderr": "test_add (test_calculator.CalculatorTests.test_add) ... ok\ntest_squares (test_calculator.CalculatorTests.test_squares) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+      "tests_run": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration": 0.23408230001223274,
+      "coverage": null,
+      "test_ids": [
+        "test_calculator.CalculatorTests.test_add",
+        "test_calculator.CalculatorTests.test_squares"
+      ],
+      "runner": "local",
+      "python_version": "3.14.0",
+      "trust_status": "developer_approved",
+      "security_limitations": [
+        "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+        "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+        "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+      ],
+      "evidence": {
+        "fixture_id": "calculator",
+        "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+        "status": "developer_approved",
+        "files": [
+          "calculator.py",
+          "test_calculator.py"
+        ]
+      }
+    }
+  ],
+  "changes": [
+    {
+      "task": "single-llm",
+      "attempt": 1,
+      "agent": "code_transformer",
+      "file": "calculator.py",
+      "old": "# -*- coding: utf-8 -*-\ndef add(left, right):\n    return left + right\n\n\ndef squares(count):\n    return [number * number for number in xrange(count)]\n\n\ndef announce(value):\n    print value\n",
+      "new": "# -*- coding: utf-8 -*-\ndef add(left, right):\n    return left + right\n\n\ndef squares(count):\n    return [number * number for number in range(count)]\n\n\ndef announce(value):\n    print(value)\n",
+      "diff": "--- a/calculator.py\n+++ b/calculator.py\n@@ -4,8 +4,8 @@\n \n \n def squares(count):\n-    return [number * number for number in xrange(count)]\n+    return [number * number for number in range(count)]\n \n \n def announce(value):\n-    print value\n+    print(value)\n",
+      "sha256": "74b918daadf499a9525cce2492ecc2d0cb59581ae42e223ffd6c3bc7f0e3db7a"
+    }
+  ],
+  "decisions": [],
+  "final": {
+    "verdict": "PASSED",
+    "reason": "Same existing tests pass; equivalence beyond this coverage remains unproven",
+    "global_tests": {
+      "verdict": "PASSED",
+      "reason": "Actual unittest execution of an audited trusted fixture",
+      "exit_code": 0,
+      "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 2, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"test_ids\": [\"test_calculator.CalculatorTests.test_add\", \"test_calculator.CalculatorTests.test_squares\"]}\n",
+      "stderr": "test_add (test_calculator.CalculatorTests.test_add) ... ok\ntest_squares (test_calculator.CalculatorTests.test_squares) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+      "tests_run": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration": 0.2082782999932533,
+      "coverage": null,
+      "test_ids": [
+        "test_calculator.CalculatorTests.test_add",
+        "test_calculator.CalculatorTests.test_squares"
+      ],
+      "runner": "local",
+      "python_version": "3.14.0",
+      "trust_status": "developer_approved",
+      "security_limitations": [
+        "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+        "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+        "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+      ],
+      "evidence": {
+        "fixture_id": "calculator",
+        "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+        "status": "developer_approved",
+        "files": [
+          "calculator.py",
+          "test_calculator.py"
+        ]
+      }
+    },
+    "partial": false,
+    "limitations": [
+      "Passing tests are not proof of complete functional equivalence",
+      "Only unittest discovery is currently supported by the execution runners",
+      "Project dependencies are not installed automatically",
+      "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+      "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+      "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+    ],
+    "runner": {
+      "name": "local",
+      "available": true,
+      "isolated": false,
+      "trusted_fixtures_only": true,
+      "interpreters": {
+        "2.7": {
+          "path": "%USERPROFILE%\\AppData\\Local\\LegacyPilot Python27\\python.exe",
+          "version": [
+            2,
+            7,
+            18
+          ],
+          "available": true
+        },
+        "3": {
+          "version": [
+            3,
+            14,
+            0
+          ],
+          "path": "%PROJECT_ROOT%\\.venv\\Scripts\\python.exe",
+          "available": true
+        }
+      },
+      "project_authorized": true,
+      "security_limitations": [
+        "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+        "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+        "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+      ]
+    },
+    "diff": "diff --git a/calculator.py b/calculator.py\nindex 794ab92..1a461a5 100644\n--- a/calculator.py\n+++ b/calculator.py\n@@ -4,8 +4,8 @@ def add(left, right):\n \n \n def squares(count):\n-    return [number * number for number in xrange(count)]\n+    return [number * number for number in range(count)]\n \n \n def announce(value):\n-    print value\n+    print(value)"
+  },
+  "tokens": 674,
+  "execution_time": 4.9994211000012,
+  "runner": {
+    "name": "local",
+    "available": true,
+    "isolated": false,
+    "trusted_fixtures_only": true,
+    "interpreters": {
+      "2.7": {
+        "path": "%USERPROFILE%\\AppData\\Local\\LegacyPilot Python27\\python.exe",
+        "version": [
+          2,
+          7,
+          18
+        ],
+        "available": true
+      },
+      "3": {
+        "version": [
+          3,
+          14,
+          0
+        ],
+        "path": "%PROJECT_ROOT%\\.venv\\Scripts\\python.exe",
+        "available": true
+      }
+    },
+    "project_authorized": true,
+    "security_limitations": [
+      "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+      "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+      "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+    ]
+  },
+  "fixture_authorization": {
+    "fixture_id": "calculator",
+    "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+    "status": "developer_approved",
+    "files": [
+      "calculator.py",
+      "test_calculator.py"
+    ],
+    "origin_path": "%PROJECT_ROOT%\\runtime\\projects\\65711299-f97e-46f1-be78-9e75b385dbf9",
+    "workspace_path": "%PROJECT_ROOT%\\runtime\\workspaces\\1188739b-36bb-40ad-8aff-ca190833fb9f",
+    "source": "trusted-fixture:calculator"
+  },
+  "errors": [],
+  "configuration": "A",
+  "fixture": "calculator",
+  "model": "qwen/qwen3.8-27b",
+  "provider": "groq",
+  "measured_at": "2026-12-11T00:24:33.780985+00:00",
+  "created_at": "2026-12-11T00:24:28.095154+00:00",
+  "elapsed_from_creation_seconds": 5.685831,
+  "wall_seconds": 6.30608989999746,
+  "protocol": {
+    "temperature": 0.0,
+    "max_tokens": 30000,
+    "max_attempts": 3,
+    "max_output_tokens": 2048,
+    "max_run_seconds": 600,
+    "rate_limit_retries": 3,
+    "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+    "response_mode": "json",
+    "reasoning_effort": "none",
+    "structured_retries": 1,
+    "transport_retries": 1,
+    "risk_detector": "shared-tokenizer-v2"
+  },
+  "events": [
+    {
+      "id": 2357,
+      "agent": "user",
+      "kind": "start",
+      "payload": {},
+      "created_at": "2026-12-11T00:24:28.213582"
+    },
+    {
+      "id": 2358,
+      "agent": "preflight",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T00:24:28.334872"
+    },
+    {
+      "id": 2359,
+      "agent": "preflight",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T00:24:28.480241"
+    },
+    {
+      "id": 2360,
+      "agent": "single_prepare",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T00:24:28.543511"
+    },
+    {
+      "id": 2361,
+      "agent": "single_prepare",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T00:24:28.663576"
+    },
+    {
+      "id": 2362,
+      "agent": "baseline",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T00:24:28.714971"
+    },
+    {
+      "id": 2363,
+      "agent": "regression_verifier",
+      "kind": "baseline",
+      "payload": {
+        "verdict": "PASSED",
+        "reason": "Actual unittest execution of an audited trusted fixture",
+        "exit_code": 0,
+        "stdout": "LEGACYPILOT_RESULT={\"failures\": 0, \"skipped\": 0, \"errors\": 0, \"tests_run\": 2, \"test_ids\": [\"test_calculator.CalculatorTests.test_add\", \"test_calculator.CalculatorTests.test_squares\"]}\n",
+        "stderr": "test_add (test_calculator.CalculatorTests) ... ok\ntest_squares (test_calculator.CalculatorTests) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+        "tests_run": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duration": 0.1886132999934489,
+        "coverage": null,
+        "test_ids": [
+          "test_calculator.CalculatorTests.test_add",
+          "test_calculator.CalculatorTests.test_squares"
+        ],
+        "runner": "local",
+        "python_version": "2.7.18",
+        "trust_status": "developer_approved",
+        "security_limitations": [
+          "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+          "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+          "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+        ],
+        "evidence": {
+          "fixture_id": "calculator",
+          "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+          "status": "developer_approved",
+          "files": [
+            "calculator.py",
+            "test_calculator.py"
+          ]
+        }
+      },
+      "created_at": "2026-12-11T00:24:28.941446"
+    },
+    {
+      "id": 2364,
+      "agent": "baseline",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T00:24:29.023035"
+    },
+    {
+      "id": 2365,
+      "agent": "approval",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T00:24:29.064201"
+    },
+    {
+      "id": 2366,
+      "agent": "developer-review",
+      "kind": "plan_review",
+      "payload": {
+        "authorization": "Explicit user mission: approved-fixture developer-reviewed experiment; no external execution",
+        "plan": [
+          {
+            "id": "single-llm",
+            "description": "Single LLM migration baseline",
+            "files": [
+              "calculator.py"
+            ],
+            "priority": 1,
+            "risk": "high",
+            "human_review": true,
+            "dependencies": [],
+            "acceptance": [
+              "Same baseline tests pass"
+            ],
+            "status": "pending",
+            "attempts": 0
+          }
+        ],
+        "approved": true,
+        "risk_acknowledgment": "Integer-division contract in audited fixture tests"
+      },
+      "created_at": "2026-12-11T00:24:29.355755"
+    },
+    {
+      "id": 2367,
+      "agent": "user",
+      "kind": "approve",
+      "payload": {
+        "approved": true,
+        "excluded_tasks": [],
+        "acknowledge_risks": true
+      },
+      "created_at": "2026-12-11T00:24:29.520592"
+    },
+    {
+      "id": 2368,
+      "agent": "approval",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T00:24:29.886683"
+    },
+    {
+      "id": 2369,
+      "agent": "approval",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T00:24:30.592553"
+    },
+    {
+      "id": 2370,
+      "agent": "select",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T00:24:30.633405"
+    },
+    {
+      "id": 2371,
+      "agent": "select",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T00:24:30.720920"
+    },
+    {
+      "id": 2372,
+      "agent": "checkpoint",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T00:24:30.782252"
+    },
+    {
+      "id": 2373,
+      "agent": "checkpoint",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T00:24:31.157659"
+    },
+    {
+      "id": 2374,
+      "agent": "transform",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T00:24:31.202507"
+    },
+    {
+      "id": 2375,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "calculator.py"
+        },
+        "result": "# -*- coding: utf-8 -*-\ndef add(left, right):\n    return left + right\n\n\ndef squares(count):\n    return [number * number for number in xrange(count)]\n\n\ndef announce(value):\n    print value\n",
+        "duration": 0.001460999992559664,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T00:24:31.237262"
+    },
+    {
+      "id": 2376,
+      "agent": "provider",
+      "kind": "request",
+      "payload": {
+        "status": 200,
+        "provider_code": null,
+        "tokens": 674,
+        "tokens_known": true,
+        "duration": 0.5400450000015553,
+        "mode": "json"
+      },
+      "created_at": "2026-12-11T00:24:31.876171"
+    },
+    {
+      "id": 2377,
+      "agent": "code_transformer",
+      "kind": "llm",
+      "payload": {
+        "tokens": 674,
+        "total_tokens": 674,
+        "model": "qwen/qwen3.8-27b"
+      },
+      "created_at": "2026-12-11T00:24:31.919312"
+    },
+    {
+      "id": 2378,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "apply_patch",
+        "arguments": {
+          "proposal": {
+            "summary": "Migrate calculator.py from Python 2 to Python 3: replace xrange with range and print statement with print function.",
+            "edits": [
+              {
+                "file": "calculator.py",
+                "old": "    return [number * number for number in xrange(count)]",
+                "new": "    return [number * number for number in range(count)]"
+              },
+              {
+                "file": "calculator.py",
+                "old": "    print value",
+                "new": "    print(value)"
+              }
+            ]
+          },
+          "allowed_files": [
+            "calculator.py"
+          ]
+        },
+        "result": [
+          {
+            "file": "calculator.py",
+            "old": "# -*- coding: utf-8 -*-\ndef add(left, right):\n    return left + right\n\n\ndef squares(count):\n    return [number * number for number in xrange(count)]\n\n\ndef announce(value):\n    print value\n",
+            "new": "# -*- coding: utf-8 -*-\ndef add(left, right):\n    return left + right\n\n\ndef squares(count):\n    return [number * number for number in range(count)]\n\n\ndef announce(value):\n    print(value)\n",
+            "diff": "--- a/calculator.py\n+++ b/calculator.py\n@@ -4,8 +4,8 @@\n \n \n def squares(count):\n-    return [number * number for number in xrange(count)]\n+    return [number * number for number in range(count)]\n \n \n def announce(value):\n-    print value\n+    print(value)\n",
+            "sha256": "74b918daadf499a9525cce2492ecc2d0cb59581ae42e223ffd6c3bc7f0e3db7a"
+          }
+        ],
+        "duration": 0.013373099995078519,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T00:24:31.971399"
+    },
+    {
+      "id": 2379,
+      "agent": "code_transformer",
+      "kind": "decision",
+      "payload": {
+        "summary": "Migrate calculator.py from Python 2 to Python 3: replace xrange with range and print statement with print function.",
+        "files": [
+          "calculator.py"
+        ]
+      },
+      "created_at": "2026-12-11T00:24:32.008313"
+    },
+    {
+      "id": 2380,
+      "agent": "transform",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T00:24:32.085642"
+    },
+    {
+      "id": 2381,
+      "agent": "verify",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T00:24:32.128469"
+    },
+    {
+      "id": 2382,
+      "agent": "verify",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T00:24:32.450977"
+    },
+    {
+      "id": 2383,
+      "agent": "accept",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T00:24:32.497198"
+    },
+    {
+      "id": 2384,
+      "agent": "code_transformer",
+      "kind": "checkpoint",
+      "payload": {
+        "commit": "629caef343a7eca7adfb0345fc9ce78711202a07",
+        "task": "single-llm"
+      },
+      "created_at": "2026-12-11T00:24:32.927967"
+    },
+    {
+      "id": 2385,
+      "agent": "accept",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T00:24:33.015966"
+    },
+    {
+      "id": 2386,
+      "agent": "select",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T00:24:33.061363"
+    },
+    {
+      "id": 2387,
+      "agent": "select",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T00:24:33.153960"
+    },
+    {
+      "id": 2388,
+      "agent": "finalize",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T00:24:33.207771"
+    },
+    {
+      "id": 2389,
+      "agent": "finalize",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T00:24:33.529076"
+    }
+  ]
+}

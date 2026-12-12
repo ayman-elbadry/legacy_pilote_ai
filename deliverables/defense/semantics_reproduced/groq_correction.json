@@ -1,0 +1,10 @@
+{
+  "task": "T1-semantics-py3",
+  "attempt": 2,
+  "agent": "code_transformer",
+  "file": "semantics.py",
+  "old": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return str(value)\n",
+  "new": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total // people\n\n\ndef label(value):\n    return str(value)\n",
+  "diff": "--- a/semantics.py\n+++ b/semantics.py\n@@ -1,6 +1,6 @@\n def split_bill(total, people):\n     # Business contract: integer currency units, round down as in Python 2.\n-    return total / people\n+    return total // people\n \n \n def label(value):\n",
+  "sha256": "ff1807e2eb39b8e82a74ece4411771692b31338e8ec6fc2bef174a3c61b3d549"
+}

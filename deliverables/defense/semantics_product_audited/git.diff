@@ -1,0 +1,14 @@
+diff --git a/semantics.py b/semantics.py
+index 743d7e7..cc18b5b 100644
+--- a/semantics.py
++++ b/semantics.py
+@@ -1,7 +1,7 @@
+ def split_bill(total, people):
+     # Business contract: integer currency units, round down as in Python 2.
+-    return total / people
++    return total // people
+ 
+ 
+ def label(value):
+-    return unicode(value)
++    return str(value)

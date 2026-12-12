@@ -1,0 +1,184 @@
+{
+  "date": "2026-12-11",
+  "backend": {
+    "passed": 151,
+    "failed": 0,
+    "skipped": 0,
+    "coverage_percent": 88.53965183752418,
+    "evidence": "reports/backend-tests.xml"
+  },
+  "frontend": {
+    "passed": 11,
+    "failed": 0,
+    "evidence": "reports/vitest-results.json"
+  },
+  "browser": {
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "evidence": "reports/playwright-results.json"
+  },
+  "build": "passed; large Monaco chunk warning retained",
+  "static_experiments": 10,
+  "full_experiments": {
+    "attempted": 25,
+    "passed": 10,
+    "blocked": 9
+  },
+  "local_matrix_finished": true,
+  "sandbox_runtime": "LocalPythonRunner verified on audited fixtures; no OS isolation. Docker unavailable and not tested.",
+  "remote_runner": "proposal only, not connected or tested; no upload",
+  "postgresql": "not validated",
+  "live_llm": "Groq qwen/qwen3.8-27b; all four agents used in real passing semantics pilot",
+  "groq_migration_id": "b4d512be-15c9-4478-8578-f8c880063201",
+  "groq_successful_run_tokens": 21365,
+  "bandit": {
+    "total": 20,
+    "low": 19,
+    "medium": 1,
+    "high": 0
+  },
+  "notebook": "executed with embedded IPython; real static and local data kept separate",
+  "datasets": "3 pinned external repositories retained without execution; 5 approved local fixtures",
+  "reliability_study": {
+    "observed": 44,
+    "planned": 75,
+    "unexecuted": 31,
+    "daily_quota_stop": true
+  },
+  "academic_final": "deliverables/rapport_academique_final.pdf",
+  "recorded_demo": "deliverables/defense/production-audit/demonstration-hors-ligne.html",
+  "reliability_notebook": "notebooks/reliability_final_evaluation.ipynb: executed from actual old/new data",
+  "recorded_demo_validation": "reports/offline-demo-validation.json: actual offline browser playback",
+  "audited_product_live": {
+    "migration_id": "fbed1196-31e8-4681-8032-d64f7940731c",
+    "status": "completed",
+    "baseline": {
+      "verdict": "PASSED",
+      "reason": "Actual unittest execution of an audited trusted fixture",
+      "exit_code": 0,
+      "stdout": "LEGACYPILOT_RESULT={\"failures\": 0, \"skipped\": 0, \"errors\": 0, \"tests_run\": 3, \"test_ids\": [\"test_semantics.SemanticTests.test_integer_division\", \"test_semantics.SemanticTests.test_label\", \"test_semantics.SemanticTests.test_negative_division\"]}\n",
+      "stderr": "test_integer_division (test_semantics.SemanticTests) ... ok\ntest_label (test_semantics.SemanticTests) ... ok\ntest_negative_division (test_semantics.SemanticTests) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+      "tests_run": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration": 0.1838868999911938,
+      "coverage": null,
+      "test_ids": [
+        "test_semantics.SemanticTests.test_integer_division",
+        "test_semantics.SemanticTests.test_label",
+        "test_semantics.SemanticTests.test_negative_division"
+      ],
+      "runner": "local",
+      "python_version": "2.7.18",
+      "trust_status": "developer_approved",
+      "security_limitations": [
+        "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+        "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+        "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+      ],
+      "evidence": {
+        "fixture_id": "semantics",
+        "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+        "status": "developer_approved",
+        "files": [
+          "semantics.py",
+          "test_semantics.py"
+        ]
+      }
+    },
+    "final": {
+      "verdict": "PASSED",
+      "reason": "Same existing tests pass; equivalence beyond this coverage remains unproven",
+      "global_tests": {
+        "verdict": "PASSED",
+        "reason": "Actual unittest execution of an audited trusted fixture",
+        "exit_code": 0,
+        "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 3, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"test_ids\": [\"test_semantics.SemanticTests.test_integer_division\", \"test_semantics.SemanticTests.test_label\", \"test_semantics.SemanticTests.test_negative_division\"]}\n",
+        "stderr": "test_integer_division (test_semantics.SemanticTests.test_integer_division) ... ok\ntest_label (test_semantics.SemanticTests.test_label) ... ok\ntest_negative_division (test_semantics.SemanticTests.test_negative_division) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+        "tests_run": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duration": 0.24403780000284314,
+        "coverage": null,
+        "test_ids": [
+          "test_semantics.SemanticTests.test_integer_division",
+          "test_semantics.SemanticTests.test_label",
+          "test_semantics.SemanticTests.test_negative_division"
+        ],
+        "runner": "local",
+        "python_version": "3.14.0",
+        "trust_status": "developer_approved",
+        "security_limitations": [
+          "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+          "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+          "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+        ],
+        "evidence": {
+          "fixture_id": "semantics",
+          "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+          "status": "developer_approved",
+          "files": [
+            "semantics.py",
+            "test_semantics.py"
+          ]
+        }
+      },
+      "unvalidated_sources": [],
+      "partial": false,
+      "limitations": [
+        "Passing tests are not proof of complete functional equivalence",
+        "Only unittest discovery is currently supported by the execution runners",
+        "Project dependencies are not installed automatically",
+        "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+        "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+        "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+      ],
+      "runner": {
+        "name": "local",
+        "available": true,
+        "isolated": false,
+        "trusted_fixtures_only": true,
+        "interpreters": {
+          "2.7": {
+            "path": "%USERPROFILE%\\AppData\\Local\\LegacyPilot Python27\\python.exe",
+            "version": [
+              2,
+              7,
+              18
+            ],
+            "available": true
+          },
+          "3": {
+            "version": [
+              3,
+              14,
+              0
+            ],
+            "path": "%PROJECT_ROOT%\\.venv\\Scripts\\python.exe",
+            "available": true
+          }
+        },
+        "project_authorized": true,
+        "security_limitations": [
+          "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+          "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+          "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+        ]
+      },
+      "diff": "diff --git a/semantics.py b/semantics.py\nindex 743d7e7..cc18b5b 100644\n--- a/semantics.py\n+++ b/semantics.py\n@@ -1,7 +1,7 @@\n def split_bill(total, people):\n     # Business contract: integer currency units, round down as in Python 2.\n-    return total / people\n+    return total // people\n \n \n def label(value):\n-    return unicode(value)\n+    return str(value)"
+    },
+    "tokens": 6328,
+    "errors": [
+      "test_integer_division (test_semantics.SemanticTests.test_integer_division) ... FAIL\ntest_label (test_semantics.SemanticTests.test_label) ... ok\ntest_negative_division (test_semantics.SemanticTests.test_negative_division) ... FAIL\n\n======================================================================\nFAIL: test_integer_division (test_semantics.SemanticTests.test_integer_division)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-m1ce2zh5\\test_semantics.py\", line 7, in test_integer_division\n    self.assertEqual(split_bill(5, 2), 2)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 2.5 != 2\n\n======================================================================\nFAIL: test_negative_division (test_semantics.SemanticTests.test_negative_division)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-m1ce2zh5\\test_semantics.py\", line 10, in test_negative_division\n    self.assertEqual(split_bill(-5, 2), -3)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: -2.5 != -3\n\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nFAILED (failures=2)\n\nLEGACYPILOT_RESULT={\"tests_run\": 3, \"failures\": 2, \"errors\": 0, \"skipped\": 0, \"test_ids\": [\"test_semantics.SemanticTests.test_integer_division\", \"test_semantics.SemanticTests.test_label\", \"test_semantics.SemanticTests.test_negative_division\"]}"
+    ],
+    "source_fingerprint": "reports/product-live-engine-sha256.json",
+    "evidence": "experiments/product-audit/live/fbed1196-31e8-4681-8032-d64f7940731c.json",
+    "scope": "Actual Groq product audit; separate from historical 75-trial study",
+    "engine_archive": "experiments/product-audit/validated_engine.zip",
+    "engine_archive_sha256": "4ef61eaba93839b47a4ddda7d65cc72c48507e4b9fb12480d84f714d1911bffe",
+    "subsequent_change": "Additional protection for test helpers and invalid/conflicting ZIP paths is verified separately by the final product suite; exact live-validated sources are preserved in the engine archive."
+  }
+}

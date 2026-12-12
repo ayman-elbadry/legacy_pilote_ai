@@ -1,0 +1,12 @@
+{
+  "migration_id": "b4d512be-15c9-4478-8578-f8c880063201",
+  "actual_test_cards": 4,
+  "stderr_contains_positive_and_negative_division_failures": true,
+  "browser_errors": [],
+  "screenshots": [
+    "semantics-tests.png",
+    "analysis.png",
+    "migration.png",
+    "semantics-diff.png"
+  ]
+}

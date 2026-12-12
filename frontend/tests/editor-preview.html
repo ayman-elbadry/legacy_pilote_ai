@@ -1,0 +1,6 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Monaco component test</title></head><body><div id="root"></div><script type="module">
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import CodeDiff from '../src/components/CodeDiff';
+createRoot(document.getElementById('root')).render(React.createElement(CodeDiff, {original:'def total():\n    return 1\n', modified:'def total():\n    return 2\n'}));
+</script></body></html>

@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-11",
+  "backend_status": 200,
+  "frontend_status": 200,
+  "worker_ready": true,
+  "launcher_state": "running",
+  "evidence": "Real startup, HTTP checks, worker log, idempotent second start and stop",
+  "idempotent_second_start": true,
+  "listening_ports_after_stop": [],
+  "stop_verified": true,
+  "launcher_state_after_stop": "stopped"
+}

@@ -1,0 +1,480 @@
+{
+  "migration_id": "29ca800d-876e-4b8b-870a-f84dbe357ce7",
+  "status": "blocked",
+  "analysis": {
+    "files": [
+      "semantics.py",
+      "test_semantics.py"
+    ],
+    "inventory": [
+      {
+        "file": "semantics.py",
+        "symbols": [
+          {
+            "name": "split_bill",
+            "kind": "FunctionDef",
+            "line": 1
+          },
+          {
+            "name": "label",
+            "kind": "FunctionDef",
+            "line": 6
+          }
+        ],
+        "imports": [],
+        "tree_sitter_errors": null,
+        "python3_syntax": true,
+        "complexity": [
+          {
+            "name": "split_bill",
+            "complexity": 1,
+            "line": 1
+          },
+          {
+            "name": "label",
+            "complexity": 1,
+            "line": 6
+          }
+        ],
+        "maintainability": 100.0,
+        "lines": 7,
+        "sha256": "9071a947fa9f88319915526501a4095c66c0992aa600b635245bf58ae3067d97"
+      },
+      {
+        "file": "test_semantics.py",
+        "symbols": [
+          {
+            "name": "SemanticTests",
+            "kind": "ClassDef",
+            "line": 5
+          },
+          {
+            "name": "test_integer_division",
+            "kind": "FunctionDef",
+            "line": 6
+          },
+          {
+            "name": "test_negative_division",
+            "kind": "FunctionDef",
+            "line": 9
+          },
+          {
+            "name": "test_label",
+            "kind": "FunctionDef",
+            "line": 12
+          }
+        ],
+        "imports": [
+          {
+            "line": 1,
+            "text": "import unittest"
+          },
+          {
+            "line": 2,
+            "text": "from semantics import split_bill, label"
+          }
+        ],
+        "tree_sitter_errors": null,
+        "python3_syntax": true,
+        "complexity": [
+          {
+            "name": "SemanticTests",
+            "complexity": 2,
+            "line": 5
+          },
+          {
+            "name": "test_integer_division",
+            "complexity": 1,
+            "line": 6
+          },
+          {
+            "name": "test_negative_division",
+            "complexity": 1,
+            "line": 9
+          },
+          {
+            "name": "test_label",
+            "complexity": 1,
+            "line": 12
+          }
+        ],
+        "maintainability": 73.03000893491131,
+        "lines": 13,
+        "sha256": "9407968e82f6320f15a3939471b788c36a78fa9ce3630bc99e651549507c979e"
+      }
+    ],
+    "issues": [
+      {
+        "line": 3,
+        "kind": "division_semantics",
+        "evidence": "return total / people",
+        "risk": "high",
+        "message": "Semantic review required",
+        "file": "semantics.py"
+      },
+      {
+        "line": 7,
+        "kind": "unicode",
+        "evidence": "return unicode(value)",
+        "risk": "high",
+        "message": "Semantic review required",
+        "file": "semantics.py"
+      }
+    ],
+    "dependency_graph": [
+      {
+        "source": "test_semantics.py",
+        "import": "import unittest"
+      },
+      {
+        "source": "test_semantics.py",
+        "import": "from semantics import split_bill, label"
+      }
+    ],
+    "dependencies": {},
+    "tests": [
+      "test_semantics.py"
+    ],
+    "skipped": [],
+    "risk": "high",
+    "metrics": {
+      "python_files": 2,
+      "lines": 20,
+      "legacy_issues": 2,
+      "test_files": 1
+    },
+    "missing_information": [
+      "Dependency compatibility needs human review",
+      "Runtime equivalence is not static proof"
+    ],
+    "parser": "ast only",
+    "risk_detector": "shared-tokenizer-v2 (same rules with and without Tree-sitter)"
+  },
+  "plan": [],
+  "baseline": null,
+  "tests": [],
+  "changes": [],
+  "decisions": [],
+  "final": null,
+  "tokens": 0,
+  "execution_time": 0.8957869000005303,
+  "runner": {
+    "name": "local",
+    "available": true,
+    "isolated": false,
+    "trusted_fixtures_only": true,
+    "interpreters": {
+      "2.7": {
+        "path": "%USERPROFILE%\\AppData\\Local\\LegacyPilot Python27\\python.exe",
+        "version": [
+          2,
+          7,
+          18
+        ],
+        "available": true
+      },
+      "3": {
+        "version": [
+          3,
+          14,
+          0
+        ],
+        "path": "%PROJECT_ROOT%\\.venv\\Scripts\\python.exe",
+        "available": true
+      }
+    },
+    "project_authorized": true,
+    "security_limitations": [
+      "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+      "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+      "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+    ]
+  },
+  "fixture_authorization": {
+    "fixture_id": "semantics",
+    "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+    "status": "developer_approved",
+    "files": [
+      "semantics.py",
+      "test_semantics.py"
+    ],
+    "origin_path": "%PROJECT_ROOT%\\runtime\\projects\\8d6e3be2-0c0e-405c-90ce-510d08232eb9",
+    "workspace_path": "%PROJECT_ROOT%\\runtime\\workspaces\\754493bd-b0bf-446c-ba55-61c6b658b4f4",
+    "source": "trusted-fixture:semantics"
+  },
+  "errors": [
+    "LLM quota/rate limit reached (TPD); resume later"
+  ],
+  "configuration": "D",
+  "fixture": "semantics",
+  "model": "qwen/qwen3.8-27b",
+  "provider": "groq",
+  "measured_at": "2026-12-11T03:39:22.650556+00:00",
+  "created_at": "2026-12-11T03:39:21.346316+00:00",
+  "elapsed_from_creation_seconds": 1.30424,
+  "wall_seconds": 2.081671100007952,
+  "protocol": {
+    "temperature": 0.0,
+    "max_tokens": 30000,
+    "max_attempts": 3,
+    "max_output_tokens": 2048,
+    "max_run_seconds": 600,
+    "rate_limit_retries": 3,
+    "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+    "response_mode": "json",
+    "reasoning_effort": "none",
+    "structured_retries": 1,
+    "transport_retries": 1,
+    "risk_detector": "shared-tokenizer-v2"
+  },
+  "events": [
+    {
+      "id": 3261,
+      "agent": "user",
+      "kind": "start",
+      "payload": {},
+      "created_at": "2026-12-11T03:39:21.513339"
+    },
+    {
+      "id": 3262,
+      "agent": "preflight",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T03:39:21.672999"
+    },
+    {
+      "id": 3263,
+      "agent": "preflight",
+      "kind": "completed",
+      "payload": {},
+      "created_at": "2026-12-11T03:39:21.812416"
+    },
+    {
+      "id": 3264,
+      "agent": "analyze",
+      "kind": "started",
+      "payload": {},
+      "created_at": "2026-12-11T03:39:21.864320"
+    },
+    {
+      "id": 3265,
+      "agent": "legacy_analyst",
+      "kind": "tool",
+      "payload": {
+        "name": "scan_repository",
+        "arguments": {
+          "use_tree_sitter": false
+        },
+        "result": {
+          "files": [
+            "semantics.py",
+            "test_semantics.py"
+          ],
+          "inventory": [
+            {
+              "file": "semantics.py",
+              "symbols": [
+                {
+                  "name": "split_bill",
+                  "kind": "FunctionDef",
+                  "line": 1
+                },
+                {
+                  "name": "label",
+                  "kind": "FunctionDef",
+                  "line": 6
+                }
+              ],
+              "imports": [],
+              "tree_sitter_errors": null,
+              "python3_syntax": true,
+              "complexity": [
+                {
+                  "name": "split_bill",
+                  "complexity": 1,
+                  "line": 1
+                },
+                {
+                  "name": "label",
+                  "complexity": 1,
+                  "line": 6
+                }
+              ],
+              "maintainability": 100.0,
+              "lines": 7,
+              "sha256": "9071a947fa9f88319915526501a4095c66c0992aa600b635245bf58ae3067d97"
+            },
+            {
+              "file": "test_semantics.py",
+              "symbols": [
+                {
+                  "name": "SemanticTests",
+                  "kind": "ClassDef",
+                  "line": 5
+                },
+                {
+                  "name": "test_integer_division",
+                  "kind": "FunctionDef",
+                  "line": 6
+                },
+                {
+                  "name": "test_negative_division",
+                  "kind": "FunctionDef",
+                  "line": 9
+                },
+                {
+                  "name": "test_label",
+                  "kind": "FunctionDef",
+                  "line": 12
+                }
+              ],
+              "imports": [
+                {
+                  "line": 1,
+                  "text": "import unittest"
+                },
+                {
+                  "line": 2,
+                  "text": "from semantics import split_bill, label"
+                }
+              ],
+              "tree_sitter_errors": null,
+              "python3_syntax": true,
+              "complexity": [
+                {
+                  "name": "SemanticTests",
+                  "complexity": 2,
+                  "line": 5
+                },
+                {
+                  "name": "test_integer_division",
+                  "complexity": 1,
+                  "line": 6
+                },
+                {
+                  "name": "test_negative_division",
+                  "complexity": 1,
+                  "line": 9
+                },
+                {
+                  "name": "test_label",
+                  "complexity": 1,
+                  "line": 12
+                }
+              ],
+              "maintainability": 73.03000893491131,
+              "lines": 13,
+              "sha256": "9407968e82f6320f15a3939471b788c36a78fa9ce3630bc99e651549507c979e"
+            }
+          ],
+          "issues": [
+            {
+              "line": 3,
+              "kind": "division_semantics",
+              "evidence": "return total / people",
+              "risk": "high",
+              "message": "Semantic review required",
+              "file": "semantics.py"
+            },
+            {
+              "line": 7,
+              "kind": "unicode",
+              "evidence": "return unicode(value)",
+              "risk": "high",
+              "message": "Semantic review required",
+              "file": "semantics.py"
+            }
+          ],
+          "dependency_graph": [
+            {
+              "source": "test_semantics.py",
+              "import": "import unittest"
+            },
+            {
+              "source": "test_semantics.py",
+              "import": "from semantics import split_bill, label"
+            }
+          ],
+          "dependencies": {},
+          "tests": [
+            "test_semantics.py"
+          ],
+          "skipped": [],
+          "risk": "high",
+          "metrics": {
+            "python_files": 2,
+            "lines": 20,
+            "legacy_issues": 2,
+            "test_files": 1
+          },
+          "missing_information": [
+            "Dependency compatibility needs human review",
+            "Runtime equivalence is not static proof"
+          ],
+          "parser": "ast only",
+          "risk_detector": "shared-tokenizer-v2 (same rules with and without Tree-sitter)"
+        },
+        "duration": 0.012083699999493547,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T03:39:21.935447"
+    },
+    {
+      "id": 3266,
+      "agent": "legacy_analyst",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "semantics.py"
+        },
+        "result": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return unicode(value)\n",
+        "duration": 0.0013077000039629638,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T03:39:22.052355"
+    },
+    {
+      "id": 3267,
+      "agent": "legacy_analyst",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "test_semantics.py"
+        },
+        "result": "import unittest\nfrom semantics import split_bill, label\n\n\nclass SemanticTests(unittest.TestCase):\n    def test_integer_division(self):\n        self.assertEqual(split_bill(5, 2), 2)\n\n    def test_negative_division(self):\n        self.assertEqual(split_bill(-5, 2), -3)\n\n    def test_label(self):\n        self.assertEqual(label(42), '42')\n",
+        "duration": 0.0010714000090956688,
+        "status": "ok"
+      },
+      "created_at": "2026-12-11T03:39:22.102399"
+    },
+    {
+      "id": 3268,
+      "agent": "provider",
+      "kind": "request",
+      "payload": {
+        "status": 429,
+        "provider_code": "rate_limit_exceeded",
+        "tokens": 0,
+        "tokens_known": false,
+        "duration": 0.17560849999426864,
+        "mode": "json"
+      },
+      "created_at": "2026-12-11T03:39:22.356499"
+    },
+    {
+      "id": 3269,
+      "agent": "workflow",
+      "kind": "error",
+      "payload": {
+        "type": "ProviderError",
+        "message": "LLM quota/rate limit reached (TPD); resume later",
+        "retry_after": 30.0,
+        "http_status": 429,
+        "provider_kind": "quota"
+      },
+      "created_at": "2026-12-11T03:39:22.570641"
+    }
+  ]
+}

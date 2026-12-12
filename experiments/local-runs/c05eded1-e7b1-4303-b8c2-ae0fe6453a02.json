@@ -1,0 +1,1752 @@
+{
+  "migration_id": "c05eded1-e7b1-4303-b8c2-ae0fe6453a02",
+  "status": "completed",
+  "analysis": {
+    "files": [
+      "semantics.py",
+      "test_semantics.py"
+    ],
+    "inventory": [
+      {
+        "file": "semantics.py",
+        "symbols": [
+          {
+            "name": "split_bill",
+            "kind": "FunctionDef",
+            "line": 1
+          },
+          {
+            "name": "label",
+            "kind": "FunctionDef",
+            "line": 6
+          }
+        ],
+        "imports": [],
+        "tree_sitter_errors": null,
+        "python3_syntax": true,
+        "complexity": [
+          {
+            "name": "split_bill",
+            "complexity": 1,
+            "line": 1
+          },
+          {
+            "name": "label",
+            "complexity": 1,
+            "line": 6
+          }
+        ],
+        "maintainability": 100.0,
+        "lines": 7,
+        "sha256": "9071a947fa9f88319915526501a4095c66c0992aa600b635245bf58ae3067d97"
+      },
+      {
+        "file": "test_semantics.py",
+        "symbols": [
+          {
+            "name": "SemanticTests",
+            "kind": "ClassDef",
+            "line": 5
+          },
+          {
+            "name": "test_integer_division",
+            "kind": "FunctionDef",
+            "line": 6
+          },
+          {
+            "name": "test_negative_division",
+            "kind": "FunctionDef",
+            "line": 9
+          },
+          {
+            "name": "test_label",
+            "kind": "FunctionDef",
+            "line": 12
+          }
+        ],
+        "imports": [
+          {
+            "line": 1,
+            "text": "import unittest"
+          },
+          {
+            "line": 2,
+            "text": "from semantics import split_bill, label"
+          }
+        ],
+        "tree_sitter_errors": null,
+        "python3_syntax": true,
+        "complexity": [
+          {
+            "name": "SemanticTests",
+            "complexity": 2,
+            "line": 5
+          },
+          {
+            "name": "test_integer_division",
+            "complexity": 1,
+            "line": 6
+          },
+          {
+            "name": "test_negative_division",
+            "complexity": 1,
+            "line": 9
+          },
+          {
+            "name": "test_label",
+            "complexity": 1,
+            "line": 12
+          }
+        ],
+        "maintainability": 73.03000893491131,
+        "lines": 13,
+        "sha256": "9407968e82f6320f15a3939471b788c36a78fa9ce3630bc99e651549507c979e"
+      }
+    ],
+    "issues": [],
+    "dependency_graph": [
+      {
+        "source": "test_semantics.py",
+        "import": "import unittest"
+      },
+      {
+        "source": "test_semantics.py",
+        "import": "from semantics import split_bill, label"
+      }
+    ],
+    "dependencies": {},
+    "tests": [
+      "test_semantics.py"
+    ],
+    "skipped": [],
+    "risk": "medium",
+    "metrics": {
+      "python_files": 2,
+      "lines": 20,
+      "legacy_issues": 0,
+      "test_files": 1
+    },
+    "missing_information": [
+      "Dependency compatibility needs human review",
+      "Runtime equivalence is not static proof"
+    ],
+    "parser": "ast only",
+    "recommendations": [
+      "Run the full test suite (python -m unittest test_semantics) after T1+T2 to confirm runtime equivalence — static analysis alone is not proof.",
+      "Verify no other callers of split_bill or label exist outside this workspace before finalizing.",
+      "Consider adding a type hint or docstring clarifying that split_bill returns int (floor division) to prevent future regressions."
+    ],
+    "summary": "Analyzed a 2-file Python 2 legacy module. semantics.py has two Python 2-isms: (1) `total / people` integer division — in Python 3 this becomes float division, breaking test_integer_division (expects 2, would get 2.5) and test_negative_division (expects -3, would get -2.5); (2) `unicode(value)` — undefined in Python 3 (ruff F821), must become `str(value)`. test_semantics.py has only a cosmetic unsorted-imports issue (I001). No security issues (bandit clean). Migration is low-risk: two targeted edits in semantics.py preserve all existing test assertions. Runtime equivalence must be confirmed by executing the test suite after migration."
+  },
+  "plan": [
+    {
+      "id": "T1",
+      "description": "Migrate semantics.py from Python 2 to Python 3. Division semantics (integer division, negative division) require human review to preserve behavior.",
+      "files": [
+        "semantics.py"
+      ],
+      "priority": 1,
+      "dependencies": [],
+      "risk": "high",
+      "transformation": "python2_to_3",
+      "acceptance": [
+        "Python 3 syntax",
+        "No changed test assertions",
+        "Baseline comparison"
+      ],
+      "tests": [
+        "unittest discovery"
+      ],
+      "human_review": true,
+      "status": "passed",
+      "attempts": 2
+    }
+  ],
+  "baseline": {
+    "verdict": "PASSED",
+    "reason": "Actual unittest execution of an audited trusted fixture",
+    "exit_code": 0,
+    "stdout": "LEGACYPILOT_RESULT={\"failures\": 0, \"skipped\": 0, \"errors\": 0, \"tests_run\": 3, \"test_ids\": [\"test_semantics.SemanticTests.test_integer_division\", \"test_semantics.SemanticTests.test_label\", \"test_semantics.SemanticTests.test_negative_division\"]}\n",
+    "stderr": "test_integer_division (test_semantics.SemanticTests) ... ok\ntest_label (test_semantics.SemanticTests) ... ok\ntest_negative_division (test_semantics.SemanticTests) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+    "tests_run": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration": 0.19583589999820106,
+    "coverage": null,
+    "test_ids": [
+      "test_semantics.SemanticTests.test_integer_division",
+      "test_semantics.SemanticTests.test_label",
+      "test_semantics.SemanticTests.test_negative_division"
+    ],
+    "runner": "local",
+    "python_version": "2.7.18",
+    "trust_status": "developer_approved",
+    "security_limitations": [
+      "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+      "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+      "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+    ],
+    "evidence": {
+      "fixture_id": "semantics",
+      "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+      "status": "developer_approved",
+      "files": [
+        "semantics.py",
+        "test_semantics.py"
+      ]
+    }
+  },
+  "tests": [
+    {
+      "task": "T1",
+      "attempt": 1,
+      "verdict": "FAILED",
+      "reason": "Actual unittest execution of an audited trusted fixture",
+      "exit_code": 1,
+      "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 3, \"failures\": 2, \"errors\": 0, \"skipped\": 0, \"test_ids\": [\"test_semantics.SemanticTests.test_integer_division\", \"test_semantics.SemanticTests.test_label\", \"test_semantics.SemanticTests.test_negative_division\"]}\n",
+      "stderr": "test_integer_division (test_semantics.SemanticTests.test_integer_division) ... FAIL\ntest_label (test_semantics.SemanticTests.test_label) ... ok\ntest_negative_division (test_semantics.SemanticTests.test_negative_division) ... FAIL\n\n======================================================================\nFAIL: test_integer_division (test_semantics.SemanticTests.test_integer_division)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-_7bns425\\test_semantics.py\", line 7, in test_integer_division\n    self.assertEqual(split_bill(5, 2), 2)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 2.5 != 2\n\n======================================================================\nFAIL: test_negative_division (test_semantics.SemanticTests.test_negative_division)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-_7bns425\\test_semantics.py\", line 10, in test_negative_division\n    self.assertEqual(split_bill(-5, 2), -3)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: -2.5 != -3\n\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nFAILED (failures=2)\n",
+      "tests_run": 3,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "duration": 0.2808655999979237,
+      "coverage": null,
+      "test_ids": [
+        "test_semantics.SemanticTests.test_integer_division",
+        "test_semantics.SemanticTests.test_label",
+        "test_semantics.SemanticTests.test_negative_division"
+      ],
+      "runner": "local",
+      "python_version": "3.14.0",
+      "trust_status": "developer_approved",
+      "security_limitations": [
+        "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+        "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+        "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+      ],
+      "evidence": {
+        "fixture_id": "semantics",
+        "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+        "status": "developer_approved",
+        "files": [
+          "semantics.py",
+          "test_semantics.py"
+        ]
+      }
+    },
+    {
+      "task": "T1",
+      "attempt": 2,
+      "verdict": "PASSED",
+      "reason": "Actual unittest execution of an audited trusted fixture",
+      "exit_code": 0,
+      "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 3, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"test_ids\": [\"test_semantics.SemanticTests.test_integer_division\", \"test_semantics.SemanticTests.test_label\", \"test_semantics.SemanticTests.test_negative_division\"]}\n",
+      "stderr": "test_integer_division (test_semantics.SemanticTests.test_integer_division) ... ok\ntest_label (test_semantics.SemanticTests.test_label) ... ok\ntest_negative_division (test_semantics.SemanticTests.test_negative_division) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+      "tests_run": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration": 0.23278260001097806,
+      "coverage": null,
+      "test_ids": [
+        "test_semantics.SemanticTests.test_integer_division",
+        "test_semantics.SemanticTests.test_label",
+        "test_semantics.SemanticTests.test_negative_division"
+      ],
+      "runner": "local",
+      "python_version": "3.14.0",
+      "trust_status": "developer_approved",
+      "security_limitations": [
+        "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+        "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+        "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+      ],
+      "evidence": {
+        "fixture_id": "semantics",
+        "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+        "status": "developer_approved",
+        "files": [
+          "semantics.py",
+          "test_semantics.py"
+        ]
+      }
+    }
+  ],
+  "changes": [
+    {
+      "task": "T1",
+      "attempt": 1,
+      "agent": "code_transformer",
+      "file": "semantics.py",
+      "old": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return unicode(value)\n",
+      "new": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return str(value)\n",
+      "diff": "--- a/semantics.py\n+++ b/semantics.py\n@@ -4,4 +4,4 @@\n \n \n def label(value):\n-    return unicode(value)\n+    return str(value)\n",
+      "sha256": "eb4d6f5966571b330967545e1739614b8a910e6ada0012c93a84140ec13ed90f"
+    },
+    {
+      "task": "T1",
+      "attempt": 2,
+      "agent": "code_transformer",
+      "file": "semantics.py",
+      "old": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return unicode(value)\n",
+      "new": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total // people\n\n\ndef label(value):\n    return str(value)\n",
+      "diff": "--- a/semantics.py\n+++ b/semantics.py\n@@ -1,7 +1,7 @@\n def split_bill(total, people):\n     # Business contract: integer currency units, round down as in Python 2.\n-    return total / people\n+    return total // people\n \n \n def label(value):\n-    return unicode(value)\n+    return str(value)\n",
+      "sha256": "ff1807e2eb39b8e82a74ece4411771692b31338e8ec6fc2bef174a3c61b3d549"
+    }
+  ],
+  "decisions": [
+    {
+      "agent": "legacy_analyst",
+      "summary": "Analyzed a 2-file Python 2 legacy module. semantics.py has two Python 2-isms: (1) `total / people` integer division — in Python 3 this becomes float division, breaking test_integer_division (expects 2, would get 2.5) and test_negative_division (expects -3, would get -2.5); (2) `unicode(value)` — undefined in Python 3 (ruff F821), must become `str(value)`. test_semantics.py has only a cosmetic unsorted-imports issue (I001). No security issues (bandit clean). Migration is low-risk: two targeted edits in semantics.py preserve all existing test assertions. Runtime equivalence must be confirmed by executing the test suite after migration.",
+      "tools": [],
+      "recommendations": [
+        "Run the full test suite (python -m unittest test_semantics) after T1+T2 to confirm runtime equivalence — static analysis alone is not proof.",
+        "Verify no other callers of split_bill or label exist outside this workspace before finalizing.",
+        "Consider adding a type hint or docstring clarifying that split_bill returns int (floor division) to prevent future regressions."
+      ],
+      "tasks": [
+        {
+          "id": "T1",
+          "description": "Replace Python 2 integer division `total / people` with `total // people` in split_bill() to preserve floor-division semantics (tests expect 2 for 5/2 and -3 for -5/2).",
+          "files": [
+            "semantics.py"
+          ],
+          "priority": 5,
+          "dependencies": [],
+          "risk": "low",
+          "transformation": "python2_to_3",
+          "acceptance": [
+            "split_bill(5, 2) == 2",
+            "split_bill(-5, 2) == -3",
+            "No changed test assertions"
+          ],
+          "tests": [
+            "test_semantics.py::SemanticTests::test_integer_division",
+            "test_semantics.py::SemanticTests::test_negative_division"
+          ],
+          "human_review": false,
+          "status": "pending",
+          "attempts": 0
+        },
+        {
+          "id": "T2",
+          "description": "Replace `unicode(value)` with `str(value)` in label() to fix F821 undefined-name error in Python 3. Behavior is equivalent for the tested integer input (42 -> '42').",
+          "files": [
+            "semantics.py"
+          ],
+          "priority": 5,
+          "dependencies": [],
+          "risk": "low",
+          "transformation": "python2_to_3",
+          "acceptance": [
+            "label(42) == '42'",
+            "No F821 ruff error",
+            "No changed test assertions"
+          ],
+          "tests": [
+            "test_semantics.py::SemanticTests::test_label"
+          ],
+          "human_review": false,
+          "status": "pending",
+          "attempts": 0
+        },
+        {
+          "id": "T3",
+          "description": "Fix unsorted imports in test_semantics.py (ruff I001): reorder to `from semantics import label, split_bill`. Cosmetic only; no behavior change.",
+          "files": [
+            "test_semantics.py"
+          ],
+          "priority": 2,
+          "dependencies": [],
+          "risk": "low",
+          "transformation": "python2_to_3",
+          "acceptance": [
+            "ruff I001 resolved",
+            "All tests still pass"
+          ],
+          "tests": [
+            "unittest discovery"
+          ],
+          "human_review": false,
+          "status": "pending",
+          "attempts": 0
+        }
+      ],
+      "replan": false
+    },
+    {
+      "agent": "migration_planner",
+      "summary": "Baseline PASSED on Python 2.7.18 (3/3 tests). One source file (semantics.py) with division semantics (integer/negative division tests) requires human review. Single task: migrate semantics.py with human_review=true.",
+      "tools": [],
+      "recommendations": [],
+      "tasks": [
+        {
+          "id": "T1",
+          "description": "Migrate semantics.py from Python 2 to Python 3. Division semantics (integer division, negative division) require human review to preserve behavior.",
+          "files": [
+            "semantics.py"
+          ],
+          "priority": 1,
+          "dependencies": [],
+          "risk": "high",
+          "transformation": "python2_to_3",
+          "acceptance": [
+            "Python 3 syntax",
+            "No changed test assertions",
+            "Baseline comparison"
+          ],
+          "tests": [
+            "unittest discovery"
+          ],
+          "human_review": true,
+          "status": "pending",
+          "attempts": 0
+        }
+      ],
+      "replan": false
+    },
+    {
+      "agent": "regression_verifier",
+      "summary": "FAILED: 2 of 3 tests fail after Python 2→3 transformation of semantics.py. The division operator `/` now returns float in Python 3, but the business contract (integer currency units, round down as in Python 2) and the unchanged test assertions require floor-division semantics: split_bill(5,2)==2 and split_bill(-5,2)==-3. This is a targeted, in-scope repair: replace `/` with `//` in split_bill. No dependency incompatibility; no replan needed. Human review flag remains appropriate given high risk, but the fix is unambiguous from the documented contract and tests.",
+      "tools": [],
+      "recommendations": [
+        "Replace `return total / people` with `return total // people` in semantics.py to preserve Python 2 floor-division semantics required by the business contract and unchanged test assertions.",
+        "Re-run unittest discovery after the repair to confirm all 3 tests pass.",
+        "Retain human_review=true for final sign-off given high risk, but the targeted fix is deterministic."
+      ],
+      "tasks": [
+        {
+          "id": "T1",
+          "description": "Migrate semantics.py from Python 2 to Python 3. Division semantics (integer division, negative division) require human review to preserve behavior.",
+          "files": [
+            "semantics.py"
+          ],
+          "priority": 1,
+          "dependencies": [],
+          "risk": "high",
+          "transformation": "python2_to_3",
+          "acceptance": [
+            "Python 3 syntax",
+            "No changed test assertions",
+            "Baseline comparison"
+          ],
+          "tests": [
+            "unittest discovery"
+          ],
+          "human_review": true,
+          "status": "pending",
+          "attempts": 1
+        }
+      ],
+      "replan": false
+    }
+  ],
+  "final": {
+    "verdict": "PASSED",
+    "reason": "Same existing tests pass; equivalence beyond this coverage remains unproven",
+    "global_tests": {
+      "verdict": "PASSED",
+      "reason": "Actual unittest execution of an audited trusted fixture",
+      "exit_code": 0,
+      "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 3, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"test_ids\": [\"test_semantics.SemanticTests.test_integer_division\", \"test_semantics.SemanticTests.test_label\", \"test_semantics.SemanticTests.test_negative_division\"]}\n",
+      "stderr": "test_integer_division (test_semantics.SemanticTests.test_integer_division) ... ok\ntest_label (test_semantics.SemanticTests.test_label) ... ok\ntest_negative_division (test_semantics.SemanticTests.test_negative_division) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+      "tests_run": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration": 0.2063810999970883,
+      "coverage": null,
+      "test_ids": [
+        "test_semantics.SemanticTests.test_integer_division",
+        "test_semantics.SemanticTests.test_label",
+        "test_semantics.SemanticTests.test_negative_division"
+      ],
+      "runner": "local",
+      "python_version": "3.14.0",
+      "trust_status": "developer_approved",
+      "security_limitations": [
+        "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+        "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+        "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+      ],
+      "evidence": {
+        "fixture_id": "semantics",
+        "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+        "status": "developer_approved",
+        "files": [
+          "semantics.py",
+          "test_semantics.py"
+        ]
+      }
+    },
+    "partial": false,
+    "limitations": [
+      "Passing tests are not proof of complete functional equivalence",
+      "Only unittest discovery is currently supported by the execution runners",
+      "Project dependencies are not installed automatically",
+      "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+      "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+      "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+    ],
+    "runner": {
+      "name": "local",
+      "available": true,
+      "isolated": false,
+      "trusted_fixtures_only": true,
+      "interpreters": {
+        "2.7": {
+          "path": "%USERPROFILE%\\AppData\\Local\\LegacyPilot Python27\\python.exe",
+          "version": [
+            2,
+            7,
+            18
+          ],
+          "available": true
+        },
+        "3": {
+          "version": [
+            3,
+            14,
+            0
+          ],
+          "path": "%PROJECT_ROOT%\\.venv\\Scripts\\python.exe",
+          "available": true
+        }
+      },
+      "project_authorized": true,
+      "security_limitations": [
+        "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+        "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+        "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+      ]
+    },
+    "diff": "diff --git a/semantics.py b/semantics.py\nindex 743d7e7..cc18b5b 100644\n--- a/semantics.py\n+++ b/semantics.py\n@@ -1,7 +1,7 @@\n def split_bill(total, people):\n     # Business contract: integer currency units, round down as in Python 2.\n-    return total / people\n+    return total // people\n \n \n def label(value):\n-    return unicode(value)\n+    return str(value)"
+  },
+  "tokens": 13324,
+  "execution_time": 64.74463060000562,
+  "runner": {
+    "name": "local",
+    "available": true,
+    "isolated": false,
+    "trusted_fixtures_only": true,
+    "interpreters": {
+      "2.7": {
+        "path": "%USERPROFILE%\\AppData\\Local\\LegacyPilot Python27\\python.exe",
+        "version": [
+          2,
+          7,
+          18
+        ],
+        "available": true
+      },
+      "3": {
+        "version": [
+          3,
+          14,
+          0
+        ],
+        "path": "%PROJECT_ROOT%\\.venv\\Scripts\\python.exe",
+        "available": true
+      }
+    },
+    "project_authorized": true,
+    "security_limitations": [
+      "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+      "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+      "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+    ]
+  },
+  "fixture_authorization": {
+    "fixture_id": "semantics",
+    "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+    "status": "developer_approved",
+    "files": [
+      "semantics.py",
+      "test_semantics.py"
+    ],
+    "origin_path": "%PROJECT_ROOT%\\runtime\\projects\\c93ea84a-5e67-4f60-88b3-fea1f99d7f9f",
+    "workspace_path": "%PROJECT_ROOT%\\runtime\\workspaces\\f949abe7-5500-428a-a67e-5a17f31d0e09",
+    "source": "trusted-fixture:semantics"
+  },
+  "errors": [
+    "test_integer_division (test_semantics.SemanticTests.test_integer_division) ... FAIL\ntest_label (test_semantics.SemanticTests.test_label) ... ok\ntest_negative_division (test_semantics.SemanticTests.test_negative_division) ... FAIL\n\n======================================================================\nFAIL: test_integer_division (test_semantics.SemanticTests.test_integer_division)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-_7bns425\\test_semantics.py\", line 7, in test_integer_division\n    self.assertEqual(split_bill(5, 2), 2)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 2.5 != 2\n\n======================================================================\nFAIL: test_negative_division (test_semantics.SemanticTests.test_negative_division)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-_7bns425\\test_semantics.py\", line 10, in test_negative_division\n    self.assertEqual(split_bill(-5, 2), -3)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: -2.5 != -3\n\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nFAILED (failures=2)\n\nLEGACYPILOT_RESULT={\"tests_run\": 3, \"failures\": 2, \"errors\": 0, \"skipped\": 0, \"test_ids\": [\"test_semantics.SemanticTests.test_integer_division\", \"test_semantics.SemanticTests.test_label\", \"test_semantics.SemanticTests.test_negative_division\"]}"
+  ],
+  "configuration": "D",
+  "fixture": "semantics",
+  "model": "qwen/qwen3.8-27b",
+  "provider": "groq",
+  "measured_at": "2026-12-10T22:53:08.173413+00:00",
+  "wall_seconds": 150.87170059999335,
+  "protocol": {
+    "temperature": 0.0,
+    "max_tokens": 30000,
+    "max_attempts": 3,
+    "max_output_tokens": 2048,
+    "max_run_seconds": 600,
+    "rate_limit_retries": 3,
+    "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa"
+  },
+  "events": [
+    {
+      "id": 1203,
+      "agent": "user",
+      "kind": "start",
+      "payload": {}
+    },
+    {
+      "id": 1204,
+      "agent": "preflight",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 1205,
+      "agent": "preflight",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 1206,
+      "agent": "analyze",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 1207,
+      "agent": "legacy_analyst",
+      "kind": "tool",
+      "payload": {
+        "name": "scan_repository",
+        "arguments": {
+          "use_tree_sitter": false
+        },
+        "result": {
+          "files": [
+            "semantics.py",
+            "test_semantics.py"
+          ],
+          "inventory": [
+            {
+              "file": "semantics.py",
+              "symbols": [
+                {
+                  "name": "split_bill",
+                  "kind": "FunctionDef",
+                  "line": 1
+                },
+                {
+                  "name": "label",
+                  "kind": "FunctionDef",
+                  "line": 6
+                }
+              ],
+              "imports": [],
+              "tree_sitter_errors": null,
+              "python3_syntax": true,
+              "complexity": [
+                {
+                  "name": "split_bill",
+                  "complexity": 1,
+                  "line": 1
+                },
+                {
+                  "name": "label",
+                  "complexity": 1,
+                  "line": 6
+                }
+              ],
+              "maintainability": 100.0,
+              "lines": 7,
+              "sha256": "9071a947fa9f88319915526501a4095c66c0992aa600b635245bf58ae3067d97"
+            },
+            {
+              "file": "test_semantics.py",
+              "symbols": [
+                {
+                  "name": "SemanticTests",
+                  "kind": "ClassDef",
+                  "line": 5
+                },
+                {
+                  "name": "test_integer_division",
+                  "kind": "FunctionDef",
+                  "line": 6
+                },
+                {
+                  "name": "test_negative_division",
+                  "kind": "FunctionDef",
+                  "line": 9
+                },
+                {
+                  "name": "test_label",
+                  "kind": "FunctionDef",
+                  "line": 12
+                }
+              ],
+              "imports": [
+                {
+                  "line": 1,
+                  "text": "import unittest"
+                },
+                {
+                  "line": 2,
+                  "text": "from semantics import split_bill, label"
+                }
+              ],
+              "tree_sitter_errors": null,
+              "python3_syntax": true,
+              "complexity": [
+                {
+                  "name": "SemanticTests",
+                  "complexity": 2,
+                  "line": 5
+                },
+                {
+                  "name": "test_integer_division",
+                  "complexity": 1,
+                  "line": 6
+                },
+                {
+                  "name": "test_negative_division",
+                  "complexity": 1,
+                  "line": 9
+                },
+                {
+                  "name": "test_label",
+                  "complexity": 1,
+                  "line": 12
+                }
+              ],
+              "maintainability": 73.03000893491131,
+              "lines": 13,
+              "sha256": "9407968e82f6320f15a3939471b788c36a78fa9ce3630bc99e651549507c979e"
+            }
+          ],
+          "issues": [],
+          "dependency_graph": [
+            {
+              "source": "test_semantics.py",
+              "import": "import unittest"
+            },
+            {
+              "source": "test_semantics.py",
+              "import": "from semantics import split_bill, label"
+            }
+          ],
+          "dependencies": {},
+          "tests": [
+            "test_semantics.py"
+          ],
+          "skipped": [],
+          "risk": "medium",
+          "metrics": {
+            "python_files": 2,
+            "lines": 20,
+            "legacy_issues": 0,
+            "test_files": 1
+          },
+          "missing_information": [
+            "Dependency compatibility needs human review",
+            "Runtime equivalence is not static proof"
+          ],
+          "parser": "ast only"
+        },
+        "duration": 0.01108840000233613,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 1208,
+      "agent": "legacy_analyst",
+      "kind": "llm",
+      "payload": {
+        "tokens": 1792,
+        "total_tokens": 1792,
+        "model": "qwen/qwen3.8-27b"
+      }
+    },
+    {
+      "id": 1209,
+      "agent": "legacy_analyst",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "semantics.py"
+        },
+        "result": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return unicode(value)\n",
+        "duration": 0.0027479999989736825,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 1210,
+      "agent": "legacy_analyst",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "test_semantics.py"
+        },
+        "result": "import unittest\nfrom semantics import split_bill, label\n\n\nclass SemanticTests(unittest.TestCase):\n    def test_integer_division(self):\n        self.assertEqual(split_bill(5, 2), 2)\n\n    def test_negative_division(self):\n        self.assertEqual(split_bill(-5, 2), -3)\n\n    def test_label(self):\n        self.assertEqual(label(42), '42')\n",
+        "duration": 0.001715999998850748,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 1211,
+      "agent": "legacy_analyst",
+      "kind": "tool",
+      "payload": {
+        "name": "run_static_analysis",
+        "arguments": {},
+        "result": {
+          "ruff": {
+            "exit_code": 1,
+            "report": [
+              {
+                "cell": null,
+                "code": "F821",
+                "end_location": {
+                  "column": 19,
+                  "row": 7
+                },
+                "filename": "%PROJECT_ROOT%\\runtime\\workspaces\\f949abe7-5500-428a-a67e-5a17f31d0e09\\semantics.py",
+                "fix": null,
+                "location": {
+                  "column": 12,
+                  "row": 7
+                },
+                "message": "Undefined name `unicode`",
+                "name": "undefined-name",
+                "noqa_row": 7,
+                "severity": "error",
+                "url": "https://docs.astral.sh/ruff/rules/undefined-name"
+              },
+              {
+                "cell": null,
+                "code": "I001",
+                "end_location": {
+                  "column": 40,
+                  "row": 2
+                },
+                "filename": "%PROJECT_ROOT%\\runtime\\workspaces\\f949abe7-5500-428a-a67e-5a17f31d0e09\\test_semantics.py",
+                "fix": {
+                  "applicability": "safe",
+                  "edits": [
+                    {
+                      "content": "import unittest\n\nfrom semantics import label, split_bill\n\n\n",
+                      "end_location": {
+                        "column": 1,
+                        "row": 5
+                      },
+                      "location": {
+                        "column": 1,
+                        "row": 1
+                      }
+                    }
+                  ],
+                  "message": "Organize imports"
+                },
+                "location": {
+                  "column": 1,
+                  "row": 1
+                },
+                "message": "Import block is un-sorted or un-formatted",
+                "name": "unsorted-imports",
+                "noqa_row": 1,
+                "severity": "error",
+                "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+              }
+            ],
+            "stderr": ""
+          },
+          "bandit": {
+            "exit_code": 0,
+            "report": {
+              "errors": [],
+              "generated_at": "2026-12-10T22:50:43Z",
+              "metrics": {
+                "%PROJECT_ROOT%\\runtime\\workspaces\\f949abe7-5500-428a-a67e-5a17f31d0e09\\semantics.py": {
+                  "CONFIDENCE.HIGH": 0,
+                  "CONFIDENCE.LOW": 0,
+                  "CONFIDENCE.MEDIUM": 0,
+                  "CONFIDENCE.UNDEFINED": 0,
+                  "SEVERITY.HIGH": 0,
+                  "SEVERITY.LOW": 0,
+                  "SEVERITY.MEDIUM": 0,
+                  "SEVERITY.UNDEFINED": 0,
+                  "loc": 4,
+                  "nosec": 0,
+                  "skipped_tests": 0
+                },
+                "%PROJECT_ROOT%\\runtime\\workspaces\\f949abe7-5500-428a-a67e-5a17f31d0e09\\test_semantics.py": {
+                  "CONFIDENCE.HIGH": 0,
+                  "CONFIDENCE.LOW": 0,
+                  "CONFIDENCE.MEDIUM": 0,
+                  "CONFIDENCE.UNDEFINED": 0,
+                  "SEVERITY.HIGH": 0,
+                  "SEVERITY.LOW": 0,
+                  "SEVERITY.MEDIUM": 0,
+                  "SEVERITY.UNDEFINED": 0,
+                  "loc": 9,
+                  "nosec": 0,
+                  "skipped_tests": 0
+                },
+                "_totals": {
+                  "CONFIDENCE.HIGH": 0,
+                  "CONFIDENCE.LOW": 0,
+                  "CONFIDENCE.MEDIUM": 0,
+                  "CONFIDENCE.UNDEFINED": 0,
+                  "SEVERITY.HIGH": 0,
+                  "SEVERITY.LOW": 0,
+                  "SEVERITY.MEDIUM": 0,
+                  "SEVERITY.UNDEFINED": 0,
+                  "loc": 13,
+                  "nosec": 0,
+                  "skipped_tests": 0
+                }
+              },
+              "results": []
+            },
+            "stderr": "[main]\tINFO\tprofile include tests: None\n[main]\tINFO\tprofile exclude tests: None\n[main]\tINFO\tcli include tests: None\n[main]\tINFO\tcli exclude tests: None\n"
+          }
+        },
+        "duration": 0.45321760000661016,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 1212,
+      "agent": "legacy_analyst",
+      "kind": "llm",
+      "payload": {
+        "tokens": 2936,
+        "total_tokens": 4728,
+        "model": "qwen/qwen3.8-27b"
+      }
+    },
+    {
+      "id": 1213,
+      "agent": "legacy_analyst",
+      "kind": "decision",
+      "payload": {
+        "summary": "Analyzed a 2-file Python 2 legacy module. semantics.py has two Python 2-isms: (1) `total / people` integer division — in Python 3 this becomes float division, breaking test_integer_division (expects 2, would get 2.5) and test_negative_division (expects -3, would get -2.5); (2) `unicode(value)` — undefined in Python 3 (ruff F821), must become `str(value)`. test_semantics.py has only a cosmetic unsorted-imports issue (I001). No security issues (bandit clean). Migration is low-risk: two targeted edits in semantics.py preserve all existing test assertions. Runtime equivalence must be confirmed by executing the test suite after migration.",
+        "tools": [],
+        "recommendations": [
+          "Run the full test suite (python -m unittest test_semantics) after T1+T2 to confirm runtime equivalence — static analysis alone is not proof.",
+          "Verify no other callers of split_bill or label exist outside this workspace before finalizing.",
+          "Consider adding a type hint or docstring clarifying that split_bill returns int (floor division) to prevent future regressions."
+        ],
+        "tasks": [
+          {
+            "id": "T1",
+            "description": "Replace Python 2 integer division `total / people` with `total // people` in split_bill() to preserve floor-division semantics (tests expect 2 for 5/2 and -3 for -5/2).",
+            "files": [
+              "semantics.py"
+            ],
+            "priority": 5,
+            "dependencies": [],
+            "risk": "low",
+            "transformation": "python2_to_3",
+            "acceptance": [
+              "split_bill(5, 2) == 2",
+              "split_bill(-5, 2) == -3",
+              "No changed test assertions"
+            ],
+            "tests": [
+              "test_semantics.py::SemanticTests::test_integer_division",
+              "test_semantics.py::SemanticTests::test_negative_division"
+            ],
+            "human_review": false,
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "T2",
+            "description": "Replace `unicode(value)` with `str(value)` in label() to fix F821 undefined-name error in Python 3. Behavior is equivalent for the tested integer input (42 -> '42').",
+            "files": [
+              "semantics.py"
+            ],
+            "priority": 5,
+            "dependencies": [],
+            "risk": "low",
+            "transformation": "python2_to_3",
+            "acceptance": [
+              "label(42) == '42'",
+              "No F821 ruff error",
+              "No changed test assertions"
+            ],
+            "tests": [
+              "test_semantics.py::SemanticTests::test_label"
+            ],
+            "human_review": false,
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "T3",
+            "description": "Fix unsorted imports in test_semantics.py (ruff I001): reorder to `from semantics import label, split_bill`. Cosmetic only; no behavior change.",
+            "files": [
+              "test_semantics.py"
+            ],
+            "priority": 2,
+            "dependencies": [],
+            "risk": "low",
+            "transformation": "python2_to_3",
+            "acceptance": [
+              "ruff I001 resolved",
+              "All tests still pass"
+            ],
+            "tests": [
+              "unittest discovery"
+            ],
+            "human_review": false,
+            "status": "pending",
+            "attempts": 0
+          }
+        ],
+        "replan": false
+      }
+    },
+    {
+      "id": 1214,
+      "agent": "analyze",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 1215,
+      "agent": "baseline",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 1216,
+      "agent": "regression_verifier",
+      "kind": "baseline",
+      "payload": {
+        "verdict": "PASSED",
+        "reason": "Actual unittest execution of an audited trusted fixture",
+        "exit_code": 0,
+        "stdout": "LEGACYPILOT_RESULT={\"failures\": 0, \"skipped\": 0, \"errors\": 0, \"tests_run\": 3, \"test_ids\": [\"test_semantics.SemanticTests.test_integer_division\", \"test_semantics.SemanticTests.test_label\", \"test_semantics.SemanticTests.test_negative_division\"]}\n",
+        "stderr": "test_integer_division (test_semantics.SemanticTests) ... ok\ntest_label (test_semantics.SemanticTests) ... ok\ntest_negative_division (test_semantics.SemanticTests) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+        "tests_run": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duration": 0.19583589999820106,
+        "coverage": null,
+        "test_ids": [
+          "test_semantics.SemanticTests.test_integer_division",
+          "test_semantics.SemanticTests.test_label",
+          "test_semantics.SemanticTests.test_negative_division"
+        ],
+        "runner": "local",
+        "python_version": "2.7.18",
+        "trust_status": "developer_approved",
+        "security_limitations": [
+          "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+          "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+          "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+        ],
+        "evidence": {
+          "fixture_id": "semantics",
+          "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+          "status": "developer_approved",
+          "files": [
+            "semantics.py",
+            "test_semantics.py"
+          ]
+        }
+      }
+    },
+    {
+      "id": 1217,
+      "agent": "baseline",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 1218,
+      "agent": "plan",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 1219,
+      "agent": "migration_planner",
+      "kind": "llm",
+      "payload": {
+        "tokens": 1874,
+        "total_tokens": 6602,
+        "model": "qwen/qwen3.8-27b"
+      }
+    },
+    {
+      "id": 1220,
+      "agent": "migration_planner",
+      "kind": "decision",
+      "payload": {
+        "summary": "Baseline PASSED on Python 2.7.18 (3/3 tests). One source file (semantics.py) with division semantics (integer/negative division tests) requires human review. Single task: migrate semantics.py with human_review=true.",
+        "tools": [],
+        "recommendations": [],
+        "tasks": [
+          {
+            "id": "T1",
+            "description": "Migrate semantics.py from Python 2 to Python 3. Division semantics (integer division, negative division) require human review to preserve behavior.",
+            "files": [
+              "semantics.py"
+            ],
+            "priority": 1,
+            "dependencies": [],
+            "risk": "high",
+            "transformation": "python2_to_3",
+            "acceptance": [
+              "Python 3 syntax",
+              "No changed test assertions",
+              "Baseline comparison"
+            ],
+            "tests": [
+              "unittest discovery"
+            ],
+            "human_review": true,
+            "status": "pending",
+            "attempts": 0
+          }
+        ],
+        "replan": false
+      }
+    },
+    {
+      "id": 1221,
+      "agent": "plan",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 1222,
+      "agent": "approval",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 1223,
+      "agent": "developer-review",
+      "kind": "plan_review",
+      "payload": {
+        "authorization": "Explicit user mission 2026-12-10, approved-fixture experiment",
+        "plan": [
+          {
+            "id": "T1",
+            "description": "Migrate semantics.py from Python 2 to Python 3. Division semantics (integer division, negative division) require human review to preserve behavior.",
+            "files": [
+              "semantics.py"
+            ],
+            "priority": 1,
+            "dependencies": [],
+            "risk": "high",
+            "transformation": "python2_to_3",
+            "acceptance": [
+              "Python 3 syntax",
+              "No changed test assertions",
+              "Baseline comparison"
+            ],
+            "tests": [
+              "unittest discovery"
+            ],
+            "human_review": true,
+            "status": "pending",
+            "attempts": 0
+          }
+        ],
+        "approved": true,
+        "risk_acknowledgment": "Integer-division contract in audited fixture tests"
+      }
+    },
+    {
+      "id": 1224,
+      "agent": "user",
+      "kind": "approve",
+      "payload": {
+        "approved": true,
+        "excluded_tasks": [],
+        "acknowledge_risks": true
+      }
+    },
+    {
+      "id": 1225,
+      "agent": "approval",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 1226,
+      "agent": "approval",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 1227,
+      "agent": "select",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 1228,
+      "agent": "select",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 1229,
+      "agent": "checkpoint",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 1230,
+      "agent": "checkpoint",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 1231,
+      "agent": "transform",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 1232,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "semantics.py"
+        },
+        "result": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return unicode(value)\n",
+        "duration": 0.0035967000003438443,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 1233,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "deterministic_migration",
+        "arguments": {
+          "source": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return unicode(value)\n"
+        },
+        "result": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return str(value)\n",
+        "duration": 0.04893319999973755,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 1234,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "apply_patch",
+        "arguments": {
+          "proposal": {
+            "summary": "Targeted Fissix Python migration",
+            "edits": [
+              {
+                "file": "semantics.py",
+                "old": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return unicode(value)\n",
+                "new": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return str(value)\n"
+              }
+            ]
+          },
+          "allowed_files": [
+            "semantics.py"
+          ]
+        },
+        "result": [
+          {
+            "file": "semantics.py",
+            "old": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return unicode(value)\n",
+            "new": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return str(value)\n",
+            "diff": "--- a/semantics.py\n+++ b/semantics.py\n@@ -4,4 +4,4 @@\n \n \n def label(value):\n-    return unicode(value)\n+    return str(value)\n",
+            "sha256": "eb4d6f5966571b330967545e1739614b8a910e6ada0012c93a84140ec13ed90f"
+          }
+        ],
+        "duration": 0.002139900010661222,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 1235,
+      "agent": "code_transformer",
+      "kind": "decision",
+      "payload": {
+        "summary": "Targeted Fissix Python migration",
+        "files": [
+          "semantics.py"
+        ]
+      }
+    },
+    {
+      "id": 1236,
+      "agent": "transform",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 1237,
+      "agent": "verify",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 1238,
+      "agent": "regression_verifier",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "semantics.py"
+        },
+        "result": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return str(value)\n",
+        "duration": 0.004723100006231107,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 1239,
+      "agent": "regression_verifier",
+      "kind": "tool",
+      "payload": {
+        "name": "run_unit_tests",
+        "arguments": {
+          "version": "3"
+        },
+        "result": {
+          "verdict": "FAILED",
+          "reason": "Actual unittest execution of an audited trusted fixture",
+          "exit_code": 1,
+          "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 3, \"failures\": 2, \"errors\": 0, \"skipped\": 0, \"test_ids\": [\"test_semantics.SemanticTests.test_integer_division\", \"test_semantics.SemanticTests.test_label\", \"test_semantics.SemanticTests.test_negative_division\"]}\n",
+          "stderr": "test_integer_division (test_semantics.SemanticTests.test_integer_division) ... FAIL\ntest_label (test_semantics.SemanticTests.test_label) ... ok\ntest_negative_division (test_semantics.SemanticTests.test_negative_division) ... FAIL\n\n======================================================================\nFAIL: test_integer_division (test_semantics.SemanticTests.test_integer_division)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-_7bns425\\test_semantics.py\", line 7, in test_integer_division\n    self.assertEqual(split_bill(5, 2), 2)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 2.5 != 2\n\n======================================================================\nFAIL: test_negative_division (test_semantics.SemanticTests.test_negative_division)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-_7bns425\\test_semantics.py\", line 10, in test_negative_division\n    self.assertEqual(split_bill(-5, 2), -3)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: -2.5 != -3\n\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nFAILED (failures=2)\n",
+          "tests_run": 3,
+          "failures": 2,
+          "errors": 0,
+          "skipped": 0,
+          "duration": 0.2808655999979237,
+          "coverage": null,
+          "test_ids": [
+            "test_semantics.SemanticTests.test_integer_division",
+            "test_semantics.SemanticTests.test_label",
+            "test_semantics.SemanticTests.test_negative_division"
+          ],
+          "runner": "local",
+          "python_version": "3.14.0",
+          "trust_status": "developer_approved",
+          "security_limitations": [
+            "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+            "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+            "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+          ],
+          "evidence": {
+            "fixture_id": "semantics",
+            "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+            "status": "developer_approved",
+            "files": [
+              "semantics.py",
+              "test_semantics.py"
+            ]
+          }
+        },
+        "duration": 0.2810170000011567,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 1240,
+      "agent": "regression_verifier",
+      "kind": "llm",
+      "payload": {
+        "tokens": 2487,
+        "total_tokens": 9089,
+        "model": "qwen/qwen3.8-27b"
+      }
+    },
+    {
+      "id": 1241,
+      "agent": "regression_verifier",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "semantics.py"
+        },
+        "result": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return str(value)\n",
+        "duration": 0.0008279000030597672,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 1242,
+      "agent": "regression_verifier",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "test_semantics.py"
+        },
+        "result": "import unittest\nfrom semantics import split_bill, label\n\n\nclass SemanticTests(unittest.TestCase):\n    def test_integer_division(self):\n        self.assertEqual(split_bill(5, 2), 2)\n\n    def test_negative_division(self):\n        self.assertEqual(split_bill(-5, 2), -3)\n\n    def test_label(self):\n        self.assertEqual(label(42), '42')\n",
+        "duration": 0.0012263000098755583,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 1243,
+      "agent": "regression_verifier",
+      "kind": "llm",
+      "payload": {
+        "tokens": 2604,
+        "total_tokens": 11693,
+        "model": "qwen/qwen3.8-27b"
+      }
+    },
+    {
+      "id": 1244,
+      "agent": "regression_verifier",
+      "kind": "decision",
+      "payload": {
+        "summary": "FAILED: 2 of 3 tests fail after Python 2→3 transformation of semantics.py. The division operator `/` now returns float in Python 3, but the business contract (integer currency units, round down as in Python 2) and the unchanged test assertions require floor-division semantics: split_bill(5,2)==2 and split_bill(-5,2)==-3. This is a targeted, in-scope repair: replace `/` with `//` in split_bill. No dependency incompatibility; no replan needed. Human review flag remains appropriate given high risk, but the fix is unambiguous from the documented contract and tests.",
+        "tools": [],
+        "recommendations": [
+          "Replace `return total / people` with `return total // people` in semantics.py to preserve Python 2 floor-division semantics required by the business contract and unchanged test assertions.",
+          "Re-run unittest discovery after the repair to confirm all 3 tests pass.",
+          "Retain human_review=true for final sign-off given high risk, but the targeted fix is deterministic."
+        ],
+        "tasks": [
+          {
+            "id": "T1",
+            "description": "Migrate semantics.py from Python 2 to Python 3. Division semantics (integer division, negative division) require human review to preserve behavior.",
+            "files": [
+              "semantics.py"
+            ],
+            "priority": 1,
+            "dependencies": [],
+            "risk": "high",
+            "transformation": "python2_to_3",
+            "acceptance": [
+              "Python 3 syntax",
+              "No changed test assertions",
+              "Baseline comparison"
+            ],
+            "tests": [
+              "unittest discovery"
+            ],
+            "human_review": true,
+            "status": "pending",
+            "attempts": 1
+          }
+        ],
+        "replan": false
+      }
+    },
+    {
+      "id": 1245,
+      "agent": "regression_verifier",
+      "kind": "verdict",
+      "payload": {
+        "verdict": "FAILED",
+        "reason": "Tests fail after transformation",
+        "result": {
+          "verdict": "FAILED",
+          "reason": "Actual unittest execution of an audited trusted fixture",
+          "exit_code": 1,
+          "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 3, \"failures\": 2, \"errors\": 0, \"skipped\": 0, \"test_ids\": [\"test_semantics.SemanticTests.test_integer_division\", \"test_semantics.SemanticTests.test_label\", \"test_semantics.SemanticTests.test_negative_division\"]}\n",
+          "stderr": "test_integer_division (test_semantics.SemanticTests.test_integer_division) ... FAIL\ntest_label (test_semantics.SemanticTests.test_label) ... ok\ntest_negative_division (test_semantics.SemanticTests.test_negative_division) ... FAIL\n\n======================================================================\nFAIL: test_integer_division (test_semantics.SemanticTests.test_integer_division)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-_7bns425\\test_semantics.py\", line 7, in test_integer_division\n    self.assertEqual(split_bill(5, 2), 2)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 2.5 != 2\n\n======================================================================\nFAIL: test_negative_division (test_semantics.SemanticTests.test_negative_division)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"%USERPROFILE%\\AppData\\Local\\Temp\\legacypilot-reviewed-_7bns425\\test_semantics.py\", line 10, in test_negative_division\n    self.assertEqual(split_bill(-5, 2), -3)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: -2.5 != -3\n\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nFAILED (failures=2)\n",
+          "tests_run": 3,
+          "failures": 2,
+          "errors": 0,
+          "skipped": 0,
+          "duration": 0.2808655999979237,
+          "coverage": null,
+          "test_ids": [
+            "test_semantics.SemanticTests.test_integer_division",
+            "test_semantics.SemanticTests.test_label",
+            "test_semantics.SemanticTests.test_negative_division"
+          ],
+          "runner": "local",
+          "python_version": "3.14.0",
+          "trust_status": "developer_approved",
+          "security_limitations": [
+            "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+            "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+            "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+          ],
+          "evidence": {
+            "fixture_id": "semantics",
+            "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+            "status": "developer_approved",
+            "files": [
+              "semantics.py",
+              "test_semantics.py"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 1246,
+      "agent": "verify",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 1247,
+      "agent": "transform",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 1248,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "semantics.py"
+        },
+        "result": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return unicode(value)\n",
+        "duration": 0.003623700002208352,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 1249,
+      "agent": "code_transformer",
+      "kind": "llm",
+      "payload": {
+        "tokens": 1631,
+        "total_tokens": 13324,
+        "model": "qwen/qwen3.8-27b"
+      }
+    },
+    {
+      "id": 1250,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "apply_patch",
+        "arguments": {
+          "proposal": {
+            "summary": "Fix Python 2 to 3 migration: use integer division (//) to preserve Python 2 floor division semantics, and replace unicode() with str() for Python 3 compatibility.",
+            "edits": [
+              {
+                "file": "semantics.py",
+                "old": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return unicode(value)",
+                "new": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total // people\n\n\ndef label(value):\n    return str(value)"
+              }
+            ]
+          },
+          "allowed_files": [
+            "semantics.py"
+          ]
+        },
+        "result": [
+          {
+            "file": "semantics.py",
+            "old": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total / people\n\n\ndef label(value):\n    return unicode(value)\n",
+            "new": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total // people\n\n\ndef label(value):\n    return str(value)\n",
+            "diff": "--- a/semantics.py\n+++ b/semantics.py\n@@ -1,7 +1,7 @@\n def split_bill(total, people):\n     # Business contract: integer currency units, round down as in Python 2.\n-    return total / people\n+    return total // people\n \n \n def label(value):\n-    return unicode(value)\n+    return str(value)\n",
+            "sha256": "ff1807e2eb39b8e82a74ece4411771692b31338e8ec6fc2bef174a3c61b3d549"
+          }
+        ],
+        "duration": 0.00233279999520164,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 1251,
+      "agent": "code_transformer",
+      "kind": "decision",
+      "payload": {
+        "summary": "Fix Python 2 to 3 migration: use integer division (//) to preserve Python 2 floor division semantics, and replace unicode() with str() for Python 3 compatibility.",
+        "files": [
+          "semantics.py"
+        ]
+      }
+    },
+    {
+      "id": 1252,
+      "agent": "transform",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 1253,
+      "agent": "verify",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 1254,
+      "agent": "regression_verifier",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "semantics.py"
+        },
+        "result": "def split_bill(total, people):\n    # Business contract: integer currency units, round down as in Python 2.\n    return total // people\n\n\ndef label(value):\n    return str(value)\n",
+        "duration": 0.0033854999928735197,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 1255,
+      "agent": "regression_verifier",
+      "kind": "tool",
+      "payload": {
+        "name": "run_unit_tests",
+        "arguments": {
+          "version": "3"
+        },
+        "result": {
+          "verdict": "PASSED",
+          "reason": "Actual unittest execution of an audited trusted fixture",
+          "exit_code": 0,
+          "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 3, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"test_ids\": [\"test_semantics.SemanticTests.test_integer_division\", \"test_semantics.SemanticTests.test_label\", \"test_semantics.SemanticTests.test_negative_division\"]}\n",
+          "stderr": "test_integer_division (test_semantics.SemanticTests.test_integer_division) ... ok\ntest_label (test_semantics.SemanticTests.test_label) ... ok\ntest_negative_division (test_semantics.SemanticTests.test_negative_division) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+          "tests_run": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "duration": 0.23278260001097806,
+          "coverage": null,
+          "test_ids": [
+            "test_semantics.SemanticTests.test_integer_division",
+            "test_semantics.SemanticTests.test_label",
+            "test_semantics.SemanticTests.test_negative_division"
+          ],
+          "runner": "local",
+          "python_version": "3.14.0",
+          "trust_status": "developer_approved",
+          "security_limitations": [
+            "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+            "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+            "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+          ],
+          "evidence": {
+            "fixture_id": "semantics",
+            "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+            "status": "developer_approved",
+            "files": [
+              "semantics.py",
+              "test_semantics.py"
+            ]
+          }
+        },
+        "duration": 0.23287629999686033,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 1256,
+      "agent": "regression_verifier",
+      "kind": "verdict",
+      "payload": {
+        "verdict": "PASSED",
+        "reason": "Same existing tests pass; equivalence beyond this coverage remains unproven",
+        "result": {
+          "verdict": "PASSED",
+          "reason": "Actual unittest execution of an audited trusted fixture",
+          "exit_code": 0,
+          "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 3, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"test_ids\": [\"test_semantics.SemanticTests.test_integer_division\", \"test_semantics.SemanticTests.test_label\", \"test_semantics.SemanticTests.test_negative_division\"]}\n",
+          "stderr": "test_integer_division (test_semantics.SemanticTests.test_integer_division) ... ok\ntest_label (test_semantics.SemanticTests.test_label) ... ok\ntest_negative_division (test_semantics.SemanticTests.test_negative_division) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+          "tests_run": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "duration": 0.23278260001097806,
+          "coverage": null,
+          "test_ids": [
+            "test_semantics.SemanticTests.test_integer_division",
+            "test_semantics.SemanticTests.test_label",
+            "test_semantics.SemanticTests.test_negative_division"
+          ],
+          "runner": "local",
+          "python_version": "3.14.0",
+          "trust_status": "developer_approved",
+          "security_limitations": [
+            "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+            "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+            "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+          ],
+          "evidence": {
+            "fixture_id": "semantics",
+            "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+            "status": "developer_approved",
+            "files": [
+              "semantics.py",
+              "test_semantics.py"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 1257,
+      "agent": "verify",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 1258,
+      "agent": "accept",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 1259,
+      "agent": "code_transformer",
+      "kind": "checkpoint",
+      "payload": {
+        "commit": "d475b07bbd8f703ffc7594b36c2dad676205d870",
+        "task": "T1"
+      }
+    },
+    {
+      "id": 1260,
+      "agent": "accept",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 1261,
+      "agent": "select",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 1262,
+      "agent": "select",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 1263,
+      "agent": "finalize",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 1264,
+      "agent": "finalize",
+      "kind": "completed",
+      "payload": {}
+    }
+  ],
+  "created_at": "2026-12-10T22:50:38.110387+00:00",
+  "elapsed_from_creation_seconds": 150.063026,
+  "timing_note": "Actual host wall timestamps: migration row creation to report measurement; includes provider waits, approvals, retry delays and control overhead. Original execution_time undercounts pre-approval phases in the study engine and is retained for transparency."
+}

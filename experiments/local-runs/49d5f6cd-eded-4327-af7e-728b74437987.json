@@ -1,0 +1,1343 @@
+{
+  "migration_id": "49d5f6cd-eded-4327-af7e-728b74437987",
+  "status": "completed",
+  "analysis": {
+    "files": [
+      "calculator.py",
+      "test_calculator.py"
+    ],
+    "inventory": [
+      {
+        "file": "calculator.py",
+        "symbols": [],
+        "imports": [],
+        "tree_sitter_errors": null,
+        "python3_syntax": false,
+        "complexity": [],
+        "maintainability": null,
+        "lines": 11,
+        "sha256": "a1cfd87841f8c9935fc572dee58d8e56972cb110d32c85b3f6d08030869ce923"
+      },
+      {
+        "file": "test_calculator.py",
+        "symbols": [
+          {
+            "name": "CalculatorTests",
+            "kind": "ClassDef",
+            "line": 5
+          },
+          {
+            "name": "test_add",
+            "kind": "FunctionDef",
+            "line": 6
+          },
+          {
+            "name": "test_squares",
+            "kind": "FunctionDef",
+            "line": 9
+          }
+        ],
+        "imports": [
+          {
+            "line": 1,
+            "text": "import unittest"
+          },
+          {
+            "line": 2,
+            "text": "from calculator import add, squares"
+          }
+        ],
+        "tree_sitter_errors": null,
+        "python3_syntax": true,
+        "complexity": [
+          {
+            "name": "CalculatorTests",
+            "complexity": 2,
+            "line": 5
+          },
+          {
+            "name": "test_add",
+            "complexity": 1,
+            "line": 6
+          },
+          {
+            "name": "test_squares",
+            "complexity": 1,
+            "line": 9
+          }
+        ],
+        "maintainability": 100.0,
+        "lines": 10,
+        "sha256": "3cc797e0ac1178528085a4483a8bc50095d9b66ee2261cd84ad73573ceb0d78c"
+      }
+    ],
+    "issues": [],
+    "dependency_graph": [
+      {
+        "source": "test_calculator.py",
+        "import": "import unittest"
+      },
+      {
+        "source": "test_calculator.py",
+        "import": "from calculator import add, squares"
+      }
+    ],
+    "dependencies": {},
+    "tests": [
+      "test_calculator.py"
+    ],
+    "skipped": [],
+    "risk": "medium",
+    "metrics": {
+      "python_files": 2,
+      "lines": 21,
+      "legacy_issues": 0,
+      "test_files": 1
+    },
+    "missing_information": [
+      "Dependency compatibility needs human review",
+      "Runtime equivalence is not static proof"
+    ],
+    "parser": "ast only",
+    "recommendations": [
+      "Establish an executable baseline BEFORE transforming: run 'python -m unittest test_calculator -v' under a Python 2 interpreter (or a py2-compatible shim) to capture passing output, since the current code is Python 2-only and will not parse under Python 3.",
+      "After migration, re-run the same unittest suite under Python 3 and diff results against the baseline to prove runtime equivalence (xrange->range and print statement->function are behavior-preserving for these inputs, but this must be verified, not assumed).",
+      "xrange->range is safe here because squares() only iterates; no reliance on lazy evaluation or huge ranges is present.",
+      "The print statement in announce() is not covered by any test; add a lightweight test or at minimum a manual smoke check to confirm print(value) behaves as intended post-migration.",
+      "Dependency compatibility (stdlib unittest + local calculator only) is low-risk but was flagged for human review; confirm no external packages are expected.",
+      "Consider adding a ruff/isort pre-commit gate to keep imports sorted and catch Python 2 syntax early in future changes."
+    ],
+    "summary": "Analyzed a 2-file Python 2 legacy project (calculator.py + test_calculator.py, 21 lines). calculator.py uses Python 2-only syntax: xrange() (line 7) and a print statement (line 11, 'print value'), which is a hard syntax error under Python 3 (confirmed by ruff invalid-syntax and bandit AST parse failure). test_calculator.py is already Python 3 compatible (unittest, assertEqual) and only needs import sorting (ruff I001). No dependency graph beyond stdlib unittest and the local calculator module. Risk is medium: the migration is small and mechanical, but runtime equivalence (xrange vs range, print statement vs function) must be verified by executing the existing tests after transformation. No secrets or sensitive data observed. Missing evidence: no executable baseline run yet, and dependency compatibility flagged for human review."
+  },
+  "plan": [
+    {
+      "id": "calc-001",
+      "description": "Migrate calculator.py from Python 2 to Python 3: (1) replace xrange(count) with range(count) in squares(); (2) convert 'print value' statement to 'print(value)' function call in announce(). No division, bytes/text, input, or iterator semantics changes present.",
+      "files": [
+        "calculator.py"
+      ],
+      "priority": 1,
+      "dependencies": [],
+      "risk": "low",
+      "transformation": "python2_to_3",
+      "acceptance": [
+        "Python 3 syntax check passes (py_compile)",
+        "No changed test assertions",
+        "Baseline comparison: test_add and test_squares still pass",
+        "xrange replaced with range",
+        "print statement converted to print() function call"
+      ],
+      "tests": [
+        "unittest discovery",
+        "test_calculator.CalculatorTests.test_add",
+        "test_calculator.CalculatorTests.test_squares"
+      ],
+      "human_review": true,
+      "status": "passed",
+      "attempts": 1
+    }
+  ],
+  "baseline": {
+    "verdict": "PASSED",
+    "reason": "Actual unittest execution of an audited trusted fixture",
+    "exit_code": 0,
+    "stdout": "LEGACYPILOT_RESULT={\"failures\": 0, \"skipped\": 0, \"errors\": 0, \"tests_run\": 2, \"test_ids\": [\"test_calculator.CalculatorTests.test_add\", \"test_calculator.CalculatorTests.test_squares\"]}\n",
+    "stderr": "test_add (test_calculator.CalculatorTests) ... ok\ntest_squares (test_calculator.CalculatorTests) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+    "tests_run": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration": 0.24448369999299757,
+    "coverage": null,
+    "test_ids": [
+      "test_calculator.CalculatorTests.test_add",
+      "test_calculator.CalculatorTests.test_squares"
+    ],
+    "runner": "local",
+    "python_version": "2.7.18",
+    "trust_status": "developer_approved",
+    "security_limitations": [
+      "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+      "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+      "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+    ],
+    "evidence": {
+      "fixture_id": "calculator",
+      "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+      "status": "developer_approved",
+      "files": [
+        "calculator.py",
+        "test_calculator.py"
+      ]
+    }
+  },
+  "tests": [
+    {
+      "task": "calc-001",
+      "attempt": 1,
+      "verdict": "PASSED",
+      "reason": "Actual unittest execution of an audited trusted fixture",
+      "exit_code": 0,
+      "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 2, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"test_ids\": [\"test_calculator.CalculatorTests.test_add\", \"test_calculator.CalculatorTests.test_squares\"]}\n",
+      "stderr": "test_add (test_calculator.CalculatorTests.test_add) ... ok\ntest_squares (test_calculator.CalculatorTests.test_squares) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+      "tests_run": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration": 0.23798199999146163,
+      "coverage": null,
+      "test_ids": [
+        "test_calculator.CalculatorTests.test_add",
+        "test_calculator.CalculatorTests.test_squares"
+      ],
+      "runner": "local",
+      "python_version": "3.14.0",
+      "trust_status": "developer_approved",
+      "security_limitations": [
+        "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+        "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+        "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+      ],
+      "evidence": {
+        "fixture_id": "calculator",
+        "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+        "status": "developer_approved",
+        "files": [
+          "calculator.py",
+          "test_calculator.py"
+        ]
+      }
+    }
+  ],
+  "changes": [
+    {
+      "task": "calc-001",
+      "attempt": 1,
+      "agent": "code_transformer",
+      "file": "calculator.py",
+      "old": "# -*- coding: utf-8 -*-\ndef add(left, right):\n    return left + right\n\n\ndef squares(count):\n    return [number * number for number in xrange(count)]\n\n\ndef announce(value):\n    print value\n",
+      "new": "# -*- coding: utf-8 -*-\ndef add(left, right):\n    return left + right\n\n\ndef squares(count):\n    return [number * number for number in range(count)]\n\n\ndef announce(value):\n    print(value)\n",
+      "diff": "--- a/calculator.py\n+++ b/calculator.py\n@@ -4,8 +4,8 @@\n \n \n def squares(count):\n-    return [number * number for number in xrange(count)]\n+    return [number * number for number in range(count)]\n \n \n def announce(value):\n-    print value\n+    print(value)\n",
+      "sha256": "74b918daadf499a9525cce2492ecc2d0cb59581ae42e223ffd6c3bc7f0e3db7a"
+    }
+  ],
+  "decisions": [
+    {
+      "agent": "legacy_analyst",
+      "summary": "Analyzed a 2-file Python 2 legacy project (calculator.py + test_calculator.py, 21 lines). calculator.py uses Python 2-only syntax: xrange() (line 7) and a print statement (line 11, 'print value'), which is a hard syntax error under Python 3 (confirmed by ruff invalid-syntax and bandit AST parse failure). test_calculator.py is already Python 3 compatible (unittest, assertEqual) and only needs import sorting (ruff I001). No dependency graph beyond stdlib unittest and the local calculator module. Risk is medium: the migration is small and mechanical, but runtime equivalence (xrange vs range, print statement vs function) must be verified by executing the existing tests after transformation. No secrets or sensitive data observed. Missing evidence: no executable baseline run yet, and dependency compatibility flagged for human review.",
+      "tools": [],
+      "recommendations": [
+        "Establish an executable baseline BEFORE transforming: run 'python -m unittest test_calculator -v' under a Python 2 interpreter (or a py2-compatible shim) to capture passing output, since the current code is Python 2-only and will not parse under Python 3.",
+        "After migration, re-run the same unittest suite under Python 3 and diff results against the baseline to prove runtime equivalence (xrange->range and print statement->function are behavior-preserving for these inputs, but this must be verified, not assumed).",
+        "xrange->range is safe here because squares() only iterates; no reliance on lazy evaluation or huge ranges is present.",
+        "The print statement in announce() is not covered by any test; add a lightweight test or at minimum a manual smoke check to confirm print(value) behaves as intended post-migration.",
+        "Dependency compatibility (stdlib unittest + local calculator only) is low-risk but was flagged for human review; confirm no external packages are expected.",
+        "Consider adding a ruff/isort pre-commit gate to keep imports sorted and catch Python 2 syntax early in future changes."
+      ],
+      "tasks": [
+        {
+          "id": "T1",
+          "description": "Migrate calculator.py from Python 2 to Python 3: replace xrange(count) with range(count) (line 7), convert the print statement 'print value' to the print() function (line 11), and remove the unnecessary UTF-8 coding declaration (line 1, ruff UP009). Preserve business behavior of add() and squares().",
+          "files": [
+            "calculator.py"
+          ],
+          "priority": 5,
+          "dependencies": [],
+          "risk": "medium",
+          "transformation": "python2_to_3",
+          "acceptance": [
+            "Python 3 syntax (no xrange, no print statement)",
+            "No changed test assertions",
+            "Baseline comparison: squares(4) == [0,1,4,9] and add(2,3) == 5"
+          ],
+          "tests": [
+            "unittest discovery",
+            "python -m unittest test_calculator -v"
+          ],
+          "human_review": false,
+          "status": "pending",
+          "attempts": 0
+        },
+        {
+          "id": "T2",
+          "description": "Normalize test_calculator.py imports (ruff I001: separate stdlib 'import unittest' from local 'from calculator import add, squares' with a blank line). Do NOT alter any test assertions or test logic.",
+          "files": [
+            "test_calculator.py"
+          ],
+          "priority": 2,
+          "dependencies": [],
+          "risk": "low",
+          "transformation": "python2_to_3",
+          "acceptance": [
+            "Python 3 syntax",
+            "No changed test assertions",
+            "Baseline comparison"
+          ],
+          "tests": [
+            "unittest discovery"
+          ],
+          "human_review": false,
+          "status": "pending",
+          "attempts": 0
+        }
+      ],
+      "replan": false
+    },
+    {
+      "agent": "migration_planner",
+      "summary": "Python 2.7 calculator.py needs one migration task: replace xrange with range and print statement with print() function. Baseline passed (2 tests). Division/bytes/input/iterator semantics not present, but print statement change is a semantic change requiring human review. Single file, single task.",
+      "tools": [],
+      "recommendations": [
+        "Run py_compile on calculator.py after migration to verify Python 3 syntax",
+        "Verify announce() output is unchanged (print(value) produces same output as print value for scalar values)",
+        "Confirm no other Python 2-isms remain (e.g., old-style classes, integer division, unicode literals)"
+      ],
+      "tasks": [
+        {
+          "id": "calc-001",
+          "description": "Migrate calculator.py from Python 2 to Python 3: (1) replace xrange(count) with range(count) in squares(); (2) convert 'print value' statement to 'print(value)' function call in announce(). No division, bytes/text, input, or iterator semantics changes present.",
+          "files": [
+            "calculator.py"
+          ],
+          "priority": 1,
+          "dependencies": [],
+          "risk": "low",
+          "transformation": "python2_to_3",
+          "acceptance": [
+            "Python 3 syntax check passes (py_compile)",
+            "No changed test assertions",
+            "Baseline comparison: test_add and test_squares still pass",
+            "xrange replaced with range",
+            "print statement converted to print() function call"
+          ],
+          "tests": [
+            "unittest discovery",
+            "test_calculator.CalculatorTests.test_add",
+            "test_calculator.CalculatorTests.test_squares"
+          ],
+          "human_review": true,
+          "status": "pending",
+          "attempts": 0
+        }
+      ],
+      "replan": false
+    }
+  ],
+  "final": {
+    "verdict": "PASSED",
+    "reason": "Same existing tests pass; equivalence beyond this coverage remains unproven",
+    "global_tests": {
+      "verdict": "PASSED",
+      "reason": "Actual unittest execution of an audited trusted fixture",
+      "exit_code": 0,
+      "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 2, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"test_ids\": [\"test_calculator.CalculatorTests.test_add\", \"test_calculator.CalculatorTests.test_squares\"]}\n",
+      "stderr": "test_add (test_calculator.CalculatorTests.test_add) ... ok\ntest_squares (test_calculator.CalculatorTests.test_squares) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+      "tests_run": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration": 0.22922480000124779,
+      "coverage": null,
+      "test_ids": [
+        "test_calculator.CalculatorTests.test_add",
+        "test_calculator.CalculatorTests.test_squares"
+      ],
+      "runner": "local",
+      "python_version": "3.14.0",
+      "trust_status": "developer_approved",
+      "security_limitations": [
+        "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+        "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+        "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+      ],
+      "evidence": {
+        "fixture_id": "calculator",
+        "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+        "status": "developer_approved",
+        "files": [
+          "calculator.py",
+          "test_calculator.py"
+        ]
+      }
+    },
+    "partial": false,
+    "limitations": [
+      "Passing tests are not proof of complete functional equivalence",
+      "Only unittest discovery is currently supported by the execution runners",
+      "Project dependencies are not installed automatically",
+      "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+      "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+      "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+    ],
+    "runner": {
+      "name": "local",
+      "available": true,
+      "isolated": false,
+      "trusted_fixtures_only": true,
+      "interpreters": {
+        "2.7": {
+          "path": "%USERPROFILE%\\AppData\\Local\\LegacyPilot Python27\\python.exe",
+          "version": [
+            2,
+            7,
+            18
+          ],
+          "available": true
+        },
+        "3": {
+          "version": [
+            3,
+            14,
+            0
+          ],
+          "path": "%PROJECT_ROOT%\\.venv\\Scripts\\python.exe",
+          "available": true
+        }
+      },
+      "project_authorized": true,
+      "security_limitations": [
+        "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+        "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+        "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+      ]
+    },
+    "diff": "diff --git a/calculator.py b/calculator.py\nindex 794ab92..1a461a5 100644\n--- a/calculator.py\n+++ b/calculator.py\n@@ -4,8 +4,8 @@ def add(left, right):\n \n \n def squares(count):\n-    return [number * number for number in xrange(count)]\n+    return [number * number for number in range(count)]\n \n \n def announce(value):\n-    print value\n+    print(value)"
+  },
+  "tokens": 8537,
+  "execution_time": 13.338526999999885,
+  "runner": {
+    "name": "local",
+    "available": true,
+    "isolated": false,
+    "trusted_fixtures_only": true,
+    "interpreters": {
+      "2.7": {
+        "path": "%USERPROFILE%\\AppData\\Local\\LegacyPilot Python27\\python.exe",
+        "version": [
+          2,
+          7,
+          18
+        ],
+        "available": true
+      },
+      "3": {
+        "version": [
+          3,
+          14,
+          0
+        ],
+        "path": "%PROJECT_ROOT%\\.venv\\Scripts\\python.exe",
+        "available": true
+      }
+    },
+    "project_authorized": true,
+    "security_limitations": [
+      "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+      "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+      "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+    ]
+  },
+  "fixture_authorization": {
+    "fixture_id": "calculator",
+    "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+    "status": "developer_approved",
+    "files": [
+      "calculator.py",
+      "test_calculator.py"
+    ],
+    "origin_path": "%PROJECT_ROOT%\\runtime\\projects\\fafb7990-8640-4305-8cb4-bbbcf3a0a04d",
+    "workspace_path": "%PROJECT_ROOT%\\runtime\\workspaces\\1f059387-e71c-45cd-980d-ab6f67ad62a4",
+    "source": "trusted-fixture:calculator"
+  },
+  "errors": [],
+  "configuration": "D",
+  "fixture": "calculator",
+  "model": "qwen/qwen3.8-27b",
+  "provider": "groq",
+  "measured_at": "2026-12-10T22:32:24.266876+00:00",
+  "wall_seconds": 112.6291024999955,
+  "protocol": {
+    "temperature": 0.0,
+    "max_tokens": 30000,
+    "max_attempts": 3,
+    "max_output_tokens": 2048,
+    "max_run_seconds": 600,
+    "rate_limit_retries": 3,
+    "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa"
+  },
+  "events": [
+    {
+      "id": 536,
+      "agent": "user",
+      "kind": "start",
+      "payload": {}
+    },
+    {
+      "id": 537,
+      "agent": "preflight",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 538,
+      "agent": "preflight",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 539,
+      "agent": "analyze",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 540,
+      "agent": "legacy_analyst",
+      "kind": "tool",
+      "payload": {
+        "name": "scan_repository",
+        "arguments": {
+          "use_tree_sitter": false
+        },
+        "result": {
+          "files": [
+            "calculator.py",
+            "test_calculator.py"
+          ],
+          "inventory": [
+            {
+              "file": "calculator.py",
+              "symbols": [],
+              "imports": [],
+              "tree_sitter_errors": null,
+              "python3_syntax": false,
+              "complexity": [],
+              "maintainability": null,
+              "lines": 11,
+              "sha256": "a1cfd87841f8c9935fc572dee58d8e56972cb110d32c85b3f6d08030869ce923"
+            },
+            {
+              "file": "test_calculator.py",
+              "symbols": [
+                {
+                  "name": "CalculatorTests",
+                  "kind": "ClassDef",
+                  "line": 5
+                },
+                {
+                  "name": "test_add",
+                  "kind": "FunctionDef",
+                  "line": 6
+                },
+                {
+                  "name": "test_squares",
+                  "kind": "FunctionDef",
+                  "line": 9
+                }
+              ],
+              "imports": [
+                {
+                  "line": 1,
+                  "text": "import unittest"
+                },
+                {
+                  "line": 2,
+                  "text": "from calculator import add, squares"
+                }
+              ],
+              "tree_sitter_errors": null,
+              "python3_syntax": true,
+              "complexity": [
+                {
+                  "name": "CalculatorTests",
+                  "complexity": 2,
+                  "line": 5
+                },
+                {
+                  "name": "test_add",
+                  "complexity": 1,
+                  "line": 6
+                },
+                {
+                  "name": "test_squares",
+                  "complexity": 1,
+                  "line": 9
+                }
+              ],
+              "maintainability": 100.0,
+              "lines": 10,
+              "sha256": "3cc797e0ac1178528085a4483a8bc50095d9b66ee2261cd84ad73573ceb0d78c"
+            }
+          ],
+          "issues": [],
+          "dependency_graph": [
+            {
+              "source": "test_calculator.py",
+              "import": "import unittest"
+            },
+            {
+              "source": "test_calculator.py",
+              "import": "from calculator import add, squares"
+            }
+          ],
+          "dependencies": {},
+          "tests": [
+            "test_calculator.py"
+          ],
+          "skipped": [],
+          "risk": "medium",
+          "metrics": {
+            "python_files": 2,
+            "lines": 21,
+            "legacy_issues": 0,
+            "test_files": 1
+          },
+          "missing_information": [
+            "Dependency compatibility needs human review",
+            "Runtime equivalence is not static proof"
+          ],
+          "parser": "ast only"
+        },
+        "duration": 0.009943400000338443,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 541,
+      "agent": "legacy_analyst",
+      "kind": "llm",
+      "payload": {
+        "tokens": 1566,
+        "total_tokens": 1566,
+        "model": "qwen/qwen3.8-27b"
+      }
+    },
+    {
+      "id": 542,
+      "agent": "legacy_analyst",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "calculator.py"
+        },
+        "result": "# -*- coding: utf-8 -*-\ndef add(left, right):\n    return left + right\n\n\ndef squares(count):\n    return [number * number for number in xrange(count)]\n\n\ndef announce(value):\n    print value\n",
+        "duration": 0.0007975000044098124,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 543,
+      "agent": "legacy_analyst",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "test_calculator.py"
+        },
+        "result": "import unittest\nfrom calculator import add, squares\n\n\nclass CalculatorTests(unittest.TestCase):\n    def test_add(self):\n        self.assertEqual(add(2, 3), 5)\n\n    def test_squares(self):\n        self.assertEqual(squares(4), [0, 1, 4, 9])\n",
+        "duration": 0.002777399990009144,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 544,
+      "agent": "legacy_analyst",
+      "kind": "tool",
+      "payload": {
+        "name": "run_static_analysis",
+        "arguments": {},
+        "result": {
+          "ruff": {
+            "exit_code": 1,
+            "report": [
+              {
+                "cell": null,
+                "code": "UP009",
+                "end_location": {
+                  "column": 24,
+                  "row": 1
+                },
+                "filename": "%PROJECT_ROOT%\\runtime\\workspaces\\1f059387-e71c-45cd-980d-ab6f67ad62a4\\calculator.py",
+                "fix": null,
+                "location": {
+                  "column": 1,
+                  "row": 1
+                },
+                "message": "UTF-8 encoding declaration is unnecessary",
+                "name": "utf8-encoding-declaration",
+                "noqa_row": 1,
+                "severity": "error",
+                "url": "https://docs.astral.sh/ruff/rules/utf8-encoding-declaration"
+              },
+              {
+                "cell": null,
+                "code": "invalid-syntax",
+                "end_location": {
+                  "column": 16,
+                  "row": 11
+                },
+                "filename": "%PROJECT_ROOT%\\runtime\\workspaces\\1f059387-e71c-45cd-980d-ab6f67ad62a4\\calculator.py",
+                "fix": null,
+                "location": {
+                  "column": 11,
+                  "row": 11
+                },
+                "message": "Simple statements must be separated by newlines or semicolons",
+                "name": "invalid-syntax",
+                "noqa_row": null,
+                "severity": "error",
+                "url": null
+              },
+              {
+                "cell": null,
+                "code": "I001",
+                "end_location": {
+                  "column": 36,
+                  "row": 2
+                },
+                "filename": "%PROJECT_ROOT%\\runtime\\workspaces\\1f059387-e71c-45cd-980d-ab6f67ad62a4\\test_calculator.py",
+                "fix": {
+                  "applicability": "safe",
+                  "edits": [
+                    {
+                      "content": "import unittest\n\nfrom calculator import add, squares\n\n\n",
+                      "end_location": {
+                        "column": 1,
+                        "row": 5
+                      },
+                      "location": {
+                        "column": 1,
+                        "row": 1
+                      }
+                    }
+                  ],
+                  "message": "Organize imports"
+                },
+                "location": {
+                  "column": 1,
+                  "row": 1
+                },
+                "message": "Import block is un-sorted or un-formatted",
+                "name": "unsorted-imports",
+                "noqa_row": 1,
+                "severity": "error",
+                "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+              }
+            ],
+            "stderr": ""
+          },
+          "bandit": {
+            "exit_code": 0,
+            "report": {
+              "errors": [
+                {
+                  "filename": "%PROJECT_ROOT%\\runtime\\workspaces\\1f059387-e71c-45cd-980d-ab6f67ad62a4\\calculator.py",
+                  "reason": "syntax error while parsing AST from file"
+                }
+              ],
+              "generated_at": "2026-12-10T22:30:40Z",
+              "metrics": {
+                "%PROJECT_ROOT%\\runtime\\workspaces\\1f059387-e71c-45cd-980d-ab6f67ad62a4\\calculator.py": {
+                  "loc": 6,
+                  "nosec": 0,
+                  "skipped_tests": 0
+                },
+                "%PROJECT_ROOT%\\runtime\\workspaces\\1f059387-e71c-45cd-980d-ab6f67ad62a4\\test_calculator.py": {
+                  "CONFIDENCE.HIGH": 0,
+                  "CONFIDENCE.LOW": 0,
+                  "CONFIDENCE.MEDIUM": 0,
+                  "CONFIDENCE.UNDEFINED": 0,
+                  "SEVERITY.HIGH": 0,
+                  "SEVERITY.LOW": 0,
+                  "SEVERITY.MEDIUM": 0,
+                  "SEVERITY.UNDEFINED": 0,
+                  "loc": 7,
+                  "nosec": 0,
+                  "skipped_tests": 0
+                },
+                "_totals": {
+                  "CONFIDENCE.HIGH": 0,
+                  "CONFIDENCE.LOW": 0,
+                  "CONFIDENCE.MEDIUM": 0,
+                  "CONFIDENCE.UNDEFINED": 0,
+                  "SEVERITY.HIGH": 0,
+                  "SEVERITY.LOW": 0,
+                  "SEVERITY.MEDIUM": 0,
+                  "SEVERITY.UNDEFINED": 0,
+                  "loc": 13,
+                  "nosec": 0,
+                  "skipped_tests": 0
+                }
+              },
+              "results": []
+            },
+            "stderr": "[main]\tINFO\tprofile include tests: None\n[main]\tINFO\tprofile exclude tests: None\n[main]\tINFO\tcli include tests: None\n[main]\tINFO\tcli exclude tests: None\n"
+          }
+        },
+        "duration": 2.214827800009516,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 546,
+      "agent": "legacy_analyst",
+      "kind": "llm",
+      "payload": {
+        "tokens": 3151,
+        "total_tokens": 4717,
+        "model": "qwen/qwen3.8-27b"
+      }
+    },
+    {
+      "id": 547,
+      "agent": "legacy_analyst",
+      "kind": "decision",
+      "payload": {
+        "summary": "Analyzed a 2-file Python 2 legacy project (calculator.py + test_calculator.py, 21 lines). calculator.py uses Python 2-only syntax: xrange() (line 7) and a print statement (line 11, 'print value'), which is a hard syntax error under Python 3 (confirmed by ruff invalid-syntax and bandit AST parse failure). test_calculator.py is already Python 3 compatible (unittest, assertEqual) and only needs import sorting (ruff I001). No dependency graph beyond stdlib unittest and the local calculator module. Risk is medium: the migration is small and mechanical, but runtime equivalence (xrange vs range, print statement vs function) must be verified by executing the existing tests after transformation. No secrets or sensitive data observed. Missing evidence: no executable baseline run yet, and dependency compatibility flagged for human review.",
+        "tools": [],
+        "recommendations": [
+          "Establish an executable baseline BEFORE transforming: run 'python -m unittest test_calculator -v' under a Python 2 interpreter (or a py2-compatible shim) to capture passing output, since the current code is Python 2-only and will not parse under Python 3.",
+          "After migration, re-run the same unittest suite under Python 3 and diff results against the baseline to prove runtime equivalence (xrange->range and print statement->function are behavior-preserving for these inputs, but this must be verified, not assumed).",
+          "xrange->range is safe here because squares() only iterates; no reliance on lazy evaluation or huge ranges is present.",
+          "The print statement in announce() is not covered by any test; add a lightweight test or at minimum a manual smoke check to confirm print(value) behaves as intended post-migration.",
+          "Dependency compatibility (stdlib unittest + local calculator only) is low-risk but was flagged for human review; confirm no external packages are expected.",
+          "Consider adding a ruff/isort pre-commit gate to keep imports sorted and catch Python 2 syntax early in future changes."
+        ],
+        "tasks": [
+          {
+            "id": "T1",
+            "description": "Migrate calculator.py from Python 2 to Python 3: replace xrange(count) with range(count) (line 7), convert the print statement 'print value' to the print() function (line 11), and remove the unnecessary UTF-8 coding declaration (line 1, ruff UP009). Preserve business behavior of add() and squares().",
+            "files": [
+              "calculator.py"
+            ],
+            "priority": 5,
+            "dependencies": [],
+            "risk": "medium",
+            "transformation": "python2_to_3",
+            "acceptance": [
+              "Python 3 syntax (no xrange, no print statement)",
+              "No changed test assertions",
+              "Baseline comparison: squares(4) == [0,1,4,9] and add(2,3) == 5"
+            ],
+            "tests": [
+              "unittest discovery",
+              "python -m unittest test_calculator -v"
+            ],
+            "human_review": false,
+            "status": "pending",
+            "attempts": 0
+          },
+          {
+            "id": "T2",
+            "description": "Normalize test_calculator.py imports (ruff I001: separate stdlib 'import unittest' from local 'from calculator import add, squares' with a blank line). Do NOT alter any test assertions or test logic.",
+            "files": [
+              "test_calculator.py"
+            ],
+            "priority": 2,
+            "dependencies": [],
+            "risk": "low",
+            "transformation": "python2_to_3",
+            "acceptance": [
+              "Python 3 syntax",
+              "No changed test assertions",
+              "Baseline comparison"
+            ],
+            "tests": [
+              "unittest discovery"
+            ],
+            "human_review": false,
+            "status": "pending",
+            "attempts": 0
+          }
+        ],
+        "replan": false
+      }
+    },
+    {
+      "id": 548,
+      "agent": "analyze",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 549,
+      "agent": "baseline",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 550,
+      "agent": "regression_verifier",
+      "kind": "baseline",
+      "payload": {
+        "verdict": "PASSED",
+        "reason": "Actual unittest execution of an audited trusted fixture",
+        "exit_code": 0,
+        "stdout": "LEGACYPILOT_RESULT={\"failures\": 0, \"skipped\": 0, \"errors\": 0, \"tests_run\": 2, \"test_ids\": [\"test_calculator.CalculatorTests.test_add\", \"test_calculator.CalculatorTests.test_squares\"]}\n",
+        "stderr": "test_add (test_calculator.CalculatorTests) ... ok\ntest_squares (test_calculator.CalculatorTests) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+        "tests_run": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "duration": 0.24448369999299757,
+        "coverage": null,
+        "test_ids": [
+          "test_calculator.CalculatorTests.test_add",
+          "test_calculator.CalculatorTests.test_squares"
+        ],
+        "runner": "local",
+        "python_version": "2.7.18",
+        "trust_status": "developer_approved",
+        "security_limitations": [
+          "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+          "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+          "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+        ],
+        "evidence": {
+          "fixture_id": "calculator",
+          "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+          "status": "developer_approved",
+          "files": [
+            "calculator.py",
+            "test_calculator.py"
+          ]
+        }
+      }
+    },
+    {
+      "id": 551,
+      "agent": "baseline",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 552,
+      "agent": "plan",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 553,
+      "agent": "migration_planner",
+      "kind": "llm",
+      "payload": {
+        "tokens": 1746,
+        "total_tokens": 6463,
+        "model": "qwen/qwen3.8-27b"
+      }
+    },
+    {
+      "id": 554,
+      "agent": "migration_planner",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "calculator.py"
+        },
+        "result": "# -*- coding: utf-8 -*-\ndef add(left, right):\n    return left + right\n\n\ndef squares(count):\n    return [number * number for number in xrange(count)]\n\n\ndef announce(value):\n    print value\n",
+        "duration": 0.0007303000020328909,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 555,
+      "agent": "migration_planner",
+      "kind": "llm",
+      "payload": {
+        "tokens": 2074,
+        "total_tokens": 8537,
+        "model": "qwen/qwen3.8-27b"
+      }
+    },
+    {
+      "id": 556,
+      "agent": "migration_planner",
+      "kind": "decision",
+      "payload": {
+        "summary": "Python 2.7 calculator.py needs one migration task: replace xrange with range and print statement with print() function. Baseline passed (2 tests). Division/bytes/input/iterator semantics not present, but print statement change is a semantic change requiring human review. Single file, single task.",
+        "tools": [],
+        "recommendations": [
+          "Run py_compile on calculator.py after migration to verify Python 3 syntax",
+          "Verify announce() output is unchanged (print(value) produces same output as print value for scalar values)",
+          "Confirm no other Python 2-isms remain (e.g., old-style classes, integer division, unicode literals)"
+        ],
+        "tasks": [
+          {
+            "id": "calc-001",
+            "description": "Migrate calculator.py from Python 2 to Python 3: (1) replace xrange(count) with range(count) in squares(); (2) convert 'print value' statement to 'print(value)' function call in announce(). No division, bytes/text, input, or iterator semantics changes present.",
+            "files": [
+              "calculator.py"
+            ],
+            "priority": 1,
+            "dependencies": [],
+            "risk": "low",
+            "transformation": "python2_to_3",
+            "acceptance": [
+              "Python 3 syntax check passes (py_compile)",
+              "No changed test assertions",
+              "Baseline comparison: test_add and test_squares still pass",
+              "xrange replaced with range",
+              "print statement converted to print() function call"
+            ],
+            "tests": [
+              "unittest discovery",
+              "test_calculator.CalculatorTests.test_add",
+              "test_calculator.CalculatorTests.test_squares"
+            ],
+            "human_review": true,
+            "status": "pending",
+            "attempts": 0
+          }
+        ],
+        "replan": false
+      }
+    },
+    {
+      "id": 557,
+      "agent": "plan",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 558,
+      "agent": "approval",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 559,
+      "agent": "developer-review",
+      "kind": "plan_review",
+      "payload": {
+        "authorization": "Explicit user mission 2026-12-10, approved-fixture experiment",
+        "plan": [
+          {
+            "id": "calc-001",
+            "description": "Migrate calculator.py from Python 2 to Python 3: (1) replace xrange(count) with range(count) in squares(); (2) convert 'print value' statement to 'print(value)' function call in announce(). No division, bytes/text, input, or iterator semantics changes present.",
+            "files": [
+              "calculator.py"
+            ],
+            "priority": 1,
+            "dependencies": [],
+            "risk": "low",
+            "transformation": "python2_to_3",
+            "acceptance": [
+              "Python 3 syntax check passes (py_compile)",
+              "No changed test assertions",
+              "Baseline comparison: test_add and test_squares still pass",
+              "xrange replaced with range",
+              "print statement converted to print() function call"
+            ],
+            "tests": [
+              "unittest discovery",
+              "test_calculator.CalculatorTests.test_add",
+              "test_calculator.CalculatorTests.test_squares"
+            ],
+            "human_review": true,
+            "status": "pending",
+            "attempts": 0
+          }
+        ],
+        "approved": true,
+        "risk_acknowledgment": "Integer-division contract in audited fixture tests"
+      }
+    },
+    {
+      "id": 560,
+      "agent": "user",
+      "kind": "approve",
+      "payload": {
+        "approved": true,
+        "excluded_tasks": [],
+        "acknowledge_risks": true
+      }
+    },
+    {
+      "id": 561,
+      "agent": "approval",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 562,
+      "agent": "approval",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 563,
+      "agent": "select",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 564,
+      "agent": "select",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 565,
+      "agent": "checkpoint",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 566,
+      "agent": "checkpoint",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 567,
+      "agent": "transform",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 568,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "calculator.py"
+        },
+        "result": "# -*- coding: utf-8 -*-\ndef add(left, right):\n    return left + right\n\n\ndef squares(count):\n    return [number * number for number in xrange(count)]\n\n\ndef announce(value):\n    print value\n",
+        "duration": 0.0006441000004997477,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 569,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "deterministic_migration",
+        "arguments": {
+          "source": "# -*- coding: utf-8 -*-\ndef add(left, right):\n    return left + right\n\n\ndef squares(count):\n    return [number * number for number in xrange(count)]\n\n\ndef announce(value):\n    print value\n"
+        },
+        "result": "# -*- coding: utf-8 -*-\ndef add(left, right):\n    return left + right\n\n\ndef squares(count):\n    return [number * number for number in range(count)]\n\n\ndef announce(value):\n    print(value)\n",
+        "duration": 0.03458240001054946,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 570,
+      "agent": "code_transformer",
+      "kind": "tool",
+      "payload": {
+        "name": "apply_patch",
+        "arguments": {
+          "proposal": {
+            "summary": "Targeted Fissix Python migration",
+            "edits": [
+              {
+                "file": "calculator.py",
+                "old": "# -*- coding: utf-8 -*-\ndef add(left, right):\n    return left + right\n\n\ndef squares(count):\n    return [number * number for number in xrange(count)]\n\n\ndef announce(value):\n    print value\n",
+                "new": "# -*- coding: utf-8 -*-\ndef add(left, right):\n    return left + right\n\n\ndef squares(count):\n    return [number * number for number in range(count)]\n\n\ndef announce(value):\n    print(value)\n"
+              }
+            ]
+          },
+          "allowed_files": [
+            "calculator.py"
+          ]
+        },
+        "result": [
+          {
+            "file": "calculator.py",
+            "old": "# -*- coding: utf-8 -*-\ndef add(left, right):\n    return left + right\n\n\ndef squares(count):\n    return [number * number for number in xrange(count)]\n\n\ndef announce(value):\n    print value\n",
+            "new": "# -*- coding: utf-8 -*-\ndef add(left, right):\n    return left + right\n\n\ndef squares(count):\n    return [number * number for number in range(count)]\n\n\ndef announce(value):\n    print(value)\n",
+            "diff": "--- a/calculator.py\n+++ b/calculator.py\n@@ -4,8 +4,8 @@\n \n \n def squares(count):\n-    return [number * number for number in xrange(count)]\n+    return [number * number for number in range(count)]\n \n \n def announce(value):\n-    print value\n+    print(value)\n",
+            "sha256": "74b918daadf499a9525cce2492ecc2d0cb59581ae42e223ffd6c3bc7f0e3db7a"
+          }
+        ],
+        "duration": 0.002422300007310696,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 571,
+      "agent": "code_transformer",
+      "kind": "decision",
+      "payload": {
+        "summary": "Targeted Fissix Python migration",
+        "files": [
+          "calculator.py"
+        ]
+      }
+    },
+    {
+      "id": 572,
+      "agent": "transform",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 573,
+      "agent": "verify",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 574,
+      "agent": "regression_verifier",
+      "kind": "tool",
+      "payload": {
+        "name": "read_source_file",
+        "arguments": {
+          "file": "calculator.py"
+        },
+        "result": "# -*- coding: utf-8 -*-\ndef add(left, right):\n    return left + right\n\n\ndef squares(count):\n    return [number * number for number in range(count)]\n\n\ndef announce(value):\n    print(value)\n",
+        "duration": 0.003801599988946691,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 575,
+      "agent": "regression_verifier",
+      "kind": "tool",
+      "payload": {
+        "name": "run_unit_tests",
+        "arguments": {
+          "version": "3"
+        },
+        "result": {
+          "verdict": "PASSED",
+          "reason": "Actual unittest execution of an audited trusted fixture",
+          "exit_code": 0,
+          "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 2, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"test_ids\": [\"test_calculator.CalculatorTests.test_add\", \"test_calculator.CalculatorTests.test_squares\"]}\n",
+          "stderr": "test_add (test_calculator.CalculatorTests.test_add) ... ok\ntest_squares (test_calculator.CalculatorTests.test_squares) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+          "tests_run": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "duration": 0.23798199999146163,
+          "coverage": null,
+          "test_ids": [
+            "test_calculator.CalculatorTests.test_add",
+            "test_calculator.CalculatorTests.test_squares"
+          ],
+          "runner": "local",
+          "python_version": "3.14.0",
+          "trust_status": "developer_approved",
+          "security_limitations": [
+            "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+            "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+            "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+          ],
+          "evidence": {
+            "fixture_id": "calculator",
+            "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+            "status": "developer_approved",
+            "files": [
+              "calculator.py",
+              "test_calculator.py"
+            ]
+          }
+        },
+        "duration": 0.238070899999002,
+        "status": "ok"
+      }
+    },
+    {
+      "id": 576,
+      "agent": "regression_verifier",
+      "kind": "verdict",
+      "payload": {
+        "verdict": "PASSED",
+        "reason": "Same existing tests pass; equivalence beyond this coverage remains unproven",
+        "result": {
+          "verdict": "PASSED",
+          "reason": "Actual unittest execution of an audited trusted fixture",
+          "exit_code": 0,
+          "stdout": "LEGACYPILOT_RESULT={\"tests_run\": 2, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"test_ids\": [\"test_calculator.CalculatorTests.test_add\", \"test_calculator.CalculatorTests.test_squares\"]}\n",
+          "stderr": "test_add (test_calculator.CalculatorTests.test_add) ... ok\ntest_squares (test_calculator.CalculatorTests.test_squares) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+          "tests_run": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "duration": 0.23798199999146163,
+          "coverage": null,
+          "test_ids": [
+            "test_calculator.CalculatorTests.test_add",
+            "test_calculator.CalculatorTests.test_squares"
+          ],
+          "runner": "local",
+          "python_version": "3.14.0",
+          "trust_status": "developer_approved",
+          "security_limitations": [
+            "Local subprocess execution is NOT a security sandbox and is NOT equivalent to Docker.",
+            "Only developer-approved fixture provenance, unchanged tests and audited source variants are executable.",
+            "Timeout and a minimal environment reduce exposure but do not isolate the OS, filesystem, network, CPU or RAM."
+          ],
+          "evidence": {
+            "fixture_id": "calculator",
+            "manifest_sha256": "f981a3f5614e26c889b7463791ceeba9bd44d3141d421cac5ca64b32ca5aa6aa",
+            "status": "developer_approved",
+            "files": [
+              "calculator.py",
+              "test_calculator.py"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 577,
+      "agent": "verify",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 578,
+      "agent": "accept",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 579,
+      "agent": "code_transformer",
+      "kind": "checkpoint",
+      "payload": {
+        "commit": "e80b53cb021e48ca11ffde5e04ea1392c7e0d407",
+        "task": "calc-001"
+      }
+    },
+    {
+      "id": 580,
+      "agent": "accept",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 581,
+      "agent": "select",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 582,
+      "agent": "select",
+      "kind": "completed",
+      "payload": {}
+    },
+    {
+      "id": 583,
+      "agent": "finalize",
+      "kind": "started",
+      "payload": {}
+    },
+    {
+      "id": 584,
+      "agent": "finalize",
+      "kind": "completed",
+      "payload": {}
+    }
+  ],
+  "created_at": "2026-12-10T22:30:32.414544+00:00",
+  "elapsed_from_creation_seconds": 111.852332,
+  "timing_note": "Actual host wall timestamps: migration row creation to report measurement; includes provider waits, approvals, retry delays and control overhead. Original execution_time undercounts pre-approval phases in the study engine and is retained for transparency."
+}

@@ -1,0 +1,8 @@
+--- a/semantics.py
++++ b/semantics.py
+@@ -4,4 +4,4 @@
+ 
+ 
+ def label(value):
+-    return unicode(value)
++    return str(value)

@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-10",
+  "scope": "Historical static observations plus separate real local fixture study",
+  "runs": 10,
+  "configurations_A_B_C_D": "See local_matrix.json and local_summary.json",
+  "blockers": [
+    "Docker unavailable, optional for approved local fixtures",
+    "Remote runner not operational; external sources not executed"
+  ],
+  "hypotheses": {
+    "H1": "descriptive local observations only",
+    "H2": "real pilot repair and comparative outcomes recorded",
+    "H3": "confounded AST-only ablation; no general parser-quality claim",
+    "H4": "actual tokens and times recorded; no monetary cost inferred"
+  },
+  "note": "Local pilot passed; comparative outcomes retained; no statistical superiority claim",
+  "local_configurations": "ABCDE",
+  "local_observations": 25
+}

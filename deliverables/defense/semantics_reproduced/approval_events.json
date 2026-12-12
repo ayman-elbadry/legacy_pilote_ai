@@ -1,0 +1,51 @@
+[
+  {
+    "id": 1670,
+    "agent": "developer-review",
+    "kind": "plan_review",
+    "payload": {
+      "authorization": "Explicit user mission: approved-fixture developer-reviewed experiment; no external execution",
+      "plan": [
+        {
+          "id": "T1-semantics-py3",
+          "description": "Migrate semantics.py from Python 2 to Python 3: replace true division with floor division in split_bill, and replace unicode() with str() in label().",
+          "files": [
+            "semantics.py"
+          ],
+          "priority": 1,
+          "dependencies": [],
+          "risk": "high",
+          "transformation": "Line 3: `return total / people` → `return total // people`. Line 7: `return unicode(value)` → `return str(value)`.",
+          "acceptance": [
+            "test_semantics.SemanticTests.test_integer_division passes (5//2 == 2)",
+            "test_semantics.SemanticTests.test_negative_division passes (-5//2 == -3)",
+            "test_semantics.SemanticTests.test_label passes (str(42) == '42')",
+            "No NameError or TypeError at runtime under Python 3"
+          ],
+          "tests": [
+            "test_semantics.SemanticTests.test_integer_division",
+            "test_semantics.SemanticTests.test_label",
+            "test_semantics.SemanticTests.test_negative_division"
+          ],
+          "human_review": true,
+          "status": "pending",
+          "attempts": 0
+        }
+      ],
+      "approved": true,
+      "risk_acknowledgment": "Integer-division contract in audited fixture tests"
+    },
+    "created_at": "2026-12-11T00:19:07.233745"
+  },
+  {
+    "id": 1671,
+    "agent": "user",
+    "kind": "approve",
+    "payload": {
+      "approved": true,
+      "excluded_tasks": [],
+      "acknowledge_risks": true
+    },
+    "created_at": "2026-12-11T00:19:07.347528"
+  }
+]

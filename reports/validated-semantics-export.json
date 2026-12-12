@@ -1,0 +1,13 @@
+{
+  "migration_id": "b4d512be-15c9-4478-8578-f8c880063201",
+  "path": "deliverables/migrations/semantics-validated.zip",
+  "sha256": "88f96ecfa9f8f3f58fe5ef49171aa6ea701697bfa4aeef7f0a314cf2cdae881f",
+  "members": [
+    "project/semantics.py",
+    "project/test_semantics.py",
+    "report.json",
+    "plan.json",
+    "tests.json",
+    "migration.patch"
+  ]
+}

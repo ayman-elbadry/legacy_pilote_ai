@@ -1,0 +1,29 @@
+[
+  {
+    "id": "T1-semantics-division-unicode",
+    "description": "Migrate semantics.py from Python 2 to Python 3: (1) Review and adjust division semantics on line 3 (total / people) — in Py3 '/' is true division; if integer division is intended, use '//' and verify against existing tests test_integer_division and test_negative_division. (2) Replace 'unicode' type reference on line 7 with 'str' (Py3 str is Unicode). Preserve all existing test assertions and business behavior.",
+    "files": [
+      "semantics.py"
+    ],
+    "priority": 5,
+    "dependencies": [],
+    "risk": "high",
+    "transformation": "python2_to_3",
+    "acceptance": [
+      "Python 3 syntax (py_compile passes)",
+      "No changed test assertions",
+      "All 3 baseline tests pass: test_integer_division, test_label, test_negative_division",
+      "Division behavior matches original intent (verified by tests)",
+      "unicode type reference replaced with str"
+    ],
+    "tests": [
+      "unittest discovery",
+      "test_semantics.SemanticTests.test_integer_division",
+      "test_semantics.SemanticTests.test_label",
+      "test_semantics.SemanticTests.test_negative_division"
+    ],
+    "human_review": true,
+    "status": "passed",
+    "attempts": 2
+  }
+]

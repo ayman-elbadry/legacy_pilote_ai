@@ -1,0 +1,51 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	preflight(preflight)
+	analyze(analyze)
+	single_prepare(single_prepare)
+	baseline(baseline)
+	plan(plan)
+	approval(approval)
+	select(select)
+	checkpoint(checkpoint)
+	transform(transform)
+	verify(verify)
+	accept(accept)
+	rollback(rollback)
+	replan(replan)
+	finalize(finalize)
+	code_review(code_review)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> preflight;
+	accept --> select;
+	analyze --> baseline;
+	approval --> select;
+	baseline -. &nbsp;stop&nbsp; .-> __end__;
+	baseline -.-> approval;
+	baseline -.-> plan;
+	checkpoint --> transform;
+	code_review --> verify;
+	plan --> approval;
+	preflight -. &nbsp;stop&nbsp; .-> __end__;
+	preflight -.-> analyze;
+	preflight -.-> single_prepare;
+	replan --> approval;
+	select -.-> checkpoint;
+	select -.-> finalize;
+	single_prepare --> baseline;
+	transform --> verify;
+	verify -.-> accept;
+	verify -.-> code_review;
+	verify -.-> replan;
+	verify -.-> rollback;
+	verify -.-> transform;
+	finalize --> __end__;
+	rollback --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

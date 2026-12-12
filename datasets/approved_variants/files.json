@@ -1,0 +1,6 @@
+{
+  "files.py": [
+    "def normalized_lines(text):\n    return filter(None, [line.strip() for line in text.splitlines()])\n\n\ndef count_lines(text):\n    return len(normalized_lines(text))\n",
+    "def normalized_lines(text):\n    return list(filter(None, [line.strip() for line in text.splitlines()]))\n\n\ndef count_lines(text):\n    return len(normalized_lines(text))\n"
+  ]
+}

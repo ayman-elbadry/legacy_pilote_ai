@@ -1,0 +1,49 @@
+{
+  "migration_id": "fbed1196-31e8-4681-8032-d64f7940731c",
+  "recording": "deliverables/defense/production-audit/demonstration-enregistree.webm",
+  "kind": "Actual browser recording of an already completed real run; not a live model execution",
+  "duration_seconds": 31.293,
+  "scenes": [
+    {
+      "label": "Fixture approuvée, interpréteurs et limites locales",
+      "video_elapsed_seconds": 0.578
+    },
+    {
+      "label": "Analyse réellement enregistrée et risques de division",
+      "video_elapsed_seconds": 3.105
+    },
+    {
+      "label": "Plan exécuté, périmètre et risque approuvé",
+      "video_elapsed_seconds": 6.252
+    },
+    {
+      "label": "Baseline Python 2 et trois tests réussis",
+      "video_elapsed_seconds": 9.294
+    },
+    {
+      "label": "Deux régressions réelles : division positive et négative",
+      "video_elapsed_seconds": 11.418
+    },
+    {
+      "label": "Trois tests réussis après correction Groq",
+      "video_elapsed_seconds": 15.733
+    },
+    {
+      "label": "Premier patch Fissix",
+      "video_elapsed_seconds": 18.964
+    },
+    {
+      "label": "Correction minimale Groq : / devient //",
+      "video_elapsed_seconds": 21.012
+    },
+    {
+      "label": "Quatre agents et journal persistant",
+      "video_elapsed_seconds": 24.676
+    },
+    {
+      "label": "Rapport final et portée des preuves",
+      "video_elapsed_seconds": 28.025
+    }
+  ],
+  "browser_errors": []
+}

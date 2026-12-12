@@ -1,0 +1,10 @@
+FROM docker:cli AS dockercli
+FROM python:3.14-slim
+WORKDIR /app
+COPY --from=dockercli /usr/local/bin/docker /usr/local/bin/docker
+COPY backend/requirements.txt /app/backend/requirements.txt
+RUN pip install --no-cache-dir -r backend/requirements.txt && apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
+COPY backend /app/backend
+COPY sandbox /app/sandbox
+ENV PYTHONPATH=/app/backend PYTHONDONTWRITEBYTECODE=1
+CMD ["python", "-m", "app.workers.worker"]

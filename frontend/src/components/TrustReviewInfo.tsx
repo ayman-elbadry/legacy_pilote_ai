@@ -1,0 +1,10 @@
+import {useQuery} from '@tanstack/react-query';
+import {api} from '../services/api';
+import type {Migration} from '../types';
+
+export default function TrustReviewInfo({migration}:{migration:Migration}){
+  const required=migration.status==='awaiting_code_review'||(migration.status==='blocked'&&!migration.state.fixture_authorization);
+  const data=useQuery({queryKey:['review',migration.id,migration.status],queryFn:()=>api<{candidate:{content_sha256:string;findings:{file:string;line:number;operation:string;requires_isolation:boolean}[]}}> (`/migrations/${migration.id}/review`),enabled:required});
+  if(!required)return null;
+  return <section className="panel"><h2>Revue développeur du code</h2><p>Une approbation du plan ne donne aucune autorisation d’exécution. Aucun agent ne peut approuver le code. subprocess et venv ne sont pas des sandboxes.</p><p>Projet : <code>{migration.project_id}</code></p><p>Préparer le code original avant sa première exécution :</p><pre>{`.\\.venv\\Scripts\\python.exe scripts/review_local_project.py prepare --project-id ${migration.project_id}`}</pre><p>Pour une variante arrêtée en attente de revue, utiliser <code>--migration-id {migration.id}</code>. Lire chaque fichier, le diff, les tests et les effets de bord. La commande <code>approve</code> exige ensuite un terminal humain et la saisie de l’empreinte exacte ; elle peut refuser le code nécessitant une isolation.</p><p>Après autorisation des empreintes exactes, cliquer sur Reprendre. Aucune nouvelle version n’est autorisée automatiquement.</p>{data.error&&<div role="alert">{String(data.error)}</div>}{data.data&&<details><summary>Empreinte et opérations à examiner</summary><p className="mono">{data.data.candidate.content_sha256}</p>{data.data.candidate.findings.length?data.data.candidate.findings.map((f,i)=><p key={i}>{f.file}:{f.line} — {f.operation}{f.requires_isolation?' — BLOCKED : isolation requise':''}</p>):<p>Aucun motif couvert détecté. L’analyse statique ne prouve pas la sécurité.</p>}</details>}</section>;
+}
