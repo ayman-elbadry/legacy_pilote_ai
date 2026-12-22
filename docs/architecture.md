@@ -1,5 +1,17 @@
 # Architecture technique
 
+## Évolution projets complets — 17 décembre 2026
+
+Le stockage ajoute `projects/<id>/source.zip`, `project.json` et `original/`, séparés de `migrations/<id>/workspace`. Les empreintes et copies indépendantes sont gérées par `services/project_storage.py`. Le contrôle des chemins refuse les liens physiques et symboliques. La vérification de l'original ne constitue pas une sandbox.
+
+`MigrationService` conserve les jobs SQLite ; le worker poursuit le graphe existant. Les groupes peuvent être vérifiés syntaxiquement avant les tests ciblés ou globaux ; une porte d'intégration et la validation globale restent obligatoires. Les tests protégés ne sont jamais modifiables par un agent : `testing/test_adaptation.py` propose des copies Fissix séparées, autorisées uniquement par le registre signé de revue humaine. Le runner vérifie l'original, le workspace et les octets de son snapshot d'exécution.
+
+Le frontend réutilise React Query, le polling, Monaco et React Flow. Les nouveaux composants séparent inspection d'import, arbres de fichiers, progression, différences et téléchargements. Les événements, checkpoints, tests et rapports ont aussi des preuves sur disque hors workspace. Les décisions de confiance restent hors des outils LLM et hors des endpoints d'autorisation HTTP.
+
+Le parcours réel et ses limites sont détaillés dans [COMPLETE_PROJECT_MIGRATION.md](COMPLETE_PROJECT_MIGRATION.md). LegacyStock reste à la première revue de confiance ; aucune migration Groq de ce projet n'est revendiquée. Les sections suivantes décrivent l'architecture et les mesures historiques conservées.
+
+Le [graphe Mermaid actuel](complete-project-workflow.mmd) est produit directement par `build_graph(...).get_graph().draw_mermaid()` ; sa génération n'exécute pas le projet importé. L'[empreinte des sources du produit](../reports/platform-source-sha256.json) distingue cette évolution du moteur figé des expériences antérieures.
+
 Édition de fiabilité du 11 décembre : le schéma d’observation des analyste/vérificateur est séparé des tâches du planificateur ; les requêtes Groq JSON sont validées et reprises de façon bornée. Les petits sources sont fournis d’avance et seules les lectures sont mises en cache, jamais les processus de tests. La détection des risques tokenize est commune à C/D ; D retire l’arbre et l’outil Tree-sitter. Les protections locales et le manifeste de variantes restent inchangés. Les détails, paramètres figés et limites de la répétition sont dans le rapport académique final et experiments/reliability-v2/.
 
 Le projet existant conserve FastAPI, React, SQLAlchemy/SQLite, quatre agents, LangGraph, Tree-sitter, Fissix et Groq. L’adaptation introduit `TestRunner` avec `run(root, version)` et `describe()`. Le choix provient de TEST_RUNNER dans .env.

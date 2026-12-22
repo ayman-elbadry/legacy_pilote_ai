@@ -47,7 +47,34 @@ class Store:
                 migration.status = status
 
     def event(self, migration_id, agent, kind, payload):
-        return self.add(Event(migration_id=migration_id, agent=agent, kind=kind, payload=payload))
+        from app.core.security import public_payload
+
+        return self.add(Event(migration_id=migration_id, agent=agent, kind=kind, payload=public_payload(payload)))
+
+    def increase_budget(self, migration_id, limit, default):
+        from app.llm.budget import effective_budget, consumed
+        with self.sessions.begin() as session:
+            item = session.get(Migration, migration_id)
+            if item is None:
+                raise LookupError("Migration not found")
+            if item.status not in {"created", "blocked", "paused", "error", "awaiting_approval", "awaiting_code_review", "incomplete", "human_review_required"}:
+                raise ValueError("Pause the migration before changing its budget")
+            original = dict(item.state)
+            previous = effective_budget(original, default)
+            if limit <= previous:
+                raise ValueError("New budget must be greater than the current limit")
+            required = (original.get("budget_diagnostics") or {}).get("required_for_next_call", 0)
+            if limit < consumed(original)+required:
+                raise ValueError(f"Budget must reach at least {consumed(original)+required} tokens for the recorded next call")
+            state = {**original, "initial_token_budget": original.get("initial_token_budget", original.get("token_budget") or default),
+                     "token_budget": limit, "approved_token_budget": limit}
+            changed = session.execute(update(Migration).where(Migration.id==migration_id, Migration.status==item.status, Migration.state==original).values(state=state))
+            if changed.rowcount != 1:
+                raise ValueError("Migration changed; refresh before increasing its budget")
+            session.add(Event(migration_id=migration_id, agent="user", kind="budget_updated",
+                              payload={"previous_limit": previous, "new_limit": limit, "consumed_preserved": consumed(original),
+                                       "execution_authorization_changed": False}))
+        return self.get(Migration, migration_id)
 
     def events(self, migration_id, after=0, limit=200):
         with self.sessions() as session:

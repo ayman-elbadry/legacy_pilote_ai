@@ -1,0 +1,5 @@
+# EOL interpreter: characterization only, no network at runtime.
+FROM python:2.7.18-slim
+USER 65534:65534
+WORKDIR /workspace
+ENV PYTHONDONTWRITEBYTECODE=1

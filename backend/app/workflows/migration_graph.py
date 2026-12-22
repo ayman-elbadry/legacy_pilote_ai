@@ -46,7 +46,8 @@ def build_graph(context, checkpointer):
         if state["runner_name"] == "local" and not state.get("fixture_authorization"):
             # Inventory is non-executing and does not need a provider or local trust.
             state["analysis_report"] = scan_repository(ctx.root, state.get("configuration") != "D")
-            state["status"] = "blocked"
+            state["status"] = "awaiting_code_review"
+            state["blocked_reason"] = {"kind": "original_code_review", "execution_started": False}
             state["final_report"] = {
                 "verdict": "BLOCKED",
                 "partial": True,
@@ -55,6 +56,12 @@ def build_graph(context, checkpointer):
         return state
 
     def baseline(state):
+        if ctx.validation_mode == "static":
+            state["baseline_results"] = None
+            state["test_profile"] = __import__("app.tools.static_migration", fromlist=["classify_tests"]).classify_tests(ctx.root)
+            ctx.event("regression_verifier", "baseline_not_executed", {"mode": "static", "tests_run": 0,
+                                                                      "reason": "Project execution and imports are prohibited in this mode"})
+            return state
         result = ctx.sandbox.run(ctx.root, state["source_version"]).model_dump(mode="json")
         state["baseline_results"] = result
         ctx.event("regression_verifier", "baseline", result)
@@ -130,6 +137,11 @@ def build_graph(context, checkpointer):
         state["transformation_error"] = ""
         if task["attempts"] > 1:
             rollback(ctx.root, state["task_checkpoint"])
+            for change in state.get("code_changes", []):
+                if change["task"] == task["id"] and change["attempt"] < task["attempts"]:
+                    change["rolled_back"] = True
+            ctx.event("workflow", "rollback", {"task": task["id"], "attempt": task["attempts"] - 1,
+                                                "reason": "retry from task checkpoint", "commit": state["task_checkpoint"]})
         try:
             return CodeTransformer(ctx).run(state)
         except (ValueError, SyntaxError) as exc:
@@ -141,7 +153,9 @@ def build_graph(context, checkpointer):
         if state.get("transformation_error"):
             state["verification"] = {"verdict": "FAILED", "reason": state["transformation_error"]}
         else:
-            if state["configuration"] in {"A", "E"}:
+            if ctx.validation_mode == "static":
+                state = RegressionVerifier(ctx).run_static(state)
+            elif state["configuration"] in {"A", "E"}:
                 result = ctx.sandbox.run(ctx.root, "3").model_dump(mode="json")
                 verdict, reason = compare_baseline(state["baseline_results"], result)
                 state["verification"] = {"verdict": str(verdict), "reason": reason, "result": result}
@@ -151,6 +165,9 @@ def build_graph(context, checkpointer):
         if state["verification"]["verdict"] == Verdict.FAILED:
             error_hash = hashlib.sha256(state["verification"]["reason"].encode()).hexdigest()
             state.setdefault("error_fingerprints", []).append(error_hash)
+        for change in state.get("code_changes", []):
+            if change["task"] == state["migration_plan"][state["current_task"]]["id"] and change["attempt"] == state["migration_plan"][state["current_task"]]["attempts"]:
+                change["verification"] = {key: state["verification"].get(key) for key in ("verdict", "reason", "stage")}
         return state
 
     def route_verdict(state):
@@ -171,7 +188,7 @@ def build_graph(context, checkpointer):
         ):
             return "replan"
         if (
-            task["attempts"] >= state["max_attempts"]
+            task["attempts"] >= task.get("attempt_limit", state["max_attempts"])
             or state["configuration"] in {"A", "B", "E"}
             or len(fingerprints) >= 3
             and len(set(fingerprints[-3:])) == 1
@@ -181,7 +198,9 @@ def build_graph(context, checkpointer):
 
     def accept(state):
         task = state["migration_plan"][state["current_task"]]
-        task["status"] = "passed" if state["verification"]["verdict"] == Verdict.PASSED else "needs_review"
+        task["status"] = ("static_checked" if ctx.validation_mode == "static" else
+                          "converted" if state["verification"].get("syntax_validated") else
+                          "passed" if state["verification"]["verdict"] == Verdict.PASSED else "needs_review")
         state.setdefault("completed_tasks", []).append(task["id"])
         commit = checkpoint(ctx.root, "Applied task " + task["id"])
         ctx.event("code_transformer", "checkpoint", {"commit": commit, "task": task["id"]})
@@ -201,6 +220,9 @@ def build_graph(context, checkpointer):
     def rollback_task(state):
         task = state["migration_plan"][state["current_task"]]
         rollback(ctx.root, state["task_checkpoint"])
+        for change in state.get("code_changes", []):
+            if change["task"] == task["id"]:
+                change["rolled_back"] = True
         task["status"] = "failed"
         state.setdefault("failed_tasks", []).append(task["id"])
         state["status"] = "human_review_required"
@@ -219,25 +241,42 @@ def build_graph(context, checkpointer):
 
     def replan(state):
         rollback(ctx.root, state["task_checkpoint"])
+        for change in state.get("code_changes", []):
+            if change["task"] == state["migration_plan"][state["current_task"]]["id"]:
+                change["rolled_back"] = True
+        ctx.event("workflow", "rollback", {"reason": "replan", "commit": state["task_checkpoint"]})
         state["replan_count"] = state.get("replan_count", 0) + 1
         state["needs_replan"] = False
         return MigrationPlanner(ctx).run(state)
 
     def finalize(state):
+        if ctx.validation_mode == "static":
+            from app.tools.static_migration import finalize_static
+
+            return finalize_static(ctx, state)
         result = ctx.sandbox.run(ctx.root, "3").model_dump(mode="json")
+        if result["verdict"] == "BLOCKED" and "HUMAN_REVIEW_REQUIRED" in result["reason"] and (
+            state.get("fixture_authorization") or {}).get("kind") == "reviewed_project":
+            ctx.persist(state, "awaiting_code_review")
+            interrupt({"kind": "code_review", "message": "Review the exact final variant before global execution"})
+            result = ctx.sandbox.run(ctx.root, "3").model_dump(mode="json")
         verdict, reason = compare_baseline(state["baseline_results"], result)
         tasks = state["migration_plan"]
         syntax = scan_repository(ctx.root, state.get("configuration") != "D")
-        unresolved = [i["file"] for i in syntax["inventory"] if not i["python3_syntax"]]
+        adapted = result.get("evidence", {}).get("test_adaptations", {}).get("files", {})
+        unresolved = [i["file"] for i in syntax["inventory"] if not i["python3_syntax"] and i["file"] not in adapted]
         unresolved.extend(i["file"] for i in syntax["skipped"])
         if unresolved and verdict == Verdict.PASSED:
             verdict, reason = (
                 Verdict.INCONCLUSIVE,
                 "Unvalidated Python sources remain: " + ", ".join(unresolved[:10]),
             )
-        if any(task["status"] != "passed" for task in tasks) and verdict == Verdict.PASSED:
+        if any(task["status"] not in {"passed", "converted"} for task in tasks) and verdict == Verdict.PASSED:
             verdict, reason = Verdict.INCONCLUSIVE, "Some tasks excluded or not fully verified"
         state["status"] = "completed" if verdict == Verdict.PASSED else "incomplete"
+        from app.services.project_storage import assert_original
+
+        state["original_integrity"] = assert_original(ctx.settings, ctx.project)
         state["final_report"] = {
             "verdict": str(verdict),
             "reason": reason,
@@ -280,7 +319,7 @@ def build_graph(context, checkpointer):
         "preflight",
         lambda state: (
             "stop"
-            if state.get("status") == "blocked"
+            if state.get("status") in {"blocked", "awaiting_code_review"}
             else ("single_prepare" if state.get("configuration") in {"A", "E"} else "analyze")
         ),
         {"stop": END, "single_prepare": "single_prepare", "analyze": "analyze"},
@@ -321,21 +360,49 @@ def build_graph(context, checkpointer):
     return graph.compile(checkpointer=checkpointer)
 
 
-def execute_graph(ctx, checkpointer, initial=None, resume=None):
+def execute_graph(ctx, checkpointer, initial=None, resume=None, retry=False):
     from langgraph.types import Command
 
     graph = build_graph(ctx, checkpointer)
     config = {"configurable": {"thread_id": ctx.migration_id}, "recursion_limit": 250}
-    if initial is None and resume is None:
+    if retry:
+        import copy
+
+        state = copy.deepcopy(ctx.current_state)
+        tasks = state.get("migration_plan", [])
+        candidates = [task for task in tasks if task["status"] == "failed"] or [
+            task for task in tasks if task.get("validation_scope", "global") == "global"][-1:]
+        if not candidates or not state.get("human_approval"):
+            raise ValueError("No approved failed/integration task to retry")
+        task = candidates[0]
+        task["status"] = "pending"
+        task["attempt_limit"] = task["attempts"] + state["max_attempts"]
+        state["failed_tasks"] = [name for name in state.get("failed_tasks", []) if name != task["id"]]
+        state["completed_tasks"] = [name for name in state.get("completed_tasks", []) if name != task["id"]]
+        state.setdefault("report_history", []).append(state.get("final_report"))
+        state["final_report"] = None
+        state["status"] = "running"
+        state["error_fingerprints"] = []
+        graph.update_state(config, state, as_node="approval")
+        ctx.persist(state, "running")
+        ctx.event("workflow", "retry", {"task": task["id"], "attempt_limit": task["attempt_limit"],
+                                        "baseline_preserved": True, "plan_preserved": True})
+    if initial is None and resume is None and not retry:
         snapshot = graph.get_state(config)
         if snapshot.values:
             counters = {
                 key: max(snapshot.values.get(key, 0), ctx.current_state.get(key, 0))
                 for key in ("token_usage", "token_budget_used", "execution_time")
             }
+            counters["blocked_reason"] = {}
+            if ctx.current_state.get("approved_token_budget") is not None:
+                counters["approved_token_budget"] = ctx.current_state["approved_token_budget"]
+            for field in ("token_budget", "initial_token_budget", "approved_execution_seconds"):
+                if ctx.current_state.get(field) is not None:
+                    counters[field] = ctx.current_state[field]
             # A failed verifier node may have executed tests before a provider error.
             # Preserve those actual observations even though the node checkpoint did not commit.
-            for key in ("test_results", "previous_errors"):
+            for key in ("test_results", "previous_errors", "agent_decisions", "static_checks"):
                 persisted = ctx.current_state.get(key, [])
                 captured = snapshot.values.get(key, [])
                 if len(persisted) > len(captured) and persisted[: len(captured)] == captured:
@@ -350,9 +417,19 @@ def execute_graph(ctx, checkpointer, initial=None, resume=None):
             key: max(snapshot.values.get(key, 0), persisted.get(key, 0))
             for key in ("token_usage", "token_budget_used", "execution_time")
         }
+        counters["blocked_reason"] = {}
+        if persisted.get("approved_token_budget") is not None:
+            counters["approved_token_budget"] = persisted["approved_token_budget"]
+        for field in ("token_budget", "initial_token_budget", "approved_execution_seconds"):
+            if persisted.get(field) is not None:
+                counters[field] = persisted[field]
+        for field in ("external_validation_observations", "previous_errors", "static_feedback"):
+            saved, captured = persisted.get(field, []), snapshot.values.get(field, [])
+            if len(saved)>len(captured) and saved[:len(captured)]==captured:
+                counters[field] = saved
         payload = Command(resume=resume, update=counters)
     else:
-        payload = initial
+        payload = {**initial, "blocked_reason": {}} if initial is not None else None
     result = graph.invoke(payload, config)
     state = {key: value for key, value in result.items() if not key.startswith("__")}
     state["execution_time"] = state.get("execution_time", 0) + time.monotonic() - ctx.started

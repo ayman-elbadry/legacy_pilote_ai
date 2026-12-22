@@ -25,10 +25,12 @@ class ScanArguments(ToolArguments):
 
 class TestArguments(ToolArguments):
     version: Literal["2.7", "3"] = "3"
+    test_files: list[str] | None = Field(default=None, max_length=50)
 
 
 class TransformArguments(ToolArguments):
     source: str = Field(max_length=524288)
+    file: str | None = Field(default=None, max_length=500)
 
 
 class PatchArguments(ToolArguments):

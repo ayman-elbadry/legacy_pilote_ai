@@ -11,12 +11,13 @@ from app.llm.reliable_chat import ReliableChatProvider
 
 
 class ProviderError(RuntimeError):
-    def __init__(self, message, retry_after=None, http_status=None, kind=None, tokens=0):
+    def __init__(self, message, retry_after=None, http_status=None, kind=None, tokens=0, quota_category=None):
         super().__init__(message)
         self.retry_after = retry_after
         self.http_status = http_status
         self.kind = kind
         self.tokens = tokens
+        self.quota_category = quota_category
 
 
 class LLMProvider(Protocol):

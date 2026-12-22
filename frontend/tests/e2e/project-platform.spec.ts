@@ -1,0 +1,76 @@
+import {test,expect} from '@playwright/test';
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+
+test('real LegacyStock import, original preview, durable worker review and honest partial export',async({page,request})=>{
+  test.setTimeout(120000);
+  const zip=process.env.LEGACY_PROJECT_ZIP||'D:/LegacyStock-Python2.zip';
+  test.skip(!fs.existsSync(zip),'Independent legacy archive is required; no synthetic migration substituted');
+  const raw=fs.readFileSync(zip),originalHash=crypto.createHash('sha256').update(raw).digest('hex');
+  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
+  await page.goto('/new');
+  await page.getByLabel('Archive ZIP').setInputFiles(zip);
+  await expect(page.getByRole('button',{name:'Démarrer l’analyse'})).toBeDisabled();
+  await page.getByRole('button',{name:'Importer et inspecter'}).click();
+  await expect(page.getByRole('heading',{name:'Projet importé'})).toBeVisible({timeout:30000});
+  await expect(page.getByText('48 dont 24 Python')).toBeVisible();
+  await page.getByRole('button',{name:'main.py',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Source originale — main.py'})).toBeVisible();
+  await expect(page.locator('pre').filter({hasText:'LegacyStock: database initialized.'})).toBeVisible();
+  await page.screenshot({path:'../deliverables/screenshots/platform-20261217/01-import-original.png',fullPage:true});
+  await page.getByRole('button',{name:'Démarrer l’analyse'}).click();
+  await expect(page).toHaveURL(/\/migrations\/[a-f0-9-]+$/,{timeout:30000});
+  const id=page.url().split('/').at(-1)!;
+  await expect(page.getByRole('heading',{name:'Revue développeur du code'})).toBeVisible({timeout:30000});
+  await page.getByRole('button',{name:'Préparer le dossier de revue sans exécution'}).click();
+  await expect(page.getByText(/copie\(s\) mécanique\(s\) de tests/)).toBeVisible({timeout:30000});
+  await page.getByText('Empreinte et opérations à examiner',{exact:true}).click();
+  await page.screenshot({path:'../deliverables/screenshots/platform-20261217/02-human-review.png',fullPage:true});
+  const saved=await (await request.get(`/api/v1/migrations/${id}`)).json();
+  expect(saved.status).toBe('awaiting_code_review');
+  expect(saved.state.fixture_authorization).toBeNull();
+  expect(saved.state.baseline_results).toBeUndefined();
+  expect(saved.state.analysis_report.metrics.python_files).toBe(24);
+  const events=await (await request.get(`/api/v1/migrations/${id}/events`)).json();
+  expect(events.filter((event:{kind:string})=>['llm','request'].includes(event.kind))).toEqual([]);
+  const inventory=await (await request.get(`/api/v1/projects/${saved.project_id}/inventory`)).json();
+  expect(inventory.archive_sha256).toBe(originalHash);
+  expect(inventory.original_integrity.status).toBe('verified');
+  const original=await request.get(`/api/v1/projects/${saved.project_id}/download`);
+  expect(crypto.createHash('sha256').update(await original.body()).digest('hex')).toBe(originalHash);
+  await page.reload();
+  await expect(page.getByRole('heading',{name:'Revue développeur du code'})).toBeVisible();
+  await page.getByRole('link',{name:'Diff de code',exact:true}).click();
+  await expect(page.getByRole('navigation',{name:'Arborescence originale'})).toBeVisible();
+  await page.getByRole('navigation',{name:'Arborescence modernisée'}).getByRole('button',{name:'main.py',exact:true}).click();
+  await expect(page.locator('.monaco-diff-editor')).toBeVisible({timeout:30000});
+  await page.screenshot({path:'../deliverables/screenshots/platform-20261217/03-original-current-diff.png',fullPage:true});
+  const target=path.resolve('../runtime/platform-upgrade-20261217');
+  fs.mkdirSync(target,{recursive:true});
+  page.once('dialog',dialog=>dialog.accept());
+  const exported=page.waitForEvent('download');
+  await page.getByRole('button',{name:'Exporter',exact:true}).click();
+  const artifact=await exported;
+  expect(artifact.suggestedFilename()).toContain('PARTIAL-UNVALIDATED');
+  await artifact.saveAs(path.join(target,'LegacyStock-PARTIAL-UNVALIDATED.zip'));
+  expect(await artifact.failure()).toBeNull();
+  fs.writeFileSync(path.join(target,'legacystock-import-evidence.json'),JSON.stringify({migration_id:id,project_id:saved.project_id,original_sha256:originalHash,
+    status:saved.status,python_files:24,archive_files:48,actual_baseline_executed:false,llm_calls:0,original_integrity:inventory.original_integrity,
+    human_review_required:true,real_browser:true,original_source_unmodified:true},null,2));
+  expect(crypto.createHash('sha256').update(fs.readFileSync(zip)).digest('hex')).toBe(originalHash);
+  expect(errors).toEqual([]);
+});
+
+test('drag and drop populates actual archive selection without starting a job',async({page})=>{
+  const zip=path.resolve('../deliverables/fixtures/calculator.zip');
+  await page.goto('/new');
+  const payload=fs.readFileSync(zip).toString('base64');
+  const transfer=await page.evaluateHandle(({payload})=>{const data=new DataTransfer();const bytes=Uint8Array.from(atob(payload),char=>char.charCodeAt(0));data.items.add(new File([bytes],'dropped-project.zip',{type:'application/zip'}));return data;},{payload});
+  await page.locator('.drop-zone').dispatchEvent('drop',{dataTransfer:transfer});
+  await expect(page.getByText('dropped-project.zip',{exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Démarrer l’analyse'})).toBeDisabled();
+  await page.getByRole('button',{name:'Importer et inspecter'}).click();
+  await expect(page.getByRole('heading',{name:'Projet importé'})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Démarrer l’analyse'})).toBeEnabled();
+});

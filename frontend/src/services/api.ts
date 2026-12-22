@@ -24,9 +24,9 @@ export async function allItems<T>(path: string): Promise<{items:T[]}> {
   }
 }
 
-export async function allEvents<T extends {id:number}>(path:string):Promise<T[]> {
+export async function allEvents<T extends {id:number}>(path:string,after=0):Promise<T[]> {
   const items:T[]=[];
-  let cursor=0;
+  let cursor=after;
   for(;;){
     const page=await api<T[]>(`${path}?after=${cursor}`);
     if(!page.length)return items;
@@ -38,11 +38,20 @@ export async function allEvents<T extends {id:number}>(path:string):Promise<T[]>
   }
 }
 
-export async function download(path: string, name: string) {
+export async function artifactResponse(path: string) {
   const token = sessionStorage.getItem('legacypilot-token');
   const response = await fetch(BASE + path, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
   if (!response.ok) throw new Error('Le téléchargement a échoué');
+  return response;
+}
+
+export async function download(path: string, name: string) {
+  const response = await artifactResponse(path);
   const url = URL.createObjectURL(await response.blob());
-  const anchor = document.createElement('a'); anchor.href = url; anchor.download = name; anchor.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  const disposition=response.headers?.get('Content-Disposition')||'';
+  const serverName=/filename="([^"/\\]+)"/.exec(disposition)?.[1];
+  const anchor = document.createElement('a'); anchor.href = url; anchor.download = serverName||name;
+  anchor.style.display='none'; document.body.appendChild(anchor); anchor.click(); anchor.remove();
+  // Keep the backing bytes alive while browsers/security scanners acquire large archives.
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
 }

@@ -1,4 +1,10 @@
-# Publication du 12 décembre 2026
+# Mise à jour du 22 décembre 2026
+
+Cette version ajoute la migration statique des projets complets, la gestion du budget par migration, la comparaison avant/après et le générateur de rapports PDF. Deux exemples de PDF issus de migrations réelles sont disponibles dans `deliverables/rapports-migration/`.
+
+Les bases SQLite, les traces brutes, les clés, les archives des projets importés et le banc Windows de validation externe restent sur le poste de développement. Les résultats des exemples PDF sont consultables hors ligne. Les actions de lancement sur l’hôte nécessitent les copies auditées et l’autorisation de l’opérateur.
+
+## Publication du 12 décembre 2026
 
 Ce dépôt publie un instantané assaini du projet existant. L'historique Git local, les bases d'exécution, le registre de confiance, les clés API, les environnements installés et les fichiers temporaires ne sont pas transférés.
 

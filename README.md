@@ -4,6 +4,16 @@ Application académique de migration **Python 2.7 vers Python 3**, avec quatre a
 
 ![LegacyPilot AI](deliverables/screenshots/dashboard.png)
 
+## Migrations de projets complets et rapports PDF
+
+Le projet inspecte un ZIP avant exécution, conserve l’approbation du plan et permet d’ajuster le budget de tokens d’une migration. Le mode statique produit un candidat lorsque la validation dynamique est indisponible. La démonstration Tkinter de LegacyStock nécessite le banc Windows audité, ses interpréteurs et une autorisation locale. Un clone neuf ne contient ni les migrations privées ni ce banc.
+
+Chaque migration peut produire un rapport PDF paginé à partir des preuves enregistrées. Pour une migration existante dans votre base, ouvrir **Rapport → Rapport PDF** ou exécuter `scripts/regenerate_migration_pdf.py` avec l’interpréteur du projet et son identifiant. Cette opération est locale et ne consomme aucun token Groq.
+
+- [Exemple de rapport de revue statique](deliverables/rapports-migration/a2f4566f-9214-4098-b05c-a582a70c3385/migration.pdf).
+- [Exemple de rapport avec recette fonctionnelle externe](deliverables/rapports-migration/a365e4dc-cf83-4287-bb10-aba200052337/migration.pdf).
+- [Migration d’un projet complet](docs/COMPLETE_PROJECT_MIGRATION.md), [mode statique](docs/STATIC_MIGRATION.md) et [budget de tokens](docs/TOKEN_BUDGET.md).
+
 ## Démarrer sur Windows
 
 Prérequis : **Python 3.14**, Node.js avec npm et Git. La baseline locale nécessite également **Python 2.7.18**, à installer séparément si absent. Docker est optionnel.

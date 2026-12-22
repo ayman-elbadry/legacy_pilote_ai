@@ -98,7 +98,7 @@ def load_record(directory, project_id):
         raise TrustError("Developer review registry invalid") from None
 
 
-def grant_review(settings, project, root, candidate, reviewer):
+def grant_review(settings, project, root, candidate, reviewer, *, test_copies=None):
     """Called only by interactive developer CLI or explicit unit-test setup."""
     current = inspect_content(root)
     if current != candidate:
@@ -140,6 +140,12 @@ def grant_review(settings, project, root, candidate, reviewer):
         "reviewed_at": datetime.now(timezone.utc).isoformat(),
         "files": candidate["files"],
     }
+    if test_copies is not None:
+        from app.testing.test_adaptation import prepare_test_copies
+
+        if test_copies != prepare_test_copies(Path(root)):
+            raise TrustError("Mechanical test copies changed; review the exact deterministic output")
+        record["approved_versions"][candidate["content_sha256"]]["test_copies"] = test_copies
     key = key_path.read_bytes()
     envelope = {"record": record, "signature": hmac.new(key, canonical(record), hashlib.sha256).hexdigest()}
     temporary = record_path.with_suffix(".pending")
@@ -181,3 +187,68 @@ def verify_reviewed_content(root, authorization):
         "content_sha256": candidate["content_sha256"],
         "files": sorted(candidate["files"]),
     }
+
+
+def reviewed_execution_files(files, authorization, version):
+    """Produce an exact signed execution view after original workspace verification."""
+    if version != "3":
+        return files, None
+    from app.testing.test_adaptation import needs_test_copies
+
+    record = load_record(authorization["registry_dir"], authorization["project_id"])
+    inventory = {name: {"sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw),
+                        "protected": is_test(name) or not name.endswith(".py")} for name, raw in files.items()}
+    fingerprint = hashlib.sha256(canonical(inventory)).hexdigest()
+    approval = record["approved_versions"].get(fingerprint)
+    if approval is None:
+        raise TrustError("HUMAN_REVIEW_REQUIRED: execution inventory is not a signed reviewed version")
+    copies = approval.get("test_copies")
+    if not copies:
+        if needs_test_copies(files):
+            raise TrustError("HUMAN_REVIEW_REQUIRED: Python 2 tests need separately reviewed mechanical Python 3 copies")
+        return files, None
+    output = dict(files)
+    for name, specification in copies["files"].items():
+        if name not in output or not is_test(name) or not name.endswith(".py"):
+            raise TrustError("Invalid reviewed test copy inventory")
+        raw = specification["source"].encode("utf-8")
+        if hashlib.sha256(output[name]).hexdigest() != specification["original_sha256"] or hashlib.sha256(raw).hexdigest() != specification["sha256"]:
+            raise TrustError("Reviewed test copy hash mismatch")
+        output[name] = raw
+    return output, {"adapter": copies["adapter"], "files": {
+        name: {key: value for key, value in row.items() if key != "source"} for name, row in copies["files"].items()},
+        "status": "human_reviewed_exact_copy"}
+
+
+def prepare_review(settings, project, root, migration=None):
+    """Prepare read-only evidence; this function never grants execution authority."""
+    from app.tools.tree_sitter_tools import scan_repository
+    from app.tools.git_tools import diff
+    from app.testing.test_adaptation import prepare_test_copies
+
+    root = Path(root)
+    candidate = inspect_content(root)
+    directory = settings.data_dir / "developer-reviews" / project.id / candidate["content_sha256"]
+    directory.mkdir(parents=True, exist_ok=True)
+    (directory / "candidate.json").write_text(json.dumps(candidate, ensure_ascii=False, indent=2), encoding="utf-8")
+    (directory / "static-analysis.json").write_text(json.dumps(scan_repository(root), ensure_ascii=False, indent=2), encoding="utf-8")
+    if migration:
+        (directory / "changes.diff").write_text(diff(root, migration.state["initial_checkpoint"]), encoding="utf-8")
+    copies = prepare_test_copies(root)
+    (directory / "test-copies.json").write_text(json.dumps(copies, ensure_ascii=False, indent=2), encoding="utf-8")
+    for name, row in copies["files"].items():
+        path = directory / "tests-python3" / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(row["source"], encoding="utf-8")
+    lines = ["# HUMAN REVIEW REQUIRED", "", "Read EVERY file and side effect. Static analysis is not a safety proof. Local execution is not a sandbox. Flagged code requiring isolation remains blocked. Test copies require separate explicit approval.", ""]
+    for name, raw in file_set(root).items():
+        lines.extend(["## " + name, "", "SHA256: " + candidate["files"][name]["sha256"], ""])
+        try:
+            lines.extend(["```text", raw.decode("utf-8-sig"), "```", ""])
+        except UnicodeError:
+            lines.extend(["Binary file: inspect the original independently.", ""])
+    (directory / "REVIEW.md").write_text("\n".join(lines), encoding="utf-8")
+    return {"directory": str(directory.resolve()), "content_sha256": candidate["content_sha256"],
+            "files": len(candidate["files"]), "findings": candidate["findings"],
+            "mechanical_test_copies": len(copies["files"]), "execution_started": False,
+            "approval": "Interactive human CLI only; no authorization granted"}

@@ -21,6 +21,19 @@ def has_secret(data: bytes) -> bool:
     return bool(re.search(rb"gsk_[A-Za-z0-9]{30,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----", data))
 
 
+def public_payload(value):
+    """Keep recorded actions/evidence, redact credential fields and known tokens."""
+    if isinstance(value, dict):
+        return {key: ("[REDACTED]" if str(key).casefold() in {"api_key", "groq_api_key", "authorization", "password", "access_token"}
+                      else public_payload(item)) for key, item in value.items()
+                if str(key).casefold() not in {"chain_of_thought", "reasoning_content", "private_reasoning"}}
+    if isinstance(value, list):
+        return [public_payload(item) for item in value]
+    if isinstance(value, str):
+        return re.sub(r"gsk_[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|Bearer\s+[A-Za-z0-9._-]{16,}", "[REDACTED]", value)
+    return value
+
+
 def safe_path(root: Path, name: str) -> Path:
     if not name or "\\" in name or ":" in name or re.search(r'[\x00-\x1f<>"|?*]', name):
         raise UnsafeInput("Invalid path")
@@ -48,6 +61,8 @@ def safe_path(root: Path, name: str) -> Path:
         current = current / part
         if current.is_symlink() or current.is_junction():
             raise UnsafeInput("Symbolic links are forbidden")
+        if current.is_file() and current.stat().st_nlink != 1:
+            raise UnsafeInput("Hard links are forbidden")
     return result
 
 

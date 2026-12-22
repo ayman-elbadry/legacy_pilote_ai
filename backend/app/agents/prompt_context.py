@@ -1,6 +1,7 @@
 """Bound prompt evidence; full observations remain in the event store."""
 
 import json
+import hashlib
 
 
 def project_context(analysis):
@@ -23,6 +24,33 @@ def project_context(analysis):
         "notice": "Preview may be incomplete; all deterministic evidence remains in analysis_report. Read/parse individual files when needed.",
     }
     return data
+
+
+def static_project_context(analysis):
+    seen, issues = set(), []
+    for row in analysis.get("issues", []):
+        key = (row["file"], row["kind"])
+        if key not in seen:
+            seen.add(key)
+            issues.append({key: row[key] for key in ("file", "kind", "risk")})
+    return {"files": analysis.get("files", []), "metrics": analysis.get("metrics", {}),
+            "parser": analysis.get("parser"), "modules": [{"file": row["file"], "sha256": row.get("sha256"),
+                "syntax": row.get("python3_syntax"), "symbols": [symbol["name"] for symbol in row.get("symbols", [])[:5]]}
+                for row in analysis.get("inventory", [])], "issues": issues[:28],
+            "dependencies": [{"source": row["source"], "local": row.get("resolved_files", [])}
+                             for row in analysis.get("dependency_graph", []) if row.get("resolved_files")][:24],
+            "limits": "Deduplicated issue and symbol preview; complete evidence remains in analysis_report. No execution."}
+
+
+def bounded_observation(name, value, maximum=1400):
+    if name == "scan_repository" and isinstance(value, dict):
+        return static_project_context(value)
+    raw = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+    if len(raw) <= maximum:
+        return value
+    return {"preview": raw[:maximum], "truncated": True, "original_characters": len(raw),
+            "sha256": hashlib.sha256(raw.encode()).hexdigest(),
+            "notice": "Bounded read-only preview; full result recorded in the event log. State uncertainties."}
 
 
 def compact_schema(value):

@@ -1,5 +1,4 @@
 import asyncio
-import io
 import json
 from pathlib import Path
 
@@ -8,7 +7,7 @@ from fastapi.encoders import jsonable_encoder
 from fastapi.responses import Response, StreamingResponse
 
 from app.database.models import Experiment, Migration, Project
-from app.schemas.domain import Approval, ExperimentCreate, GithubImport, MigrationCreate, FixtureImport
+from app.schemas.domain import Approval, ExperimentCreate, GithubImport, MigrationCreate, FixtureImport, BudgetUpdate
 from app.testing.interpreters import discover
 from app.testing.trust import manifest
 
@@ -34,7 +33,21 @@ def settings(request: Request):
         "python_versions": discover(cfg),
         "supported_languages": ["python"],
         "tested_versions": {"source": "2.7.18", "target": "3.14"},
+        "migration_modes": [{"id": "static", "executes_project": False, "functional_validation": False},
+                            {"id": "dynamic", "executes_project": True, "requires_execution_authorization": True}],
     }
+
+
+@router.get("/migrations/{migration_id}/budget")
+def migration_budget(request: Request, migration_id: str):
+    from app.llm.budget import overview
+    state = services(request)[1].get(Migration, migration_id).state
+    return overview(state, request.app.state.settings.max_tokens_per_run)
+
+
+@router.post("/migrations/{migration_id}/budget")
+def update_migration_budget(request: Request, migration_id: str, body: BudgetUpdate):
+    return services(request)[1].increase_budget(migration_id, body.token_budget, request.app.state.settings.max_tokens_per_run)
 
 
 @router.get("/fixtures")
@@ -78,6 +91,39 @@ def projects(request: Request, limit: int = Query(50, ge=1, le=200), offset: int
 @router.get("/projects/{project_id}")
 def project(request: Request, project_id: str):
     return services(request)[1].get(Project, project_id)
+
+
+@router.get("/projects/{project_id}/inventory")
+def project_inventory(request: Request, project_id: str):
+    from app.services.project_storage import project_metadata
+
+    project = services(request)[1].get(Project, project_id)
+    return project_metadata(request.app.state.settings, project)
+
+
+@router.get("/projects/{project_id}/source")
+def project_source(request: Request, project_id: str, file: str = Query(min_length=1, max_length=500)):
+    from app.tools.tree_sitter_tools import read_source
+    from app.services.project_storage import assert_original
+
+    project = services(request)[1].get(Project, project_id)
+    assert_original(request.app.state.settings, project)
+    try:
+        source = read_source(Path(project.path), file)
+        if "\x00" in source:
+            raise UnicodeError("Binary asset")
+    except (SyntaxError, UnicodeError):
+        return {"file": file, "source": None, "binary": True, "version": "original"}
+    return {"file": file, "source": source, "binary": False, "version": "original"}
+
+
+@router.get("/projects/{project_id}/download")
+def download_original(request: Request, project_id: str):
+    from app.services.project_storage import original_archive
+
+    project = services(request)[1].get(Project, project_id)
+    return Response(original_archive(request.app.state.settings, project), media_type="application/zip",
+                    headers={"Content-Disposition": 'attachment; filename="original-project.zip"'})
 
 
 @router.post("/migrations", status_code=201)
@@ -124,6 +170,34 @@ def migration(request: Request, migration_id: str):
     return services(request)[1].get(Migration, migration_id)
 
 
+@router.get("/migrations/{migration_id}/progress")
+def migration_progress(request: Request, migration_id: str):
+    return services(request)[0].progress(migration_id)
+
+
+@router.get("/migrations/{migration_id}/files")
+def workspace_files(request: Request, migration_id: str):
+    return services(request)[0].workspace_files(migration_id)
+
+
+@router.post("/migrations/{migration_id}/fork-static", status_code=202)
+def fork_static(request: Request, migration_id: str):
+    return services(request)[0].fork_static(migration_id)
+
+
+@router.get("/migrations/{migration_id}/test-profile")
+def test_profile(request: Request, migration_id: str):
+    from app.tools.static_migration import classify_tests
+
+    item = services(request)[1].get(Migration, migration_id)
+    return classify_tests(Path(item.state["repository_path"]))
+
+
+@router.get("/migrations/{migration_id}/file")
+def workspace_file(request: Request, migration_id: str, file: str = Query(min_length=1, max_length=500)):
+    return services(request)[0].file_pair(migration_id, file)
+
+
 @router.get("/migrations/{migration_id}/source")
 def migration_source(request: Request, migration_id: str, file: str = Query(min_length=1, max_length=500)):
     from app.tools.tree_sitter_tools import read_source
@@ -147,6 +221,20 @@ def review_candidate(request: Request, migration_id: str):
         "approval": "Interactive developer CLI only; no HTTP grant endpoint",
         "sandbox": False,
     }
+
+
+@router.post("/migrations/{migration_id}/review/prepare")
+def prepare_code_review(request: Request, migration_id: str):
+    from app.testing.developer_review import prepare_review
+
+    _, store = services(request)
+    item = store.get(Migration, migration_id)
+    if item.status not in {"created", "awaiting_code_review", "blocked", "paused", "cancelled", "incomplete", "human_review_required"}:
+        raise ValueError("Wait for a safe stopped workflow boundary before preparing a review")
+    project = store.get(Project, item.project_id)
+    original = not item.state.get("fixture_authorization")
+    root = Path(project.path if original else item.state["repository_path"])
+    return prepare_review(request.app.state.settings, project, root, None if original else item)
 
 
 @router.post("/migrations/{migration_id}/start", status_code=202)
@@ -189,6 +277,11 @@ def cancel(request: Request, migration_id: str):
     return services(request)[0].action(migration_id, "cancel")
 
 
+@router.post("/migrations/{migration_id}/retry", status_code=202)
+def retry(request: Request, migration_id: str):
+    return services(request)[0].action(migration_id, "retry")
+
+
 @router.get("/migrations/{migration_id}/events")
 async def events(request: Request, migration_id: str, after: int = Query(0, ge=0), stream: bool = False):
     _, store = services(request)
@@ -216,33 +309,51 @@ def download(request: Request, migration_id: str):
     return Response(
         services(request)[0].export(migration_id),
         media_type="application/zip",
-        headers={"Content-Disposition": f'attachment; filename="legacypilot-{migration_id}.zip"'},
+        headers={"Content-Disposition": 'attachment; filename="' + services(request)[0].export_filename(migration_id) + '"'},
     )
 
 
 @router.get("/migrations/{migration_id}/report")
 def report(request: Request, migration_id: str, format: str = "json"):
-    data = services(request)[0].report(migration_id)
+    service, store = services(request)
     if format == "pdf":
-        from reportlab.lib.styles import getSampleStyleSheet
-        from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
-        from xml.sax.saxutils import escape
+        from app.services.report_pdf import generate
 
-        output = io.BytesIO()
-        styles = getSampleStyleSheet()
-        content = [Paragraph("LegacyPilot AI — Rapport de migration", styles["Title"]), Spacer(1, 20)]
-        for key in ["migration_id", "status", "final", "baseline", "tokens", "execution_time", "errors"]:
-            content.append(
-                Paragraph(
-                    escape(f"{key}: {json.dumps(data.get(key), ensure_ascii=False)}"), styles["BodyText"]
-                )
-            )
-            content.append(Spacer(1, 12))
-        SimpleDocTemplate(output).build(content)
-        return Response(output.getvalue(), media_type="application/pdf")
+        return Response(generate(request.app.state.settings, store, migration_id), media_type="application/pdf",
+                        headers={"Content-Disposition": f'attachment; filename="migration-{migration_id}.pdf"',
+                                 "Cache-Control": "no-store"})
     if format != "json":
         raise ValueError("Report format must be json or pdf")
-    return data
+    return service.report(migration_id)
+
+
+@router.get("/migrations/{migration_id}/artifacts/{kind}")
+def migration_artifact(request: Request, migration_id: str, kind: str):
+    service, store = services(request)
+    item = store.get(Migration, migration_id)
+    if kind == "tests":
+        content = {"baseline": item.state.get("baseline_results"), "observations": item.state.get("test_results", []),
+                   "global": (item.state.get("final_report") or {}).get("global_tests"),
+                   "gui": "not_executed", "manual": "not_executed"}
+    elif kind == "traces":
+        records, cursor = [], 0
+        while batch := store.events(migration_id, cursor):
+            records.extend(jsonable_encoder(event) for event in batch)
+            cursor = batch[-1].id
+        content = records
+    elif kind == "diff":
+        from app.tools.git_tools import diff
+
+        if item.status in {"queued", "running", "analyzing", "pause_requested", "cancel_requested"}:
+            raise ValueError("Wait for a stopped worker boundary before exporting a consistent Git diff")
+        return Response(diff(Path(item.state["repository_path"]), item.state["initial_checkpoint"]),
+                        media_type="text/plain", headers={"Content-Disposition": 'attachment; filename="migration.patch"'})
+    else:
+        raise LookupError("Unknown artifact")
+    from app.core.security import public_payload
+
+    return Response(json.dumps(public_payload(content), ensure_ascii=False, indent=2), media_type="application/json",
+                    headers={"Content-Disposition": f'attachment; filename="{kind}.json"'})
 
 
 @router.get("/migrations/{migration_id}/{section}")
@@ -254,6 +365,7 @@ def migration_section(request: Request, migration_id: str, section: str):
         "agents": "agent_decisions",
         "diff": "code_changes",
         "tests": "test_results",
+        "static-checks": "static_checks",
     }
     if section == "metrics":
         return {

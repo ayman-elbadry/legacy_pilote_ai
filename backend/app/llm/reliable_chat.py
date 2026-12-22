@@ -19,39 +19,47 @@ def compact(value):
     return value
 
 
+def build_messages(system, payload, schema):
+    return [{"role": "system", "content": system + "\nJSON schema: " + json.dumps(compact(schema.model_json_schema()), separators=(",", ":"))},
+            {"role": "user", "content": json.dumps(payload, ensure_ascii=False, separators=(",", ":"))}]
+
+
 class ReliableChatProvider:
     def __init__(self, settings):
         self.settings = settings
         self.observe = lambda kind, payload: None
         self.before_request = lambda: None
+        self.reserve_request = lambda messages, output_tokens, spent: output_tokens
+        self.last_budget_charge = 0
 
     def complete(self, system, payload, schema, max_tokens):
         from app.llm.providers import LegacyChatProvider, ProviderError
 
+        self.last_budget_charge = 0
         cfg = self.settings
         if cfg.llm_provider != "groq" or cfg.groq_response_mode == "tools":
             return LegacyChatProvider(cfg).complete(system, payload, schema, max_tokens)
         if not cfg.llm_model or not cfg.groq_api_key:
             raise ProviderError("LLM_MODEL and GROQ_API_KEY must be configured", kind="configuration")
-        messages = [
-            {
-                "role": "system",
-                "content": system
-                + "\nJSON schema: "
-                + json.dumps(compact(schema.model_json_schema()), separators=(",", ":")),
-            },
-            {"role": "user", "content": json.dumps(payload, ensure_ascii=False, separators=(",", ":"))},
-        ]
+        messages = build_messages(system, payload, schema)
         total_tokens = 0
+        budget_spent = 0
         rate_retries = format_retries = transport_retries = 0
         with httpx.Client(timeout=60, verify=ssl.create_default_context()) as client:
             while True:
-                self.before_request()
+                from app.llm.budget import BudgetExceeded
+                try:
+                    self.before_request()
+                    allowed_output = self.reserve_request(messages, max_tokens, budget_spent)
+                except BudgetExceeded as exc:
+                    exc.tokens = total_tokens
+                    exc.budget_charge = budget_spent
+                    raise
                 body = {
                     "model": cfg.llm_model,
                     "messages": messages,
                     "temperature": cfg.llm_temperature,
-                    "max_tokens": max_tokens,
+                    "max_tokens": allowed_output,
                     "response_format": {"type": "json_object"},
                 }
                 if cfg.llm_model.startswith("qwen/"):
@@ -64,6 +72,11 @@ class ReliableChatProvider:
                         json=body,
                     )
                 except httpx.TransportError as exc:
+                    from app.llm.budget import request_bound
+                    # A timed-out request may have been processed; reserve conservatively,
+                    # without inventing reported provider usage.
+                    budget_spent += request_bound(messages) + allowed_output
+                    self.last_budget_charge = budget_spent
                     self.observe(
                         "request",
                         {
@@ -92,6 +105,12 @@ class ReliableChatProvider:
                 usage = reported.get("total_tokens", 0) if isinstance(reported, dict) else 0
                 usage = usage if isinstance(usage, int) and not isinstance(usage, bool) and usage >= 0 else 0
                 total_tokens += usage
+                if usage:
+                    budget_spent += usage
+                elif response.status_code == 200:
+                    from app.llm.budget import request_bound
+                    budget_spent += request_bound(messages) + allowed_output
+                self.last_budget_charge = budget_spent
                 code = (data.get("error") or {}).get("code", "") if isinstance(data, dict) else ""
                 safe_code = (
                     code
@@ -145,13 +164,14 @@ class ReliableChatProvider:
                         retry_after=delay,
                         http_status=429,
                         kind="quota",
+                        quota_category=category,
                         tokens=total_tokens,
                     )
                 if response.status_code >= 400:
                     kind = (
                         "format"
                         if safe_code in {"tool_use_failed", "json_validate_failed"}
-                        else "provider_http"
+                        else "context" if safe_code == "context_length_exceeded" or response.status_code == 413 else "provider_http"
                     )
                     if kind == "format" and format_retries < cfg.llm_structured_retries:
                         format_retries += 1

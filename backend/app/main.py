@@ -8,6 +8,7 @@ from fastapi.responses import JSONResponse
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app.api.routes import router
+from app.api.desktop_demo import router as desktop_router
 from app.core.config import get_settings
 from app.core.security import UnsafeInput
 from app.database.session import database, initialize
@@ -77,6 +78,7 @@ def create_app(settings=None):
     def health():
         return {"status": "ok", "version": "0.1.0"}
 
+    app.include_router(desktop_router)
     app.include_router(router)
     return app
 

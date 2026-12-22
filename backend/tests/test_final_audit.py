@@ -132,7 +132,8 @@ def test_unknown_zip_has_static_inventory_without_provider(settings, store, serv
     provider = MockLLMProvider([])
     process_job(settings, store, store.claim(), provider)
     result = store.get(Migration, migration.id)
-    assert result.status == "blocked" and not provider.calls
+    assert result.status == "awaiting_code_review" and not provider.calls
+    assert result.state["blocked_reason"]["execution_started"] is False
     assert result.state["analysis_report"]["metrics"]["python_files"] == 1
     assert "HUMAN_REVIEW_REQUIRED" in result.state["final_report"]["reason"]
 

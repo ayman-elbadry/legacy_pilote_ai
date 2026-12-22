@@ -24,14 +24,17 @@ class TestRunner(Protocol):
     name: str
 
     def available(self) -> bool: ...
-    def run(self, root: Path, version: str = "3") -> TestResult: ...
+    def run(self, root: Path, version: str = "3", test_files: list[str] | None = None) -> TestResult: ...
     def describe(self) -> dict: ...
 
 
 class DockerRunner(DockerSandbox):
     name = "docker"
 
-    def run(self, root, version="3"):
+    def run(self, root, version="3", test_files=None):
+        if test_files:
+            return TestResult(verdict=Verdict.BLOCKED, runner=self.name,
+                              reason="Targeted Docker discovery is not implemented; select global validation")
         result = super().run(root, version)
         return result.model_copy(
             update={
@@ -79,7 +82,7 @@ class LocalPythonRunner:
             security_limitations=LOCAL_LIMITATIONS,
         )
 
-    def run(self, root, version="3"):
+    def run(self, root, version="3", test_files=None):
         started = time.monotonic()
         # Setting false must never turn this runner into an arbitrary host-code executor.
         if not self.settings.trusted_fixtures_only:
@@ -87,6 +90,12 @@ class LocalPythonRunner:
         try:
             verification = verify_authorization(root, self.authorization)
             files = file_set(root)
+            if test_files:
+                from app.tools.patch_tools import is_test
+
+                if any(name not in files or not name.endswith(".py") or not is_test(name) for name in test_files):
+                    raise TrustError("Targeted test selection must reference reviewed test files")
+                verification["test_scope"] = {"kind": "targeted", "files": test_files}
         except (TrustError, ValueError, OSError) as exc:
             return self.blocked(str(exc))
         interpreter = discover(self.settings).get(version, {"available": False})
@@ -109,14 +118,23 @@ class LocalPythonRunner:
                     )
                 # Check the exact snapshot about to execute, closing the read/check/copy race.
                 if self.authorization.get("kind") == "reviewed_project":
-                    from app.testing.developer_review import verify_reviewed_content
+                    from app.testing.developer_review import verify_reviewed_content, reviewed_execution_files
 
                     verify_reviewed_content(snapshot, self.authorization)
+                    execution_files, test_copies = reviewed_execution_files(files, self.authorization, version)
+                    for name, raw in execution_files.items():
+                        target = snapshot / name
+                        if target.read_bytes() != raw:
+                            target.write_bytes(raw)
+                    if file_set(snapshot) != execution_files:
+                        raise TrustError("Execution snapshot differs from the signed source/test view")
+                    if test_copies:
+                        verification["test_adaptations"] = test_copies
                 else:
                     verify_fixture(snapshot, verification["fixture_id"])
                 flags = ["-E", "-s", "-S", "-B"] if version == "2.7" else ["-I", "-S", "-B"]
                 result = subprocess.run(
-                    [executable, *flags, str(harness), str(snapshot)],
+                    [executable, *flags, str(harness), str(snapshot), *([json.dumps(test_files)] if test_files else [])],
                     cwd=snapshot,
                     env=clean_environment(executable),
                     shell=False,
@@ -159,6 +177,8 @@ class LocalPythonRunner:
             )
         except subprocess.TimeoutExpired:
             return self.blocked(f"Test timeout after {self.settings.test_timeout_seconds} seconds")
+        except TrustError as exc:
+            return self.blocked(str(exc))
         except (OSError, ValueError) as exc:
             return self.blocked("Test process error: " + type(exc).__name__)
 
@@ -177,7 +197,7 @@ class StaticAnalysisRunner:
             "security_limitations": ["Source is parsed, never executed; no functional-equivalence evidence."],
         }
 
-    def run(self, root, version="3"):
+    def run(self, root, version="3", test_files=None):
         errors = []
         for name, data in file_set(root).items():
             if name.endswith(".py"):
@@ -211,7 +231,7 @@ class RemoteRunner:
             ],
         }
 
-    def run(self, root, version="3"):
+    def run(self, root, version="3", test_files=None):
         return TestResult(
             verdict=Verdict.BLOCKED,
             runner=self.name,

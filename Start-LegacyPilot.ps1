@@ -5,7 +5,11 @@ $statePath = Join-Path $projectRoot 'runtime/launcher.json'
 
 function Get-OwnedProcess($record) {
     $process = Get-Process -Id ([int]$record.pid) -ErrorAction SilentlyContinue
-    if ($process -and [Math]::Abs(($process.StartTime.ToUniversalTime() - [datetime]$record.started_at).TotalSeconds) -lt 2) { return $process }
+    if ($process) {
+        try {
+            if (-not $process.HasExited -and $process.StartTime -and [Math]::Abs(($process.StartTime.ToUniversalTime() - [datetime]$record.started_at).TotalSeconds) -lt 2) { return $process }
+        } catch { return $null } # A short-lived child can exit between enumeration and inspection.
+    }
     return $null
 }
 
@@ -80,7 +84,11 @@ for ($depth=0; $depth -lt 3; $depth++) {
 $records = @()
 foreach ($processId in $ownedIds) {
     $process = Get-Process -Id $processId -ErrorAction SilentlyContinue
-    if ($process) { $records += @{pid=$process.Id; started_at=$process.StartTime.ToUniversalTime().ToString('o'); name=$process.ProcessName} }
+    if ($process) {
+        try {
+            if (-not $process.HasExited -and $process.StartTime) { $records += @{pid=$process.Id; started_at=$process.StartTime.ToUniversalTime().ToString('o'); name=$process.ProcessName} }
+        } catch { } # Vite/esbuild may finish a transient child during enumeration.
+    }
 }
 @{status='running'; project=$projectRoot; processes=$records} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $statePath -Encoding UTF8
 $ready = $false

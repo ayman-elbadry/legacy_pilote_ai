@@ -1,5 +1,7 @@
 # Guide utilisateur de la livraison auditée
 
+Pour l'interface du 17 décembre, suivre d'abord [Migration de projets complets](COMPLETE_PROJECT_MIGRATION.md) : **Importer et inspecter**, consulter l'arborescence/source, puis **Démarrer l'analyse**. Le plan et les autorisations d'exécution restent distincts. L'import réel de LegacyStock est arrêté avant exécution par la revue de confiance ; les détails sont dans [le rapport actuel](PLATFORM_ACCEPTANCE_20261217.md). Les notes historiques ci-dessous restent disponibles.
+
 Installer avec Install-LegacyPilot.ps1, configurer sa clé et son modèle dans .env, puis lancer Start-LegacyPilot.ps1. Ouvrir http://127.0.0.1:5173. Pour une démonstration rapide, choisir Fixture approuvée > semantics, suivre l’analyse, la baseline, le plan à approuver, les diffs et les preuves de tests. Une nouvelle exécution dépend du réseau et du quota Groq ; les preuves enregistrées restent consultables.
 
 Un ZIP ou GitHub reçoit un inventaire mais ne s’exécute pas sans autorisation développeur. Suivre [DEVELOPER_REVIEW.md](DEVELOPER_REVIEW.md) pour préparer la revue, lire réellement tous les fichiers puis autoriser leurs empreintes exactes. Chaque variante inconnue demande une nouvelle revue. L’approbation du plan ne remplace pas cette autorisation. Le mode local n’est pas une sandbox.

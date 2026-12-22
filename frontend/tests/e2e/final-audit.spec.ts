@@ -16,7 +16,7 @@ test('recorded real semantics: every tab, source, evidence and downloads',async(
   }
   if(tab==='diff')await expect(page.locator('.monaco-diff-editor')).toBeVisible({timeout:30000});
   if(tab==='tests')await expect(page.getByRole('heading',{name:'Validation globale'})).toBeVisible();
-  await page.screenshot({path:`../deliverables/screenshots/audit-${tab}.png`,fullPage:true});
+  await page.screenshot({path:`../deliverables/screenshots/platform-20261217/audit-${tab}.png`,fullPage:true});
  }
  for(const [name,extension] of [['Rapport JSON','.json'],['Rapport PDF','.pdf'],['Projet et preuves ZIP','.zip']]){
   const pending=page.waitForEvent('download');
@@ -33,15 +33,17 @@ test('Research Lab shows actual campaign denominators and unexecuted trials',asy
  await expect(page.getByRole('heading',{name:'Résultats scientifiques enregistrés'})).toBeVisible();
  await expect(page.getByText(/observations \/ 75 prévues/)).toBeVisible();
  await expect(page.getByText(/non exécutées, exclues des taux/).first()).toBeVisible();
- await page.screenshot({path:'../deliverables/screenshots/audit-research.png',fullPage:true});
+ await page.screenshot({path:'../deliverables/screenshots/platform-20261217/audit-research.png',fullPage:true});
 });
 
 test('unknown ZIP inventory is readable but execution requires human review',async({page})=>{
  await page.goto('/new');
  await page.getByLabel('Archive ZIP').setInputFiles('../deliverables/fixtures/calculator.zip');
- await page.getByRole('button',{name:'Importer et lancer l’analyse'}).click();
+ await page.getByRole('button',{name:'Importer et inspecter'}).click();
+ await expect(page.getByRole('heading',{name:'Projet importé'})).toBeVisible();
+ await page.getByRole('button',{name:'Démarrer l’analyse'}).click();
  await expect(page.getByRole('heading',{name:'Revue développeur du code'})).toBeVisible({timeout:25000});
  await page.getByRole('link',{name:'Analyse',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Inventaire du projet'})).toBeVisible();
- await page.screenshot({path:'../deliverables/screenshots/audit-zip-review.png',fullPage:true});
+ await page.screenshot({path:'../deliverables/screenshots/platform-20261217/audit-zip-review.png',fullPage:true});
 });

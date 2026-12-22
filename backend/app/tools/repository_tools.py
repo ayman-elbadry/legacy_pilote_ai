@@ -87,7 +87,7 @@ def import_github(url: str, ref: str, destination: Path, settings):
                 if len(data) > settings.max_archive_bytes:
                     raise UnsafeInput("Repository exceeds download limit")
     result = extract_zip(bytes(data), destination, settings)
-    return {**result, "commit": commit, "name": repository}
+    return {**result, "commit": commit, "name": repository, "archive_data": bytes(data)}
 
 
 def isolated_workspace(source: Path, root: Path) -> Path:

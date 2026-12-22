@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     groq_reasoning_effort: Literal["default", "none"] = "none"
     max_agent_iterations: int = Field(default=3, ge=1, le=10)
     max_tokens_per_run: int = Field(default=30000, ge=1000, le=1000000)
+    llm_context_window_tokens: int | None = Field(default=None, ge=256)
     max_run_seconds: int = Field(default=600, ge=10, le=7200)
     sandbox_python2_image: str = "legacypilot-sandbox:py27"
     sandbox_python3_image: str = "legacypilot-sandbox:py3"

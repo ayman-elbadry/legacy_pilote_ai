@@ -14,9 +14,7 @@ from app.core.config import Settings
 from app.database.models import Project, Migration
 from app.database.session import database, initialize
 from app.repositories.store import Store
-from app.testing.developer_review import inspect_content, grant_review
-from app.tools.tree_sitter_tools import scan_repository
-from app.tools.git_tools import diff
+from app.testing.developer_review import inspect_content, grant_review, prepare_review
 
 
 def main():
@@ -25,6 +23,8 @@ def main():
     selection = parser.add_mutually_exclusive_group(required=True)
     selection.add_argument("--project-id")
     selection.add_argument("--migration-id")
+    parser.add_argument("--include-mechanical-tests", action="store_true",
+                        help="Also approve the exact Fissix test copies after independent review")
     args = parser.parse_args()
     cfg = Settings().prepare()
     engine, sessions = database(cfg)
@@ -39,28 +39,10 @@ def main():
     directory = cfg.data_dir / "developer-reviews" / project.id / candidate["content_sha256"]
     manifest = directory / "candidate.json"
     if args.action == "prepare":
-        directory.mkdir(parents=True, exist_ok=True)
-        manifest.write_text(json.dumps(candidate, ensure_ascii=False, indent=2), encoding="utf-8")
-        (directory / "static-analysis.json").write_text(
-            json.dumps(scan_repository(root), ensure_ascii=False, indent=2), encoding="utf-8"
-        )
-        if migration:
-            (directory / "changes.diff").write_text(
-                diff(root, migration.state["initial_checkpoint"]), encoding="utf-8"
-            )
-        from app.testing.trust import file_set
-
-        files = file_set(root)
-        text = "# HUMAN REVIEW REQUIRED\n\nRead EVERY file, imports, dependencies, tests and side effects. Static analysis is NOT a safety proof. Local subprocess/venv are NOT sandboxes. Reject code requiring isolation. The developer, never an agent, must decide whether the exact version is appropriate for local execution.\n\n"
-        for name, data in files.items():
-            text += "## " + name + "\n\nSHA256: " + candidate["files"][name]["sha256"] + "\n\n"
-            try:
-                text += "```text\n" + data.decode("utf-8-sig") + "\n```\n\n"
-            except UnicodeError:
-                text += "Binary file: inspect independently; do not approve without reviewing it.\n\n"
-        (directory / "REVIEW.md").write_text(text, encoding="utf-8")
-        print("Prepared without execution:", directory.resolve())
-        print("Candidate:", candidate["content_sha256"], "Findings:", len(candidate["findings"]))
+        result = prepare_review(cfg, project, root, migration)
+        print("Prepared without execution:", result["directory"])
+        print("Candidate:", result["content_sha256"], "Findings:", len(result["findings"]))
+        print("Mechanical test copies requiring separate review:", result["mechanical_test_copies"])
         return
     if not manifest.exists() or json.loads(manifest.read_text(encoding="utf-8")) != candidate:
         raise SystemExit("Prepare and inspect the exact current candidate first")
@@ -73,7 +55,17 @@ def main():
     challenge = "APPROVE LOCAL " + candidate["content_sha256"]
     if input("Type exactly: " + challenge + "\n") != challenge:
         raise SystemExit("No approval saved")
-    grant_review(cfg, project, root, candidate, reviewer)
+    test_copies = None
+    if args.include_mechanical_tests:
+        from app.testing.test_adaptation import prepare_test_copies
+
+        test_copies = prepare_test_copies(root)
+        saved = directory / "test-copies.json"
+        if not saved.exists() or json.loads(saved.read_text(encoding="utf-8")) != test_copies:
+            raise SystemExit("Prepare and inspect the exact mechanical test copies first")
+        if input("Type REVIEWED MECHANICAL TEST COPIES to approve these separate bytes: ") != "REVIEWED MECHANICAL TEST COPIES":
+            raise SystemExit("No approval saved")
+    grant_review(cfg, project, root, candidate, reviewer, test_copies=test_copies)
     print("Signed approval recorded for this exact version. Plan approval remains separate.")
 
 

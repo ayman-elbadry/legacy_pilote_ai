@@ -1,5 +1,5 @@
 from app.agents.base_agent import BaseAgent
-from app.agents.prompt_context import small_sources, project_context
+from app.agents.prompt_context import small_sources, project_context, static_project_context
 
 
 class LegacyAnalyst(BaseAgent):
@@ -14,7 +14,7 @@ class LegacyAnalyst(BaseAgent):
         state["analysis_report"] = analysis
         self.context.persist(state, "analyzing")
         # Keep raw code out of the first prompt; the agent may explicitly request a bounded source file.
-        summary = project_context(analysis)
+        summary = static_project_context(analysis) if getattr(self.context, "validation_mode", "dynamic") == "static" else project_context(analysis)
         summary["sources"] = small_sources(self, analysis["files"]) if len(analysis["files"]) <= 6 else {}
         decision = self.decide(state, summary)
         analysis["recommendations"] = decision.recommendations

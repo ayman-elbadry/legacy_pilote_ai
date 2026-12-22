@@ -76,7 +76,7 @@ def shared_legacy_risks(source):
             kind = "division_semantics"
         elif text in {"import", "from"} and token.type == tokenize.NAME:
             same_line = [t.string for t in tokens[i + 1 :] if t.start[0] == token.start[0]]
-            if any(name in same_line for name in {"urllib2", "ConfigParser", "Queue", "cPickle", "StringIO"}):
+            if any(name in same_line for name in {"urllib2", "ConfigParser", "Queue", "cPickle", "StringIO", "Tkinter", "tkMessageBox", "ttk", "tkFileDialog", "tkSimpleDialog"}):
                 kind = "renamed_import"
         elif text == "except" and token.type == tokenize.NAME:
             same_line = [t.string for t in tokens[i + 1 :] if t.start[0] == token.start[0]]

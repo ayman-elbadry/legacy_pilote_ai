@@ -19,6 +19,7 @@ FIXERS = [
     "raise",
     "imports",
     "imports2",
+    "import",
     "dict",
     "has_key",
     "long",
@@ -29,14 +30,18 @@ FIXERS = [
     "unicode",
     "raw_input",
     "standarderror",
+    "basestring",
+    "map",
+    "filter",
+    "zip",
 ]
 
 
-def deterministic_migration(source):
+def deterministic_migration(source, filename="source.py"):
     if not source.strip():
         return source
     engine = refactor.RefactoringTool(["fissix.fixes.fix_" + name for name in FIXERS])
-    return str(engine.refactor_string(source.rstrip("\n") + "\n", "source.py"))
+    return str(engine.refactor_string(source.rstrip("\n") + "\n", filename))
 
 
 def is_test(file):
